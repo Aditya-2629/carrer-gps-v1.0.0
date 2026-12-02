@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect, useRef } from 'react';
 
 export default function CommunitySection() {
@@ -11,7 +13,7 @@ export default function CommunitySection() {
       initials: "HD",
       stars: 5,
       likes: 1,
-      avatarBg: "linear-gradient(135deg, #6366F1, #8B5CF6)"
+      avatarBg: "linear-gradient(135deg, #15803D, #10B981)"
     },
     {
       id: 2,
@@ -44,7 +46,7 @@ export default function CommunitySection() {
       initials: "A",
       stars: 5,
       likes: 1,
-      avatarBg: "linear-gradient(135deg, #EC4899, #8B5CF6)"
+      avatarBg: "linear-gradient(135deg, #0D9488, #15803D)"
     },
     {
       id: 5,
@@ -55,7 +57,7 @@ export default function CommunitySection() {
       initials: "SJ",
       stars: 5,
       likes: 0,
-      avatarBg: "linear-gradient(135deg, #3B82F6, #1D4ED8)"
+      avatarBg: "linear-gradient(135deg, #166534, #0D9488)"
     }
   ];
 
@@ -64,7 +66,6 @@ export default function CommunitySection() {
   const touchStartX = useRef(0);
   const touchEndX = useRef(0);
 
-  // Auto-advance every 4.5 seconds unless paused on hover
   useEffect(() => {
     if (isPaused) return;
     const interval = setInterval(() => {
@@ -101,11 +102,9 @@ export default function CommunitySection() {
   return (
     <section className="section community-section" id="community" aria-labelledby="community-heading">
       <div className="container">
-        
-        {/* Section Header with Verified Google Reviews Tag */}
+
         <div className="section-intro text-center">
           <div className="badge badge-emerald">
-            {/* Google "G" Icon */}
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style={{ marginRight: '4px' }}>
               <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
               <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
@@ -118,12 +117,11 @@ export default function CommunitySection() {
             Hear From Our <span className="gradient-text">Community</span>
           </h2>
           <p className="section-subtext">
-            Real feedback from professionals getting hired with Crafture.
+            Real feedback from job seekers getting more callbacks and offers with Crafture.
           </p>
         </div>
 
-        {/* Interactive Auto-Slider Carousel */}
-        <div 
+        <div
           className="community-slider-wrapper"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
@@ -133,11 +131,10 @@ export default function CommunitySection() {
           aria-roledescription="carousel"
           aria-label="Google Reviews Community Testimonials"
         >
-          {/* Controls Bar */}
           <div className="slider-controls-bar">
-            <button 
-              className="slider-nav-btn prev-btn glass-panel" 
-              onClick={handlePrev} 
+            <button
+              className="slider-nav-btn prev-btn glass-panel"
+              onClick={handlePrev}
               aria-label="Previous Review"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -145,7 +142,6 @@ export default function CommunitySection() {
               </svg>
             </button>
 
-            {/* Pagination Indicators */}
             <div className="slider-dots-group" role="tablist">
               {testimonials.map((_, i) => (
                 <button
@@ -159,9 +155,9 @@ export default function CommunitySection() {
               ))}
             </div>
 
-            <button 
-              className="slider-nav-btn next-btn glass-panel" 
-              onClick={handleNext} 
+            <button
+              className="slider-nav-btn next-btn glass-panel"
+              onClick={handleNext}
               aria-label="Next Review"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -170,9 +166,8 @@ export default function CommunitySection() {
             </button>
           </div>
 
-          {/* Testimonial Active Slide Viewport */}
           <div className="testimonial-slide-viewport">
-            <div 
+            <div
               className="testimonial-track"
               style={{
                 transform: `translateX(-${currentIndex * 100}%)`,
@@ -182,8 +177,7 @@ export default function CommunitySection() {
               {testimonials.map((item) => (
                 <div key={item.id} className="testimonial-slide-item">
                   <div className="testimonial-card-main glass-panel">
-                    
-                    {/* Quotation, Google Stars & Source Header */}
+
                     <div className="testimonial-card-header">
                       <div className="review-meta-left">
                         <div className="testimonial-stars" aria-label="5 stars rating">
@@ -203,11 +197,11 @@ export default function CommunitySection() {
                           Google Review
                         </span>
                       </div>
-                      
-                      <a 
-                        href={item.profileUrl} 
-                        target="_blank" 
-                        rel="noopener noreferrer" 
+
+                      <a
+                        href={item.profileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="google-review-link"
                         title="View review on Google Maps"
                       >
@@ -219,21 +213,19 @@ export default function CommunitySection() {
                       </a>
                     </div>
 
-                    {/* Testimonial Quote */}
                     <p className="testimonial-quote-body">
-                      “{item.quote}”
+                      &ldquo;{item.quote}&rdquo;
                     </p>
 
-                    {/* Author Meta Row */}
                     <div className="testimonial-author-row">
                       <div className="author-avatar-circle" style={{ background: item.avatarBg }}>
                         {item.initials}
                       </div>
                       <div className="author-info-col">
-                        <a 
-                          href={item.profileUrl} 
-                          target="_blank" 
-                          rel="noopener noreferrer" 
+                        <a
+                          href={item.profileUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className="author-name hover-underline"
                         >
                           {item.author}
@@ -256,10 +248,9 @@ export default function CommunitySection() {
           </div>
         </div>
 
-        {/* Existing Community Value Pillars (Preserving 100% of existing content) */}
         <div className="community-sub-features-wrapper">
           <h3 className="community-perks-heading text-center">
-            Everything Included When You Join the Crafture Community
+            What You Get Inside the Crafture Community
           </h3>
 
           <div className="community-grid">
@@ -267,32 +258,32 @@ export default function CommunitySection() {
               <div className="community-icon-box icon-emerald">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
               </div>
-              <h4 className="community-card-title">Weekly Sessions</h4>
-              <p className="community-card-desc">Live Q&A sessions with coaches and recruitment specialists discussing current hiring loops.</p>
+              <h4 className="community-card-title">Weekly Live Q&amp;A</h4>
+              <p className="community-card-desc">Join live sessions with coaches and recruiters to ask questions about your search.</p>
             </div>
 
             <div className="community-card glass-panel">
-              <div className="community-icon-box icon-blue">
+              <div className="community-icon-box icon-emerald">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
               </div>
-              <h4 className="community-card-title">Resume Reviews</h4>
-              <p className="community-card-desc">Get actionable, direct peer feedback and coach diagnostics on your optimized resume files.</p>
+              <h4 className="community-card-title">Resume Feedback</h4>
+              <p className="community-card-desc">Get clear, honest notes from real people on how to make your resume stronger.</p>
             </div>
 
             <div className="community-card glass-panel">
               <div className="community-icon-box icon-emerald">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
               </div>
-              <h4 className="community-card-title">Hiring Trends</h4>
-              <p className="community-card-desc">Real-time indexes of active US tech headcount freezes, updates, and open hiring windows.</p>
+              <h4 className="community-card-title">Who Is Hiring</h4>
+              <p className="community-card-desc">Weekly updates on which US companies are actively hiring and which teams are paused.</p>
             </div>
 
             <div className="community-card glass-panel">
-              <div className="community-icon-box icon-blue">
+              <div className="community-icon-box icon-emerald">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
               </div>
-              <h4 className="community-card-title">Free Resources</h4>
-              <p className="community-card-desc">Instant access to cold message swipe files, negotiation templates, and salary benchmarking datasets.</p>
+              <h4 className="community-card-title">Free Templates</h4>
+              <p className="community-card-desc">Ready-to-use cold message scripts, salary negotiation emails, and US pay data.</p>
             </div>
           </div>
         </div>

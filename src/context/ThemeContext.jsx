@@ -1,3 +1,5 @@
+'use client';
+
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const ThemeContext = createContext();
@@ -5,26 +7,16 @@ const ThemeContext = createContext();
 const THEME_STORAGE_KEY = 'careergps-theme';
 
 export function ThemeProvider({ children }) {
-  const [theme, setThemeState] = useState(() => {
-    // Check local storage first
-    if (typeof window !== 'undefined') {
-      const storedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-      if (storedTheme === 'dark' || storedTheme === 'light') {
-        return storedTheme;
-      }
-      // Check system preference
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        return 'dark';
-      }
-    }
-    return 'light';
-  });
+  // Always start with 'light' on SSR & initial client render to prevent hydration mismatch.
+  const [theme, setThemeState] = useState('light');
 
   const setTheme = (newTheme) => {
     if (newTheme !== 'light' && newTheme !== 'dark') return;
     setThemeState(newTheme);
-    localStorage.setItem(THEME_STORAGE_KEY, newTheme);
-    document.documentElement.setAttribute('data-theme', newTheme);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem(THEME_STORAGE_KEY, newTheme);
+      document.documentElement.setAttribute('data-theme', newTheme);
+    }
   };
 
   const toggleTheme = () => {
@@ -32,10 +24,17 @@ export function ThemeProvider({ children }) {
   };
 
   useEffect(() => {
-    // Apply current theme on mount
-    document.documentElement.setAttribute('data-theme', theme);
+    const storedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    const initialTheme =
+      storedTheme === 'dark' || storedTheme === 'light'
+        ? storedTheme
+        : window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light';
 
-    // Listen for OS system preference changes if user hasn't explicitly set one
+    setThemeState(initialTheme);
+    document.documentElement.setAttribute('data-theme', initialTheme);
+
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
     const handleSystemThemeChange = (e) => {
       const stored = localStorage.getItem(THEME_STORAGE_KEY);
@@ -48,7 +47,7 @@ export function ThemeProvider({ children }) {
 
     mediaQuery.addEventListener('change', handleSystemThemeChange);
     return () => mediaQuery.removeEventListener('change', handleSystemThemeChange);
-  }, [theme]);
+  }, []);
 
   return (
     <ThemeContext.Provider value={{ theme, isDark: theme === 'dark', toggleTheme, setTheme }}>

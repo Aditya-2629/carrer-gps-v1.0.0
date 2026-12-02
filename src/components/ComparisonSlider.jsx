@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 
 export default function ComparisonSlider() {
@@ -52,26 +54,24 @@ export default function ComparisonSlider() {
   return (
     <section className="section slider-section" id="beforeafter" aria-labelledby="slider-heading">
       <div className="container">
-        
+
         <div className="section-intro text-center">
-          <div className="badge badge-emerald">Interactive Slider</div>
+          <div className="badge badge-emerald">Before &amp; After</div>
           <h2 className="section-heading" id="slider-heading">
-            Slide to reveal the <span className="gradient-text">transformation.</span>
+            Slide to see <span className="gradient-text">the difference.</span>
           </h2>
           <p className="section-subtext">
-            Click and drag the green divider line to compare manual search against Career GPS Operating System.
+            Drag the green line left or right to compare searching alone vs. using Crafture Career GPS.
           </p>
         </div>
 
-        {/*  Static Slider Headers  */}
         <div className="slider-labels-header">
-          <span className="label-manual text-crimson">Without Career GPS (Manual)</span>
-          <span className="label-auto text-emerald">With Career GPS (Automated OS)</span>
+          <span className="label-manual text-crimson">Searching Alone (By Hand)</span>
+          <span className="label-auto text-emerald">With Crafture Career GPS</span>
         </div>
 
-        {/*  Draggable Slider Container  */}
-        <div 
-          className="interactive-slider-box" 
+        <div
+          className="interactive-slider-box"
           id="comparisonSliderBox"
           ref={containerRef}
           onPointerDown={handlePointerDown}
@@ -80,98 +80,95 @@ export default function ComparisonSlider() {
           onPointerCancel={handlePointerCancel}
           style={{ touchAction: 'pan-y' }}
         >
-          
-          {/*  Background: Without Career GPS (Manual)  */}
+
           <div className="slider-panel panel-before">
             <div className="panel-inner">
               <div className="panel-badge-wrap">
-                <span className="badge badge-crimson-sm">STAGES 1-7</span>
+                <span className="badge badge-crimson-sm">DOING IT ALONE</span>
               </div>
               <div className="panel-checklist">
                 <div className="check-item">
                   <span className="cross-icon">✕</span>
                   <div>
-                    <h4 className="item-heading">Resume Customization</h4>
-                    <p className="item-text">2+ hours of rewriting and editing per application description.</p>
+                    <h4 className="item-heading">Rewriting Your Resume</h4>
+                    <p className="item-text">2+ hours of editing your resume by hand for every single job.</p>
                   </div>
                 </div>
                 <div className="check-item">
                   <span className="cross-icon">✕</span>
                   <div>
-                    <h4 className="item-heading">Outbound Submissions</h4>
-                    <p className="item-text">Manual scrolling, copy-pasting, profile creation.</p>
+                    <h4 className="item-heading">Sending Applications</h4>
+                    <p className="item-text">Endless scrolling, copy-pasting, and filling out long forms.</p>
                   </div>
                 </div>
                 <div className="check-item">
                   <span className="cross-icon">✕</span>
                   <div>
-                    <h4 className="item-heading">Outreach Pipeline</h4>
-                    <p className="item-text">Cold outreach stops during active interview prep.</p>
+                    <h4 className="item-heading">Reaching Recruiters</h4>
+                    <p className="item-text">You stop reaching out whenever you get busy with interviews.</p>
                   </div>
                 </div>
                 <div className="check-item">
                   <span className="cross-icon">✕</span>
                   <div>
-                    <h4 className="item-heading">Inbox Management</h4>
-                    <p className="item-text">Recruiter threads missed, ghosted pipeline stages.</p>
+                    <h4 className="item-heading">Tracking Replies</h4>
+                    <p className="item-text">Recruiter messages get buried and follow-ups are forgotten.</p>
                   </div>
                 </div>
               </div>
               <div className="panel-footer-note text-crimson">
-                ⚠️ Interrupted search momentum resets stage progress
+                ⚠️ Every time you pause, your job search loses momentum
               </div>
             </div>
           </div>
 
-          {/*  Foreground Clip: With Career GPS (Automated OS)  */}
-          <div 
-            className="slider-panel panel-after" 
+          <div
+            className="slider-panel panel-after"
             id="sliderAfterPanel"
             style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
           >
             <div className="panel-inner">
               <div className="panel-badge-wrap">
-                <span className="badge badge-emerald-sm">24/7 ONLINE</span>
+                <span className="badge badge-emerald-sm">WITH CAREER GPS</span>
               </div>
               <div className="panel-checklist">
                 <div className="check-item">
                   <span className="check-icon text-emerald">✓</span>
                   <div>
-                    <h4 className="item-heading">Resume Customization</h4>
-                    <p className="item-text">AI-tailored drafts generated in under 3 seconds per JD.</p>
+                    <h4 className="item-heading">Tailored Resumes Fast</h4>
+                    <p className="item-text">Your resume matches the exact job words in seconds.</p>
                   </div>
                 </div>
                 <div className="check-item">
                   <span className="check-icon text-emerald">✓</span>
                   <div>
-                    <h4 className="item-heading">Outbound Submissions</h4>
-                    <p className="item-text">Up to 100 precision matches submitted daily.</p>
+                    <h4 className="item-heading">Consistent Applications</h4>
+                    <p className="item-text">Apply to high-fit US jobs every single day without burnout.</p>
                   </div>
                 </div>
                 <div className="check-item">
                   <span className="check-icon text-emerald">✓</span>
                   <div>
-                    <h4 className="item-heading">Outreach Pipeline</h4>
-                    <p className="item-text">Agents keep scanning and sending during mock preps.</p>
+                    <h4 className="item-heading">Always-On Outreach</h4>
+                    <p className="item-text">Your job search keeps running even while you prep for calls.</p>
                   </div>
                 </div>
                 <div className="check-item">
                   <span className="check-icon text-emerald">✓</span>
                   <div>
-                    <h4 className="item-heading">Inbox Management</h4>
-                    <p className="item-text">Autopilot flags matching opportunities and drafts replies.</p>
+                    <h4 className="item-heading">Clear Follow-Ups</h4>
+                    <p className="item-text">Never miss a recruiter reply or forget to follow up.</p>
                   </div>
                 </div>
               </div>
               <div className="panel-footer-note text-emerald">
-                ✅ Active campaign logs track outreach velocity automatically
+                ✅ Follow your 7-Day &amp; 30/60/90 Action Plan until you land an offer
               </div>
             </div>
           </div>
 
-          {/*  Slider Handle  */}
-          <div 
-            className="slider-drag-handle" 
+          <div
+            className="slider-drag-handle"
             id="sliderDragHandle"
             style={{ left: `${sliderPos}%` }}
           >
@@ -187,4 +184,3 @@ export default function ComparisonSlider() {
     </section>
   );
 }
-

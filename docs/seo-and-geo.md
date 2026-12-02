@@ -66,7 +66,7 @@ Establishes brand ownership, authority, and official links:
   "@type": "Organization",
   "name": "Career GPS",
   "url": "https://careergps.io",
-  "logo": "https://careergps.io/crafture-logo.jpg",
+  "logo": "https://careergps.io/crafture-logo.png",
   "sameAs": ["https://carrer-gps-asess.onrender.com/"]
 }
 ```
@@ -107,7 +107,7 @@ AI engines (ChatGPT, Perplexity, Gemini) query structured FAQ schemas to constru
 - `og:site_name`: `Career GPS`
 - `og:title`: `Career GPS | Your Personal AI Job Search Operating System`
 - `og:description`: High-converting summary of the autonomous AI fleet + human coach value proposition.
-- `og:image`: High-resolution logo mark (`/crafture-logo.jpg`) with dimensions `1200x630`.
+- `og:image`: High-resolution logo mark (`/crafture-logo.png`) with dimensions `1200x630`.
 - `twitter:card`: `summary_large_image`.
 - `canonical`: `https://careergps.io/`.
 - `robots`: `index, follow, max-image-preview:large, max-snippet:-1`.

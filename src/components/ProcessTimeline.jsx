@@ -1,68 +1,53 @@
 import React from 'react';
 
 export default function ProcessTimeline() {
+  const steps = [
+    {
+      num: '01',
+      title: 'Upload Resume & LinkedIn',
+      desc: 'Drop in your current resume and LinkedIn link. No credit card or long forms needed — takes under 2 minutes.',
+    },
+    {
+      num: '02',
+      title: 'Compare Against 90+ US JDs',
+      desc: 'We check your profile against 90+ real US job descriptions in your field to spot missing keywords, layout errors, and weak bullets.',
+    },
+    {
+      num: '03',
+      title: 'Get Your 7-Day & 30/60/90 Fix Plan',
+      desc: 'Receive a clear report showing what to fix first, STAR Method bullet upgrades, and a step-by-step plan to land more interviews.',
+    },
+  ];
+
   return (
     <section className="section process-section" id="howitworks" aria-labelledby="process-heading">
       <div className="container process-container">
-        
+
         <div className="section-intro">
-          <div className="badge badge-emerald">Process</div>
-          <h2 className="section-heading" id="process-heading">
-            Four steps. <span className="gradient-text">Then we take over.</span>
+          <div className="badge badge-emerald">How It Works</div>
+          <h2 className="section-heading text-balance" id="process-heading">
+            Three simple steps. <span className="gradient-text">Clear answers in 2 minutes.</span>
           </h2>
-          <p className="section-subtext">
-            Start with a free assessment, select your strategy, and launch your automated candidate pipeline.
+          <p className="section-subtext text-pretty">
+            Stop guessing what recruiters want. See the exact fixes that turn silent applications into phone screens.
           </p>
         </div>
 
-        {/*  Vertical Interactive Timeline  */}
         <div className="timeline-wrapper">
           <div className="timeline-line-track">
             <div className="timeline-fill-bar" id="timelineFillBar"></div>
           </div>
 
           <div className="timeline-steps-list">
-            
-            <div className="timeline-step-item">
-              <div className="step-badge-node">1</div>
-              <div className="step-card glass-panel">
-                <h3 className="step-card-title">Take FREE Career GPS Assessment</h3>
-                <p className="step-card-desc">
-                  Upload your profile. We scan your resume formatting, ATS parsing indicators, and LinkedIn search searchability in 3 minutes.
-                </p>
+            {steps.map((step) => (
+              <div key={step.num} className="timeline-step-item">
+                <div className="step-badge-node tabular-nums">{step.num}</div>
+                <div className="step-card glass-panel" style={{ borderRadius: '18px' }}>
+                  <h3 className="step-card-title">{step.title}</h3>
+                  <p className="step-card-desc text-pretty">{step.desc}</p>
+                </div>
               </div>
-            </div>
-
-            <div className="timeline-step-item">
-              <div className="step-badge-node">2</div>
-              <div className="step-card glass-panel">
-                <h3 className="step-card-title">Receive Personalized Career Report</h3>
-                <p className="step-card-desc">
-                  Get a structured breakdown detailing your Career Health Score, strengths, parsing errors, keyword gaps, and targeted market openings.
-                </p>
-              </div>
-            </div>
-
-            <div className="timeline-step-item">
-              <div className="step-badge-node">3</div>
-              <div className="step-card glass-panel">
-                <h3 className="step-card-title">Choose Your Plan</h3>
-                <p className="step-card-desc">
-                  Select our configured AI agents or add a dedicated US-based recruiter for interview prep, custom negotiation, and strategic outreach.
-                </p>
-              </div>
-            </div>
-
-            <div className="timeline-step-item">
-              <div className="step-badge-node">4</div>
-              <div className="step-card glass-panel">
-                <h3 className="step-card-title">Start Landing More Interviews</h3>
-                <p className="step-card-desc">
-                  We configure every background pipeline. Our AI engines run continuously, and human coaches sync weekly to close offers. We do not stop until you get hired.
-                </p>
-              </div>
-            </div>
-
+            ))}
           </div>
         </div>
 

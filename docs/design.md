@@ -81,7 +81,7 @@ Career GPS is an AI-powered Career Operating System designed for ambitious U.S. 
 
 - **Structure:** Centered floating capsule positioned `fixed` at `top: 20px`.
 - **Glass Effect:** `backdrop-filter: blur(20px); background: rgba(15, 17, 26, 0.85);`
-- **Branding:** 3D Crafture brand icon (`crafture-logo.jpg`) with crisp `Career GPS` typography.
+- **Branding:** 3D Crafture brand icon (`crafture-logo.png`) with crisp `Career GPS` typography.
 - **Single-line Links:** Clean, un-cluttered horizontal list (`Why Career GPS`, `The Platform`, `AI + Human`, `Pricing`, `Reviews`).
 - **Call-to-Action:** Shimmering gradient pill button: _"Get Free Analysis"_ linking to the assessment engine.
 

@@ -1,31 +1,44 @@
 import React from 'react';
-import brandLogo from '../assets/images/crafture-logo.jpg';
 
 export default function Footer() {
   return (
     <footer className="footer" role="contentinfo">
-    <div className="container footer-container">
-      
-      <div className="footer-brand">
-        <img src={brandLogo} alt="Crafture Logo" className="footer-logo-img" width="28" height="28" />
-        <span className="footer-title">CRAFTURE <span className="brand-accent">GPS</span></span>
+      <div className="container footer-container">
+
+        <div className="footer-brand">
+          <img src="/assets/images/crafture-logo.png" alt="Crafture Logo" className="footer-logo-img" width="132" height="38" />
+          <span
+            className="brand-accent"
+            style={{
+              fontSize: '0.76rem',
+              fontWeight: 800,
+              letterSpacing: '0.04em',
+              background: 'var(--mint-bg)',
+              color: 'var(--primary)',
+              padding: '3px 8px',
+              borderRadius: '8px',
+              border: '1px solid var(--mint-border)',
+            }}
+          >
+            GPS
+          </span>
+        </div>
+
+        <nav aria-label="Footer Navigation" className="footer-nav">
+          <a href="#problem">Why No Calls</a>
+          <a href="#features">Tools</a>
+          <a href="#beforeafter">Before &amp; After</a>
+          <a href="#howitworks">How It Works</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#community">Reviews</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div className="footer-copy">
+          © 2026 Crafture Inc. All rights reserved.
+        </div>
+
       </div>
-
-      <nav aria-label="Footer Navigation" className="footer-nav">
-        <a href="#problem">Problem</a>
-        <a href="#careergps">Career GPS</a>
-        <a href="#features">Features</a>
-        <a href="#human">Human + AI</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#community">Community</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-
-      <div className="footer-copy">
-        © 2026 Crafture Inc. All rights reserved.
-      </div>
-
-    </div>
-  </footer>
+    </footer>
   );
 }

@@ -48,7 +48,7 @@ Open `index.html` in the assessment project. Replace the existing fonts (`Space 
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/jpeg" href="/crafture-logo.jpg" />
+    <link rel="icon" type="image/jpeg" href="/crafture-logo.png" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=5"
@@ -466,11 +466,11 @@ In `src/App.jsx` (or your top-level layout component), wrap your views with the 
 
 ## Step 5: Brand Logo Integration
 
-1. Copy [`crafture-logo.jpg`](file:///c:/Users/hp/Desktop/ADITYA/exp/referso%20clone/crafture-logo.jpg) into the assessment app's `src/assets/images/crafture-logo.jpg` and `public/crafture-logo.jpg`.
+1. Copy [`crafture-logo.png`](file:///c:/Users/hp/Desktop/ADITYA/exp/referso%20clone/crafture-logo.png) into the assessment app's `src/assets/images/crafture-logo.png` and `public/crafture-logo.png`.
 2. In the header bar of the assessment:
 
 ```jsx
-import brandLogo from "./assets/images/crafture-logo.jpg";
+import brandLogo from "./assets/images/crafture-logo.png";
 
 export function AssessmentHeader() {
   return (

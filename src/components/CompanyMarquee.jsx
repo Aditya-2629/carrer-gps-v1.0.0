@@ -14,42 +14,40 @@ export default function CompanyMarquee() {
     { name: 'Adobe', logo: '/assets/images/logos/adobe.svg', width: 84 }
   ];
 
-  // Duplicate for seamless infinite marquee loop
   const marqueeItems = [...companies, ...companies];
 
   return (
-    <section className="companies-marquee-section" aria-label="Trusted by top company employees">
+    <section className="companies-marquee-section" aria-label="Companies where our users landed jobs">
       <div className="container">
         <div className="section-intro text-center">
           <div className="badge badge-emerald">
             <span className="pulse-dot" aria-hidden="true"></span>
-            Proven Hiring Track Record
+            Real Hiring Results
           </div>
           <h2 className="section-heading text-balance">
-            Trusted by job seekers who've landed at <span className="gradient-text">top companies</span>
+            Trusted by job seekers hired at <span className="gradient-text">top US companies</span>
           </h2>
           <p className="section-subtext">
-            Our users have secured positions at industry-leading companies such as
+            People using Crafture have landed interviews and job offers at companies like
           </p>
         </div>
       </div>
 
-      {/* Infinite Scrolling Track with Real Original Company Logos */}
       <div className="marquee-outer-container">
         <div className="marquee-fade-overlay-left" aria-hidden="true"></div>
         <div className="marquee-fade-overlay-right" aria-hidden="true"></div>
 
         <div className="marquee-track" role="region" aria-label="Company logos carousel">
           {marqueeItems.map((company, index) => (
-            <div 
-              key={`${company.name}-${index}`} 
-              className="marquee-logo-badge" 
+            <div
+              key={`${company.name}-${index}`}
+              className="marquee-logo-badge"
               title={company.name}
             >
-              <img 
-                src={company.logo} 
-                alt={`${company.name} official logo`} 
-                className="marquee-real-logo" 
+              <img
+                src={company.logo}
+                alt={`${company.name} logo`}
+                className="marquee-real-logo"
                 style={{ maxWidth: `${company.width}px` }}
                 loading="lazy"
               />

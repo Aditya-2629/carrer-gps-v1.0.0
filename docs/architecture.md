@@ -16,7 +16,7 @@ referso clone/
 │   ├── components-guide.md      # Individual component developer guide
 │   └── skill.md                 # Antigravity design-system skill specification
 ├── public/                      # Static public assets (favicons, images)
-│   └── crafture-logo.jpg        # 3D Brand Mark icon
+│   └── crafture-logo.png        # 3D Brand Mark icon
 ├── src/
 │   ├── components/              # 14 Modular React sections
 │   │   ├── Navbar.jsx           # Fixed capsule navigation + scroll spy + mobile drawer
