@@ -6,6 +6,7 @@ import CompanyMarquee from '../components/CompanyMarquee';
 import ProblemSection from '../components/ProblemSection';
 import BentoFeatures from '../components/BentoFeatures';
 import WhyCraftureStrip from '../components/WhyCraftureStrip';
+import CraftureNetworkSection from '../components/CraftureNetworkSection';
 import ProcessTimeline from '../components/ProcessTimeline';
 import FinalCta from '../components/FinalCta';
 import Footer from '../components/Footer';
@@ -34,6 +35,7 @@ export default function HomePage() {
         <ProblemSection />
         <BentoFeatures />
         <WhyCraftureStrip />
+        <CraftureNetworkSection />
         <ComparisonSlider />
         <ProcessTimeline />
         <PricingSection />

@@ -14,7 +14,7 @@ export default function ProcessTimeline() {
     },
     {
       num: '03',
-      title: 'Get Your 7-Day & 30/60/90 Fix Plan',
+      title: 'Get Your Personalized 7-Day Action Plan & 30-60-90 Day Career Roadmap',
       desc: 'Receive a clear report showing what to fix first, STAR Method bullet upgrades, and a step-by-step plan to land more interviews.',
     },
   ];

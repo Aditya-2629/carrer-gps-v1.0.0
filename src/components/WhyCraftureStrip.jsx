@@ -12,7 +12,7 @@ export default function WhyCraftureStrip() {
     {
       badge: '3,000+ Placements',
       title: '3,000+ Placements Across Domains',
-      desc: 'Proven across Software Engineering, Data & AI, Product, Cloud/DevOps, and Business Analysts (including OPT / H-1B / US Citizen job seekers).',
+      desc: 'Proven across Software Engineering, Data & AI, Product, Cloud/DevOps, and Business Analysts (including CPT / OPT / H-1B / Green Card / US Citizen job seekers).',
     },
     {
       badge: '90+ Live US JDs',

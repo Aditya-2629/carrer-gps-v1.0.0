@@ -7,21 +7,7 @@ export default function Footer() {
 
         <div className="footer-brand">
           <img src="/assets/images/crafture-logo.png" alt="Crafture Logo" className="footer-logo-img" width="132" height="38" />
-          <span
-            className="brand-accent"
-            style={{
-              fontSize: '0.76rem',
-              fontWeight: 800,
-              letterSpacing: '0.04em',
-              background: 'var(--mint-bg)',
-              color: 'var(--primary)',
-              padding: '3px 8px',
-              borderRadius: '8px',
-              border: '1px solid var(--mint-border)',
-            }}
-          >
-            GPS
-          </span>
+          
         </div>
 
         <nav aria-label="Footer Navigation" className="footer-nav">
