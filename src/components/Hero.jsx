@@ -228,7 +228,8 @@ export default function Hero() {
               className="job-seeker-avatars-img"
               width="192"
               height="48"
-              loading="eager"
+              loading="lazy"
+              decoding="async"
             />
           </div>
           <div className="job-seeker-quote-box">

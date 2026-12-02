@@ -50,6 +50,7 @@ export default function CompanyMarquee() {
                 className="marquee-real-logo"
                 style={{ maxWidth: `${company.width}px` }}
                 loading="lazy"
+                decoding="async"
               />
             </div>
           ))}

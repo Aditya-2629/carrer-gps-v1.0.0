@@ -276,7 +276,6 @@ img, svg {
 .orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(90px);
   pointer-events: none;
 }
 .orb-1 {

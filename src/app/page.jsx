@@ -1,22 +1,23 @@
-import IntroSplash from '../components/IntroSplash';
+import dynamic from 'next/dynamic';
+import HomeClientShell from '../components/HomeClientShell';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
 import CompanyMarquee from '../components/CompanyMarquee';
 import ProblemSection from '../components/ProblemSection';
 import BentoFeatures from '../components/BentoFeatures';
 import WhyCraftureStrip from '../components/WhyCraftureStrip';
-import ComparisonSlider from '../components/ComparisonSlider';
 import ProcessTimeline from '../components/ProcessTimeline';
-import PricingSection from '../components/PricingSection';
-import CommunitySection from '../components/CommunitySection';
-import FaqSection from '../components/FaqSection';
 import FinalCta from '../components/FinalCta';
 import Footer from '../components/Footer';
 
+const ComparisonSlider = dynamic(() => import('../components/ComparisonSlider'));
+const PricingSection = dynamic(() => import('../components/PricingSection'));
+const CommunitySection = dynamic(() => import('../components/CommunitySection'));
+const FaqSection = dynamic(() => import('../components/FaqSection'));
+
 export default function HomePage() {
   return (
-    <div className="app-container">
-      <IntroSplash />
+    <HomeClientShell>
       {/* Ambient Light Orbs Background */}
       <div className="ambient-bg" aria-hidden="true">
         <div className="orb orb-1"></div>
@@ -42,6 +43,6 @@ export default function HomePage() {
       </main>
 
       <Footer />
-    </div>
+    </HomeClientShell>
   );
 }

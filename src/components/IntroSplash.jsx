@@ -3,63 +3,84 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const SESSION_KEY = 'crafture_intro_seen';
-
-export default function IntroSplash() {
+export default function IntroSplash({ onSplashMount, onRevealStart }) {
   const [visible, setVisible] = useState(false);
+  const [isExiting, setIsExiting] = useState(false);
   const [useWebpFallback, setUseWebpFallback] = useState(false);
   const [isDarkTheme, setIsDarkTheme] = useState(false);
   const exitedRef = useRef(false);
+  const playTimerRef = useRef(null);
 
   const triggerExit = useCallback(() => {
     if (exitedRef.current) return;
     exitedRef.current = true;
-    try {
-      sessionStorage.setItem(SESSION_KEY, '1');
-    } catch (e) {}
-    setVisible(false);
-  }, []);
+    if (playTimerRef.current) {
+      clearTimeout(playTimerRef.current);
+      playTimerRef.current = null;
+    }
+    setIsExiting(true);
+    onRevealStart?.();
+    // Unmount after the 0.65s 3D fly-through completes
+    setTimeout(() => {
+      setVisible(false);
+    }, 660);
+  }, [onRevealStart]);
+
+  const startPlayTimer = useCallback(() => {
+    if (playTimerRef.current || exitedRef.current) return;
+    playTimerRef.current = setTimeout(() => {
+      triggerExit();
+    }, 3600);
+  }, [triggerExit]);
 
   useEffect(() => {
     try {
-      const seen = sessionStorage.getItem(SESSION_KEY);
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (seen || reducedMotion) {
+      if (reducedMotion) {
+        onRevealStart?.();
         return;
       }
 
       const theme = document.documentElement.getAttribute('data-theme');
       setIsDarkTheme(theme === 'dark');
 
-      // Safari does not support VP9 alpha transparency in <video> reliably
       const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
       if (isSafari) {
         setUseWebpFallback(true);
       }
 
       setVisible(true);
+      onSplashMount?.();
 
-      const fallbackTimer = setTimeout(() => {
+      const outerTimer = setTimeout(() => {
         triggerExit();
-      }, 3900);
+      }, 7000);
 
-      return () => clearTimeout(fallbackTimer);
+      return () => {
+        clearTimeout(outerTimer);
+        if (playTimerRef.current) {
+          clearTimeout(playTimerRef.current);
+        }
+      };
     } catch (e) {
-      // If sessionStorage is blocked, do not block the page
+      onRevealStart?.();
     }
-  }, [triggerExit]);
+  }, [triggerExit, onSplashMount, onRevealStart]);
 
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
           key="crafture-intro-splash"
-          initial={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 1.18 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 1 }}
+          animate={{ opacity: isExiting ? 0 : 1 }}
+          transition={{ duration: 0.55, ease: 'easeOut' }}
           className="fixed inset-0 z-[100] flex items-center justify-center bg-white dark:bg-[#07110C] overflow-hidden"
           style={{
             backgroundColor: isDarkTheme ? '#07110C' : '#FFFFFF',
+            perspective: '1200px',
+            transformStyle: 'preserve-3d',
+            pointerEvents: isExiting ? 'none' : 'auto',
           }}
           aria-label="Crafture Career GPS Intro"
           role="dialog"
@@ -70,49 +91,74 @@ export default function IntroSplash() {
             aria-hidden="true"
             style={{
               position: 'absolute',
-              width: '520px',
-              height: '520px',
+              width: '580px',
+              height: '580px',
               borderRadius: '50%',
-              background: 'radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, transparent 70%)',
+              background: 'radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, transparent 70%)',
               pointerEvents: 'none',
             }}
           />
 
-          {/* Background Wordmark Layer (z-10, behind mascot) */}
+          {/* 3D Tilted Emerald Horizon Grid */}
+          <div
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              bottom: '-10%',
+              left: '-20%',
+              right: '-20%',
+              height: '58%',
+              transform: 'rotateX(68deg)',
+              transformOrigin: 'bottom center',
+              backgroundImage:
+                'linear-gradient(to right, rgba(16, 185, 129, 0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(16, 185, 129, 0.18) 1px, transparent 1px)',
+              backgroundSize: '48px 48px',
+              maskImage: 'linear-gradient(to top, black 10%, transparent 90%)',
+              WebkitMaskImage: 'linear-gradient(to top, black 10%, transparent 90%)',
+              pointerEvents: 'none',
+            }}
+          />
+
+          {/* Background Wordmark Image Layer (z-10, expands & passes camera on exit) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
-            className="relative z-10 flex flex-col items-center justify-center text-center select-none pointer-events-none"
+            animate={
+              isExiting
+                ? { opacity: 0, scale: 2.4 }
+                : { opacity: 0.85, scale: 1 }
+            }
+            transition={
+              isExiting
+                ? { duration: 0.65, ease: [0.16, 1, 0.3, 1] }
+                : { duration: 0.7, ease: 'easeOut' }
+            }
+            className="relative z-10 flex items-center justify-center select-none pointer-events-none"
           >
-            <span
-              className="mb-3 inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold tracking-widest uppercase"
-              style={{
-                background: 'rgba(16, 185, 129, 0.12)',
-                border: '1px solid rgba(16, 185, 129, 0.28)',
-                color: isDarkTheme ? '#34D399' : '#15803D',
-              }}
-            >
-              CAREER GPS
-            </span>
-            <span
-              className="text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-[0.22em] text-slate-900/10 dark:text-white/10 select-none"
-              style={{
-                color: isDarkTheme ? 'rgba(255, 255, 255, 0.10)' : 'rgba(15, 23, 42, 0.10)',
-                fontFamily: 'var(--font-display)',
-              }}
-            >
-              CRAFTURE
-            </span>
+            <img
+              src="/assets/images/crafture-text-logo.png"
+              alt="Crafture"
+              className="w-[82vw] max-w-[680px] h-auto object-contain select-none pointer-events-none opacity-85 dark:brightness-110"
+            />
           </motion.div>
 
-          {/* Foreground Transparent Mascot Layer (z-20) */}
-          <div className="absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
+          {/* Foreground Transparent Mascot Stage (z-20, 3D fly-through toward camera) */}
+          <motion.div
+            initial={{ scale: 1, y: 0, opacity: 1, filter: 'blur(0px)' }}
+            animate={
+              isExiting
+                ? { scale: 4.2, y: -40, opacity: 0, filter: 'blur(6px)' }
+                : { scale: 1, y: 0, opacity: 1, filter: 'blur(0px)' }
+            }
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute inset-0 z-20 flex items-center justify-center pointer-events-none px-4"
+            style={{ willChange: 'transform, opacity' }}
+          >
             {useWebpFallback ? (
               <img
                 src="/assets/crafture-mascot-transparent.webp"
                 alt="Crafture Mascot"
-                className="w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 object-contain"
+                onLoad={startPlayTimer}
+                className="w-[90vw] max-w-[680px] aspect-[3/1] object-contain"
               />
             ) : (
               <video
@@ -120,27 +166,30 @@ export default function IntroSplash() {
                 muted
                 playsInline
                 preload="auto"
+                onPlaying={startPlayTimer}
                 onEnded={triggerExit}
                 onError={() => setUseWebpFallback(true)}
-                className="w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 object-contain"
+                className="w-[90vw] max-w-[680px] aspect-[3/1] object-contain"
               >
                 <source src="/assets/crafture-mascot-transparent.webm" type="video/webm" />
               </video>
             )}
-          </div>
+          </motion.div>
 
           {/* Skip Intro Button */}
-          <button
-            type="button"
-            onClick={triggerExit}
-            className="fixed bottom-6 right-6 z-30 text-xs font-semibold text-slate-500 hover:text-emerald-700 transition-colors px-3 py-1.5 rounded-lg"
-            style={{
-              background: isDarkTheme ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.04)',
-              color: isDarkTheme ? '#94A3B8' : '#64748B',
-            }}
-          >
-            Skip Intro →
-          </button>
+          {!isExiting && (
+            <button
+              type="button"
+              onClick={triggerExit}
+              className="fixed bottom-6 right-6 z-30 text-xs font-semibold text-slate-500 hover:text-emerald-700 transition-colors px-3 py-1.5 rounded-lg"
+              style={{
+                background: isDarkTheme ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.05)',
+                color: isDarkTheme ? '#94A3B8' : '#64748B',
+              }}
+            >
+              Skip Intro →
+            </button>
+          )}
         </motion.div>
       )}
     </AnimatePresence>
