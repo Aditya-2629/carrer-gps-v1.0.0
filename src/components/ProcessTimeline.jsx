@@ -1,56 +1,93 @@
-import React from 'react';
+'use client';
+
+import { motion } from 'framer-motion';
+import Icon from './Icons';
+import { useMascot } from '../context/MascotContext';
+
+const steps = [
+  {
+    icon: 'file',
+    title: 'Share your profile',
+    copy: 'Upload your resume and add your LinkedIn profile so the check can look at both together.',
+    tip: 'Uploading resume and LinkedIn together reveals mismatched job titles and buried skills immediately.',
+  },
+  {
+    icon: 'target',
+    title: 'See where you stand',
+    copy: 'Compare your experience with 90+ US job descriptions in your field. See missing skills and weak resume bullets.',
+    tip: 'Instead of generic tips, we benchmark every bullet against 90+ live US job posts in your target role.',
+  },
+  {
+    icon: 'route',
+    title: 'Get your action plan',
+    copy: 'Start with the fixes for this week, then follow your personal 30-, 60-, and 90-day roadmap.',
+    tip: 'Leave with exact fixes for this week plus a full 30/60/90 roadmap to convert applications into interviews.',
+  },
+];
 
 export default function ProcessTimeline() {
-  const steps = [
-    {
-      num: '01',
-      title: 'Upload Resume & LinkedIn',
-      desc: 'Drop in your current resume and LinkedIn link. No credit card or long forms needed — takes under 2 minutes.',
-    },
-    {
-      num: '02',
-      title: 'Compare Against 90+ US JDs',
-      desc: 'We check your profile against 90+ real US job descriptions in your field to spot missing keywords, layout errors, and weak bullets.',
-    },
-    {
-      num: '03',
-      title: 'Get Your Personalized 7-Day Action Plan & 30-60-90 Day Career Roadmap',
-      desc: 'Receive a clear report showing what to fix first, STAR Method bullet upgrades, and a step-by-step plan to land more interviews.',
-    },
-  ];
+  const mascot = useMascot();
 
   return (
-    <section className="section process-section" id="howitworks" aria-labelledby="process-heading">
-      <div className="container process-container">
+    <section className="section wrap" id="howitworks">
+      <div className="section-head">
+        <h2>
+          From profile to <em>plan.</em>
+        </h2>
+        <p>Three steps to understand where your search stands and what to do next.</p>
+      </div>
 
-        <div className="section-intro">
-          <div className="badge badge-emerald">How It Works</div>
-          <h2 className="section-heading text-balance" id="process-heading">
-            Three simple steps. <span className="gradient-text">Clear answers in 2 minutes.</span>
-          </h2>
-          <p className="section-subtext text-pretty">
-            Stop guessing what recruiters want. See the exact fixes that turn silent applications into phone screens.
-          </p>
-        </div>
+      <div className="steps-stage">
+        <svg className="steps-route-svg" viewBox="0 0 900 22" fill="none" aria-hidden="true">
+          <line x1="20" y1="11" x2="880" y2="11" stroke="var(--line)" strokeWidth="2" strokeDasharray="5 5" />
+          <motion.line
+            x1="20"
+            y1="11"
+            x2="880"
+            y2="11"
+            stroke="var(--green)"
+            strokeWidth="2.5"
+            initial={{ pathLength: 0 }}
+            whileInView={{ pathLength: 1 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          />
+          <motion.circle
+            cy="11"
+            r="4.5"
+            fill="#ff671b"
+            animate={{ cx: [20, 880, 20] }}
+            transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        </svg>
 
-        <div className="timeline-wrapper">
-          <div className="timeline-line-track">
-            <div className="timeline-fill-bar" id="timelineFillBar"></div>
-          </div>
-
-          <div className="timeline-steps-list">
-            {steps.map((step) => (
-              <div key={step.num} className="timeline-step-item">
-                <div className="step-badge-node tabular-nums">{step.num}</div>
-                <div className="step-card glass-panel" style={{ borderRadius: '18px' }}>
-                  <h3 className="step-card-title">{step.title}</h3>
-                  <p className="step-card-desc text-pretty">{step.desc}</p>
-                </div>
+        <ol className="steps">
+          {steps.map((step, i) => (
+            <motion.li
+              key={step.title}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.45, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              whileHover={{ y: -4 }}
+              onMouseEnter={() =>
+                mascot?.explain({
+                  label: step.title,
+                  text: step.tip,
+                  pose: i === 2 ? 'growth' : 'compass',
+                })
+              }
+            >
+              <div className="step-top">
+                <span className="step-icon">
+                  <Icon name={step.icon} size={26} />
+                </span>
               </div>
-            ))}
-          </div>
-        </div>
-
+              <h3>{step.title}</h3>
+              <p>{step.copy}</p>
+            </motion.li>
+          ))}
+        </ol>
       </div>
     </section>
   );

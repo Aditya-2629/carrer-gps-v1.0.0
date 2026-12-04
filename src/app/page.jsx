@@ -1,49 +1,42 @@
-import dynamic from 'next/dynamic';
 import HomeClientShell from '../components/HomeClientShell';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
-import CompanyMarquee from '../components/CompanyMarquee';
-import ProblemSection from '../components/ProblemSection';
-import BentoFeatures from '../components/BentoFeatures';
 import WhyCraftureStrip from '../components/WhyCraftureStrip';
-import CraftureNetworkSection from '../components/CraftureNetworkSection';
 import ProcessTimeline from '../components/ProcessTimeline';
+import BentoFeatures from '../components/BentoFeatures';
+import ProblemSection from '../components/ProblemSection';
+import CraftureNetworkSection from '../components/CraftureNetworkSection';
+import ComparisonSlider from '../components/ComparisonSlider';
+import PricingSection from '../components/PricingSection';
+import CommunitySection from '../components/CommunitySection';
+import CompanyMarquee from '../components/CompanyMarquee';
+import FaqSection from '../components/FaqSection';
 import FinalCta from '../components/FinalCta';
 import Footer from '../components/Footer';
-
-const ComparisonSlider = dynamic(() => import('../components/ComparisonSlider'));
-const PricingSection = dynamic(() => import('../components/PricingSection'));
-const CommunitySection = dynamic(() => import('../components/CommunitySection'));
-const FaqSection = dynamic(() => import('../components/FaqSection'));
+import MascotGuide from '../components/MascotGuide';
 
 export default function HomePage() {
   return (
     <HomeClientShell>
-      {/* Ambient Light Orbs Background */}
-      <div className="ambient-bg" aria-hidden="true">
-        <div className="orb orb-1"></div>
-        <div className="orb orb-2"></div>
-        <div className="orb orb-3"></div>
-        <div className="ambient-grid"></div>
-      </div>
-
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
       <Navbar />
-
-      <main role="main">
+      <main id="main" tabIndex={-1}>
         <Hero />
-        <CompanyMarquee />
-        <ProblemSection />
-        <BentoFeatures />
         <WhyCraftureStrip />
+        <ProcessTimeline />
+        <BentoFeatures />
+        <ProblemSection />
         <CraftureNetworkSection />
         <ComparisonSlider />
-        <ProcessTimeline />
         <PricingSection />
         <CommunitySection />
+        <CompanyMarquee />
         <FaqSection />
         <FinalCta />
       </main>
-
+      <MascotGuide />
       <Footer />
     </HomeClientShell>
   );

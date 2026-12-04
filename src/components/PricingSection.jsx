@@ -1,327 +1,234 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { appUrl } from './navigation';
+import Icon from './Icons';
+import { useMascot } from '../context/MascotContext';
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://carrer-gps-asess.onrender.com';
+const starterCore = [
+  'Full Career Health Report',
+  'Your Career GPS Score',
+  'See where you are stuck right now',
+  'Top blockers stopping your callbacks',
+];
+
+const starterExtended = [
+  'Exact fixes for your resume and LinkedIn',
+  'Step-by-step instructions to fix each issue',
+  'Simple tips matched to your job field',
+  'Your 7-Day & 30/60/90 Action Plan',
+  'Free 1-on-1 Career Coach call',
+];
+
+const eliteCore = [
+  'Everything in Career GPS AI',
+  'Up to 100 targeted applications per day',
+  'Dedicated US Career Coach',
+  'Full resume rewrite by a senior writer',
+];
+
+const eliteExtended = [
+  'LinkedIn profile makeover for recruiter searches',
+  'Weekly 1-on-1 live interview practice (STAR Method)',
+  'Offer & salary negotiation help with scripts',
+  'Direct WhatsApp & Slack access to your coach',
+  'Weekly live Q&A and hot job leads',
+];
+
+const aiCore = [
+  'Everything in the Free Plan',
+  'Full suite of 8 smart job search helpers',
+  'Up to 50 applications / day on US job boards',
+  'Short outreach messages to hiring managers',
+];
+
+const aiExtended = [
+  'Live tracker for applications & recruiter replies',
+  'Resume & LinkedIn updates for each target role',
+  'Polite automatic follow-up messages',
+  'Real-time US pay range & job market data',
+  'Weekly live Q&A with career coaches',
+];
+
+const plans = [
+  {
+    name: 'Starter',
+    core: starterCore,
+    extra: starterExtended,
+    info: 'A recruiter-built check of your resume and LinkedIn.',
+    href: appUrl,
+    action: 'Start free check',
+  },
+  {
+    name: 'Career GPS AI',
+    featured: true,
+    monthly: 150,
+    quarterly: 135,
+    core: aiCore,
+    extra: aiExtended,
+    info: 'Job matching, application tools, and tailored outreach.',
+    href: 'https://superprofile.bio/vp/6a46b68049a6e500138a886a',
+    action: 'Start AI plan',
+  },
+  {
+    name: 'Elite · AI + Coach',
+    monthly: 300,
+    quarterly: 270,
+    core: eliteCore,
+    extra: eliteExtended,
+    info: 'The complete AI toolkit with a dedicated US career coach.',
+    href: 'https://superprofile.bio/vp/6a46baf515e3cc0013660b1e',
+    action: 'Get AI and coaching',
+  },
+];
+
+function Features({ items }) {
+  return (
+    <ul className="included">
+      {items.map((item) => (
+        <li key={item}>
+          <Icon name="check" size={15} />
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function PricingSection() {
-  const [billingCycle, setBillingCycle] = useState('monthly');
-  const [expandedPlans, setExpandedPlans] = useState({
-    starter: false,
-    elite: false,
-    ai: false,
-  });
+  const [cycle, setCycle] = useState('monthly');
+  const [openExtra, setOpenExtra] = useState({});
+  const mascot = useMascot();
 
-  const toggleExpand = (planKey) => {
-    setExpandedPlans(prev => ({
-      ...prev,
-      [planKey]: !prev[planKey]
-    }));
-  };
-
-  const pricingData = {
-    monthly: {
-      elitePrice: '300',
-      eliteSub: null,
-      aiPrice: '150',
-      aiSub: null,
-    },
-    quarterly: {
-      elitePrice: '270',
-      eliteSub: 'Billed every 3 months ($810) — save $90',
-      aiPrice: '135',
-      aiSub: 'Billed every 3 months ($405) — save $45',
-    },
-  };
-
-  const currentPricing = pricingData[billingCycle];
-
-  const starterCore = [
-    'Full Career Health Report',
-    'Your Career GPS Score',
-    'See where you are stuck right now',
-    'Top blockers stopping your callbacks'
-  ];
-
-  const starterExtended = [
-    'Exact fixes for your resume and LinkedIn',
-    'Step-by-step instructions to fix each issue',
-    'Simple tips matched to your job field',
-    'Your 7-Day & 30/60/90 Action Plan',
-    'Free 1-on-1 Career Coach call'
-  ];
-
-  const eliteCore = [
-    'Everything in Career GPS AI',
-    'Up to 100 targeted applications per day',
-    'Dedicated US Career Coach',
-    'Full resume rewrite by a senior writer'
-  ];
-
-  const eliteExtended = [
-    'LinkedIn profile makeover for recruiter searches',
-    'Weekly 1-on-1 live interview practice (STAR Method)',
-    'Offer & salary negotiation help with scripts',
-    'Direct WhatsApp & Slack access to your coach',
-    'Weekly live Q&A and hot job leads'
-  ];
-
-  const aiCore = [
-    'Everything in the Free Plan',
-    'Full suite of 8 smart job search helpers',
-    'Up to 50 applications / day on US job boards',
-    'Short outreach messages to hiring managers'
-  ];
-
-  const aiExtended = [
-    'Live tracker for applications & recruiter replies',
-    'Resume & LinkedIn updates for each target role',
-    'Polite automatic follow-up messages',
-    'Real-time US pay range & job market data',
-    'Weekly live Q&A with career coaches'
-  ];
+  function changeCycle(next) {
+    setCycle(next);
+    mascot?.explain({
+      label: next === 'quarterly' ? 'Quarterly · 10% Off' : 'Monthly',
+      text:
+        next === 'quarterly'
+          ? 'Quarterly saves 10%: Career GPS AI is $405 every 3 months ($135/mo) and Elite is $810 every 3 months ($270/mo).'
+          : 'Monthly lets you cancel anytime with zero hidden fees or salary cut. Starter is always free.',
+      pose: 'growth',
+    });
+  }
 
   return (
-    <section className="section pricing-section" id="pricing" aria-labelledby="pricing-heading">
-      <div className="container">
-
-        <div className="section-intro text-center">
-          <div className="badge badge-emerald">Pricing</div>
-          <h2 className="section-heading" id="pricing-heading">
-            Simple, honest <span className="gradient-text">pricing.</span>
-          </h2>
-          <p className="section-subtext">No hidden fees. No cut of your salary. Cancel anytime.</p>
-        </div>
-
-        <div className="billing-toggle-wrap">
-          <div className="toggle-pill-container" role="radiogroup" aria-label="Billing frequency">
-            <button
-              className={`toggle-option ${billingCycle === 'monthly' ? 'active' : ''}`}
-              id="billingMonthlyBtn"
-              role="radio"
-              aria-checked={billingCycle === 'monthly'}
-              onClick={() => setBillingCycle('monthly')}
-            >
-              Monthly
-            </button>
-            <button
-              className={`toggle-option ${billingCycle === 'quarterly' ? 'active' : ''}`}
-              id="billingQuarterlyBtn"
-              role="radio"
-              aria-checked={billingCycle === 'quarterly'}
-              onClick={() => setBillingCycle('quarterly')}
-            >
-              3 Months <span className="badge-save">Save 10%</span>
-            </button>
+    <section id="pricing" className="tinted">
+      <div className="wrap section">
+        <div className="section-head">
+          <div>
+            <h2>
+              Choose your <em>level of support.</em>
+            </h2>
+            <p>No hidden fees or cut of your salary. Cancel anytime.</p>
+          </div>
+          <div className="segmented" aria-label="Billing frequency" role="group">
+            {['monthly', 'quarterly'].map((c) => {
+              const active = cycle === c;
+              return (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => changeCycle(c)}
+                  aria-pressed={active}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="billing-pill-bg"
+                      className="segmented-pill-bg"
+                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="segmented-label">
+                    {c === 'monthly' ? 'Monthly' : 'Quarterly · save 10%'}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        <div className="pricing-cards-grid">
-
-          {/* Plan 1: Starter (Free) */}
-          <div className="pricing-card glass-panel">
-            <div className="card-plan-header">
-              <span className="plan-label">Starter</span>
-              <div className="price-row">
-                <span className="price-val">Free</span>
-              </div>
-              <p className="plan-desc">Check your resume and LinkedIn against 90+ real US job descriptions — no credit card needed.</p>
-            </div>
-
-            <div className="plan-divider"></div>
-
-            <ul className="plan-features-list">
-              {starterCore.map((feature, i) => (
-                <li key={i}>
-                  <span className="check-emerald">✓</span> {feature}
-                </li>
-              ))}
-            </ul>
-
-            <div className={`pricing-features-accordion ${expandedPlans.starter ? 'is-open' : ''}`}>
-              <ul className="plan-features-list accordion-list">
-                {starterExtended.map((feature, i) => (
-                  <li key={i}>
-                    <span className="check-emerald">✓</span> {feature}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <button
-              type="button"
-              className={`pricing-dropdown-toggle ${expandedPlans.starter ? 'active' : ''}`}
-              onClick={() => toggleExpand('starter')}
-              aria-expanded={expandedPlans.starter}
-            >
-              <span>{expandedPlans.starter ? 'See less features' : 'See all features'}</span>
-              <svg
-                className={`chevron-icon ${expandedPlans.starter ? 'rotated' : ''}`}
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
+        <div className="plans">
+          {plans.map((plan, idx) => {
+            const expanded = Boolean(openExtra[plan.name]);
+            return (
+              <motion.article
+                className={`plan ${plan.featured ? 'is-featured' : ''}`}
+                key={plan.name}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.4, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={{ y: -3 }}
               >
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-
-            <div className="plan-action">
-              <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-block">
-                Start Free Check
-              </a>
-            </div>
-          </div>
-
-          {/* Plan 2: Elite · AI + Human (Most Popular) */}
-          <div className="pricing-card pricing-card-featured glass-panel">
-            <div className="featured-badge">Most Popular</div>
-
-            <div className="card-plan-header">
-              <span className="plan-label text-emerald">Elite · AI + Human Coach</span>
-              <div className="price-row">
-                <span className="price-currency">$</span>
-                <span className="price-val" id="priceValElite">{currentPricing.elitePrice}</span>
-                <span className="price-period">/month</span>
-              </div>
-              {currentPricing.eliteSub && (
-                <div className="billing-sub-note text-emerald" id="billingSubElite">
-                  {currentPricing.eliteSub}
+                <div className="plan-title-row">
+                  <h3>{plan.name}</h3>
+                  {plan.featured && <span className="plan-tag">Popular</span>}
                 </div>
-              )}
-              <p className="plan-desc">Best results. Every smart tool plus a dedicated US career coach guiding you all the way to a job offer.</p>
-            </div>
-
-            <div className="plan-divider"></div>
-
-            <ul className="plan-features-list">
-              {eliteCore.map((feature, i) => (
-                <li key={i}>
-                  <span className="check-emerald">✓</span> {feature}
-                </li>
-              ))}
-            </ul>
-
-            <div className={`pricing-features-accordion ${expandedPlans.elite ? 'is-open' : ''}`}>
-              <ul className="plan-features-list accordion-list">
-                {eliteExtended.map((feature, i) => (
-                  <li key={i}>
-                    <span className="check-emerald">✓</span> {feature}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <button
-              type="button"
-              className={`pricing-dropdown-toggle ${expandedPlans.elite ? 'active' : ''}`}
-              onClick={() => toggleExpand('elite')}
-              aria-expanded={expandedPlans.elite}
-            >
-              <span>{expandedPlans.elite ? 'See less features' : 'See all features'}</span>
-              <svg
-                className={`chevron-icon ${expandedPlans.elite ? 'rotated' : ''}`}
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-
-            <div className="plan-action">
-              <a href="https://superprofile.bio/vp/6a46baf515e3cc0013660b1e" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-block btn-shimmer">
-                Get Human + AI
-              </a>
-            </div>
-          </div>
-
-          {/* Plan 3: Career GPS AI */}
-          <div className="pricing-card glass-panel">
-            <div className="coming-soon-badge">Coming Soon</div>
-
-            <div className="card-plan-header">
-              <span className="plan-label text-emerald">Career GPS AI</span>
-              <div className="price-row">
-                <span className="price-currency">$</span>
-                <span className="price-val" id="priceValAi">{currentPricing.aiPrice}</span>
-                <span className="price-period">/month</span>
-              </div>
-              {currentPricing.aiSub && (
-                <div className="billing-sub-note" id="billingSubAi">
-                  {currentPricing.aiSub}
+                <p>{plan.info}</p>
+                <div className="price" aria-live="polite">
+                  <AnimatePresence mode="wait">
+                    <motion.strong
+                      key={plan.monthly ? `${plan.name}-${cycle}` : 'free'}
+                      className="tabular-nums"
+                      initial={{ opacity: 0, y: -8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 8 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      {plan.monthly ? '$' + plan[cycle] : 'Free'}
+                    </motion.strong>
+                  </AnimatePresence>
+                  {plan.monthly && <small>/ month</small>}
                 </div>
-              )}
-              <p className="plan-desc">24/7 job search help. Our tools find matching jobs, tailor your resume, and send follow-ups while you prepare for interviews.</p>
-            </div>
-
-            <div className="plan-divider"></div>
-
-            <ul className="plan-features-list">
-              {aiCore.map((feature, i) => (
-                <li key={i}>
-                  <span className="check-emerald">✓</span> {feature}
-                </li>
-              ))}
-            </ul>
-
-            <div className={`pricing-features-accordion ${expandedPlans.ai ? 'is-open' : ''}`}>
-              <ul className="plan-features-list accordion-list">
-                {aiExtended.map((feature, i) => (
-                  <li key={i}>
-                    <span className="check-emerald">✓</span> {feature}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <button
-              type="button"
-              className={`pricing-dropdown-toggle ${expandedPlans.ai ? 'active' : ''}`}
-              onClick={() => toggleExpand('ai')}
-              aria-expanded={expandedPlans.ai}
-            >
-              <span>{expandedPlans.ai ? 'See less features' : 'See all features'}</span>
-              <svg
-                className={`chevron-icon ${expandedPlans.ai ? 'rotated' : ''}`}
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-
-            <div className="plan-action">
-              <a href="https://superprofile.bio/vp/6a46b68049a6e500138a886a" target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-block">
-                Start AI Plan
-              </a>
-            </div>
-          </div>
-
+                <div className="billing-note tabular-nums">
+                  {plan.monthly
+                    ? cycle === 'monthly'
+                      ? 'Billed monthly'
+                      : `$${plan.quarterly * 3} billed every 3 months`
+                    : 'No credit card needed'}
+                </div>
+                <a
+                  className={'button ' + (plan.monthly ? 'outline' : 'primary')}
+                  href={plan.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {plan.action}
+                </a>
+                <Features items={plan.core} />
+                <div className="plan-extra-wrap">
+                  <button
+                    type="button"
+                    className="plan-extra-trigger"
+                    aria-expanded={expanded}
+                    onClick={() => setOpenExtra((prev) => ({ ...prev, [plan.name]: !prev[plan.name] }))}
+                  >
+                    <span>All plan features</span>
+                    <span className="faq-sign" aria-hidden="true">
+                      {expanded ? '−' : '+'}
+                    </span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {expanded && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                        style={{ overflow: 'hidden' }}
+                      >
+                        <Features items={plan.extra} />
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
-
-        <p className="pricing-micro-note text-center">
-          No long contracts · Month-to-month · Cancel from your dashboard anytime
-        </p>
-
       </div>
     </section>
   );

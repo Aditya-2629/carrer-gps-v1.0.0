@@ -62,9 +62,7 @@ export default function ThemeToggle({ className = '', showLabel = false }) {
       </span>
 
       {showLabel && (
-        <span className="theme-toggle-label">
-          {isDark ? 'Light Mode' : 'Dark Mode'}
-        </span>
+        <span className="theme-toggle-label">{isDark ? 'Light Mode' : 'Dark Mode'}</span>
       )}
     </button>
   );

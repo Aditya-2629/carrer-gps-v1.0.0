@@ -1,435 +1,418 @@
 'use client';
 
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { MagicCard, NumberTicker, TextMorph, CraftureMascot } from './MagicPrimitives';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import Icon from './Icons';
+import { useMascot } from '../context/MascotContext';
 
 const ROLE_DATA = {
   'Data Analyst': {
     score: 91,
     missing: ['SQL Window Functions', 'Power BI / Tableau', 'A/B Testing'],
-    matched: 'Matched 90+ US Analyst job posts',
   },
   'Software Engineer': {
     score: 94,
     missing: ['TypeScript', 'CI/CD Pipelines', 'System Design'],
-    matched: 'Matched 90+ US SWE job posts',
   },
   'Product Manager': {
     score: 89,
     missing: ['Go-to-Market', 'User Retention', 'Roadmap Ownership'],
-    matched: 'Matched 90+ US PM job posts',
   },
+};
+
+const SKILL_NOTES = {
+  'SQL Window Functions': 'Appears in 68% of US Data Analyst job posts—add it to a project bullet.',
+  'Power BI / Tableau': 'Move out of your skills list and pair with a stakeholder reporting outcome.',
+  'A/B Testing': 'Hiring managers look for experiment design and conversion lift metrics.',
+  TypeScript: 'Include production TypeScript scale or strict-typing migration outcomes.',
+  'CI/CD Pipelines': 'Show build speedups, automated checks, or release reliability wins.',
+  'System Design': 'Highlight latency, throughput, or architecture tradeoffs you owned.',
+  'Go-to-Market': 'Tie feature launches directly to adoption or pipeline metrics.',
+  'User Retention': 'Quantify cohort retention or churn reduction across quarters.',
+  'Roadmap Ownership': 'Show how you prioritized engineering bandwidth against revenue goals.',
 };
 
 const GUARD_BADGES = [
   {
-    id: 'buzzwords',
     label: 'AI Buzzwords',
+    level: 'Flagged: 4 clichés',
     tip: 'Removes stiff words like "synergy" or "spearheaded" that sound robotic to US recruiters.',
   },
   {
-    id: 'verbs',
     label: 'Repeated Verbs',
+    level: 'Flagged: 5 repeats',
     tip: 'Flags bullets that start with "Managed" or "Helped" five times in a row.',
   },
   {
-    id: 'star',
     label: 'STAR Check',
+    level: '3 bullets missing outcome',
     tip: 'Checks that each bullet shows the task, your action, and the real outcome.',
   },
 ];
 
 const FUNNEL_STAGES = [
   {
-    id: 'Apps',
     label: 'Apps',
+    rate: 100,
     fix: 'Day 1–2 Fix: Add top 6 missing skills from 90+ US JDs before sending more apps.',
   },
   {
-    id: 'Screens',
     label: 'Screens',
+    rate: 62,
     fix: 'Day 3–4 Fix: Update your LinkedIn headline and message the hiring manager directly.',
   },
   {
-    id: 'Tech',
     label: 'Tech',
+    rate: 38,
     fix: 'Day 5–6 Fix: Practice 5 real coding or role-specific problems using clear tradeoffs.',
   },
   {
-    id: 'Final',
     label: 'Final',
+    rate: 22,
     fix: 'Day 7 Fix: Prepare 4 STAR Method stories for team fit and salary negotiation.',
   },
 ];
 
-export default function BentoFeatures() {
-  const [activeRole, setActiveRole] = useState('Data Analyst');
-  const [starMode, setStarMode] = useState('star'); // 'weak' | 'star'
-  const [activeGuard, setActiveGuard] = useState('buzzwords');
-  const [linkedinFixed, setLinkedinFixed] = useState(false);
-  const [activeStage, setActiveStage] = useState('Apps');
+const tools = [
+  ['target', 'Role match', 'Shows how your resume stacks up against 90+ US job posts for your target role.'],
+  ['file', 'Resume bullets', 'Turns passive task bullets into outcome-driven STAR achievements.'],
+  ['layers', 'Language check', 'Catches AI clichés and repeated verbs before a US recruiter filters you out.'],
+  ['people', 'LinkedIn visibility', 'Aligns your headline and location with exact hiring-manager search queries.'],
+  ['route', 'Search funnel', 'Pinpoints which interview stage is stalling and maps your 7-day fix.'],
+];
 
-  const roleInfo = ROLE_DATA[activeRole];
-  const currentGuard = GUARD_BADGES.find((b) => b.id === activeGuard) || GUARD_BADGES[0];
-  const currentStage = FUNNEL_STAGES.find((s) => s.id === activeStage) || FUNNEL_STAGES[0];
+function ScoreGauge({ score }) {
+  const radius = 38;
+  const circumference = 2 * Math.PI * radius;
+  const dashOffset = circumference - (score / 100) * circumference;
 
   return (
-    <section className="section bento-section" id="features" aria-labelledby="features-heading">
-      <div className="container">
-        <div className="section-intro text-center">
-          <div className="badge badge-emerald">Interactive Preview</div>
-          <h2 className="section-heading text-balance" id="features-heading">
-            Try the tools <span className="gradient-text">right here on the page.</span>
+    <div className="score-gauge" aria-hidden="true">
+      <svg viewBox="0 0 96 96" width="96" height="96">
+        <circle cx="48" cy="48" r="44" className="gauge-ticks" />
+        <circle cx="48" cy="48" r={radius} className="gauge-track" />
+        <motion.circle
+          cx="48"
+          cy="48"
+          r={radius}
+          className="gauge-fill"
+          strokeDasharray={circumference}
+          initial={{ strokeDashoffset: circumference }}
+          animate={{ strokeDashoffset: dashOffset }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+        />
+      </svg>
+      <span className="gauge-center tabular-nums">{score}%</span>
+    </div>
+  );
+}
+
+function Choices({ labels, value, change }) {
+  return (
+    <div className="choices">
+      {labels.map((label) => (
+        <button
+          key={label}
+          type="button"
+          aria-pressed={value === label}
+          onClick={() => change(label)}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export default function BentoFeatures() {
+  const [tool, setTool] = useState('Role match');
+  const [role, setRole] = useState('Data Analyst');
+  const [selectedSkill, setSelectedSkill] = useState('SQL Window Functions');
+  const [bullet, setBullet] = useState('Original');
+  const [guard, setGuard] = useState(GUARD_BADGES[0].label);
+  const [profile, setProfile] = useState('Original');
+  const [stage, setStage] = useState('Apps');
+  const mascot = useMascot();
+
+  const selectedRole = ROLE_DATA[role];
+  const selectedGuard = GUARD_BADGES.find((g) => g.label === guard);
+  const selectedStage = FUNNEL_STAGES.find((s) => s.label === stage);
+
+  function selectTool(label, tip) {
+    setTool(label);
+    mascot?.explain({
+      label,
+      text: tip,
+      pose: label === 'LinkedIn visibility' ? 'network' : 'compass',
+    });
+  }
+
+  return (
+    <section id="features" className="tinted">
+      <div className="section wrap">
+        <div className="section-head">
+          <h2>
+            Inside your <em>career check.</em>
           </h2>
-          <p className="section-subtext text-pretty">
-            Click a role, flip a resume bullet, or test your LinkedIn visibility to see how Crafture Career GPS works.
+          <p>
+            Explore a sample report. Your own results will reflect your resume, LinkedIn profile,
+            and target role.
           </p>
         </div>
 
-        {/* 6-Card Interactive Fake-UI Bento Grid */}
-        <div className="bento-grid">
-
-          {/* Card 1: 90+ Real JD Keyword Scanner (2-col) */}
-          <MagicCard className="bento-card bento-span-8">
-            <div className="bento-card-content">
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginBottom: '12px' }}>
-                <span className="badge-emerald-sm">90+ Real JD Keyword Scanner</span>
-                <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--primary)' }}>
-                  <NumberTicker value={roleInfo.score} suffix="% Match" />
-                </div>
-              </div>
-              <h3 className="bento-title">Compare your resume against 90+ US job posts</h3>
-              <p className="bento-desc text-pretty">
-                Pick a target role below to see the exact missing skills recruiters look for first.
-              </p>
-
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '14px' }}>
-                {Object.keys(ROLE_DATA).map((role) => {
-                  const active = activeRole === role;
-                  return (
-                    <button
-                      key={role}
-                      type="button"
-                      onClick={() => setActiveRole(role)}
-                      style={{
-                        padding: '8px 14px',
-                        borderRadius: '10px',
-                        fontSize: '0.84rem',
-                        fontWeight: 600,
-                        border: active ? '1px solid #15803D' : '1px solid var(--border-subtle)',
-                        background: active ? '#15803D' : 'var(--bg-surface-muted)',
-                        color: active ? '#FFFFFF' : 'var(--text-secondary)',
-                        transition: 'all 150ms ease',
-                      }}
-                    >
-                      {role}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="bento-mockup terminal-mockup" style={{ marginTop: '16px', borderRadius: '16px' }}>
-              <div className="mockup-header">
-                <span className="file-name">{roleInfo.matched}</span>
-                <span className="badge-emerald-sm">TOP MISSING SKILLS</span>
-              </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '8px' }}>
-                {roleInfo.missing.map((skill) => (
-                  <span
-                    key={skill}
-                    style={{
-                      padding: '5px 10px',
-                      borderRadius: '8px',
-                      fontSize: '0.8rem',
-                      fontWeight: 600,
-                      background: 'var(--mint-bg)',
-                      color: 'var(--mint-text)',
-                      border: '1px solid var(--mint-border)',
-                    }}
-                  >
-                    + {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </MagicCard>
-
-          {/* Card 2: STAR Bullet Rewriter (1-col) */}
-          <MagicCard className="bento-card bento-span-4">
-            <div className="bento-card-content">
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '12px' }}>
-                <span className="badge-emerald-sm">STAR Bullet Rewriter</span>
+        <div className="toolkit">
+          <div className="tool-index" role="group" aria-label="Choose a sample tool">
+            {tools.map(([icon, label, tip]) => {
+              const active = tool === label;
+              return (
                 <button
+                  key={label}
                   type="button"
-                  onClick={() => setStarMode((m) => (m === 'weak' ? 'star' : 'weak'))}
-                  style={{
-                    padding: '5px 10px',
-                    borderRadius: '8px',
-                    fontSize: '0.78rem',
-                    fontWeight: 700,
-                    background: 'var(--bg-surface-muted)',
-                    border: '1px solid var(--border-subtle)',
-                    color: 'var(--primary)',
-                  }}
+                  aria-pressed={active}
+                  onClick={() => selectTool(label, tip)}
                 >
-                  {starMode === 'weak' ? 'Show STAR Fix' : 'Show Weak'}
-                </button>
-              </div>
-              <h3 className="bento-title">Turn vague lines into clear STAR stories</h3>
-            </div>
-
-            <div className="bento-mockup" style={{ marginTop: '12px', borderRadius: '16px', minHeight: '112px' }}>
-              <TextMorph textKey={starMode}>
-                {starMode === 'weak' ? (
-                  <div>
-                    <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--crimson-text)', marginBottom: '6px' }}>
-                      WEAK BULLET
-                    </div>
-                    <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-                      &ldquo;Helped the team with customer reports and fixed dashboard bugs.&rdquo;
-                    </p>
-                  </div>
-                ) : (
-                  <div>
-                    <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--primary)', marginBottom: '6px' }}>
-                      STAR METHOD FIX
-                    </div>
-                    <p style={{ fontSize: '0.88rem', color: 'var(--text-primary)', lineHeight: 1.5 }}>
-                      &ldquo;Rebuilt weekly customer reports in SQL so product managers could spot drop-offs faster.&rdquo;
-                    </p>
-                  </div>
-                )}
-              </TextMorph>
-            </div>
-          </MagicCard>
-
-          {/* Card 3: Words & Style Guard (1-col) */}
-          <MagicCard className="bento-card bento-span-4">
-            <div className="bento-card-content">
-              <span className="badge-emerald-sm" style={{ display: 'inline-block', marginBottom: '12px' }}>
-                Words &amp; Style Guard
-              </span>
-              <h3 className="bento-title">Sound like a real person</h3>
-              <p className="bento-desc text-pretty">
-                Hover or tap a check to see what we catch before you apply.
-              </p>
-
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '14px' }}>
-                {GUARD_BADGES.map((badge) => {
-                  const active = activeGuard === badge.id;
-                  return (
-                    <button
-                      key={badge.id}
-                      type="button"
-                      onMouseEnter={() => setActiveGuard(badge.id)}
-                      onClick={() => setActiveGuard(badge.id)}
-                      style={{
-                        padding: '6px 11px',
-                        borderRadius: '999px',
-                        fontSize: '0.78rem',
-                        fontWeight: 600,
-                        border: active ? '1px solid #10B981' : '1px solid var(--border-subtle)',
-                        background: active ? 'var(--mint-bg)' : 'var(--bg-surface-muted)',
-                        color: active ? 'var(--mint-text)' : 'var(--text-secondary)',
-                      }}
-                    >
-                      {badge.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="bento-mini-log" style={{ marginTop: '14px', borderRadius: '16px' }}>
-              <div className="log-row">{currentGuard.label}:</div>
-              <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', marginTop: '4px', lineHeight: 1.45 }}>
-                {currentGuard.tip}
-              </div>
-            </div>
-          </MagicCard>
-
-          {/* Card 4: LinkedIn Visibility Simulator (2-col) */}
-          <MagicCard className="bento-card bento-span-8">
-            <div className="bento-card-content">
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginBottom: '12px' }}>
-                <span className="badge-emerald-sm">LinkedIn Visibility Simulator</span>
-                <button
-                  type="button"
-                  onClick={() => setLinkedinFixed((f) => !f)}
-                  className={linkedinFixed ? 'btn btn-secondary btn-sm' : 'btn btn-primary btn-sm'}
-                  style={{ padding: '7px 14px', fontSize: '0.82rem' }}
-                >
-                  {linkedinFixed ? 'Reset Preview' : 'Apply Fix'}
-                </button>
-              </div>
-              <h3 className="bento-title">Show up in real Hiring Manager searches</h3>
-              <p className="bento-desc text-pretty">
-                Click <strong>Apply Fix</strong> to match your headline and Open-to-Work settings to your years of experience.
-              </p>
-            </div>
-
-            <div
-              className="bento-mockup"
-              style={{
-                marginTop: '14px',
-                borderRadius: '16px',
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-                gap: '16px',
-                alignItems: 'center',
-              }}
-            >
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-                  <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)' }}>
-                    HIRING MANAGER QUERIES
+                  {active && (
+                    <motion.span
+                      layoutId="active-tool-pill"
+                      className="tool-active-bg"
+                      transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="tool-btn-inner">
+                    <Icon name={icon} />
+                    <span>{label}</span>
+                    <Icon size={15} name="chevron" />
                   </span>
-                  <span
-                    className={linkedinFixed ? 'badge-emerald-sm' : 'badge-crimson-sm'}
-                  >
-                    {linkedinFixed ? 'Top 5% Match' : 'Page 6 (Hidden)'}
-                  </span>
-                </div>
-                <ol style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
-                  <li className="tabular-nums"><strong>1.</strong> &ldquo;Data Analyst SQL Tableau&rdquo;</li>
-                  <li className="tabular-nums"><strong>2.</strong> &ldquo;Product Analytics 3+ YOE&rdquo;</li>
-                  <li className="tabular-nums"><strong>3.</strong> &ldquo;Reporting Analyst US Remote&rdquo;</li>
-                </ol>
-              </div>
+                </button>
+              );
+            })}
+          </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)' }}>
-                  OPEN-TO-WORK &amp; YOE TAGS
-                </div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                  <span className="badge-emerald-sm">{linkedinFixed ? 'Mid-Level (3–5 YOE)' : 'Generic Title'}</span>
-                  <span className="badge-emerald-sm">{linkedinFixed ? 'US Remote + Hybrid' : 'City Missing'}</span>
-                </div>
-              </div>
-            </div>
-          </MagicCard>
-
-          {/* Card 5: 90-Day Funnel & 7-Day Plan (1-col) */}
-          <MagicCard className="bento-card bento-span-4">
-            <div className="bento-card-content">
-              <span className="badge-emerald-sm" style={{ display: 'inline-block', marginBottom: '12px' }}>
-                90-Day Funnel &amp; 7-Day Plan
-              </span>
-              <h3 className="bento-title">Fix your weakest stage first</h3>
-              <p className="bento-desc text-pretty">
-                Tap a stage to see your 7-Day action step.
-              </p>
-
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '6px', marginTop: '14px' }}>
-                {FUNNEL_STAGES.map((stage) => {
-                  const active = activeStage === stage.id;
-                  return (
-                    <button
-                      key={stage.id}
-                      type="button"
-                      onClick={() => setActiveStage(stage.id)}
-                      style={{
-                        padding: '8px 4px',
-                        borderRadius: '10px',
-                        fontSize: '0.76rem',
-                        fontWeight: 700,
-                        border: active ? '1px solid #15803D' : '1px solid var(--border-subtle)',
-                        background: active ? '#15803D' : 'var(--bg-surface-muted)',
-                        color: active ? '#FFFFFF' : 'var(--text-secondary)',
-                      }}
-                    >
-                      {stage.label}
-                    </button>
-                  );
-                })}
-              </div>
+          <div className="tool-paper">
+            <div className="paper-bar">
+              <span>CAREER GPS</span>
+              <span>SAMPLE REPORT</span>
             </div>
 
-            <div className="bento-mini-log" style={{ marginTop: '14px', borderRadius: '16px' }}>
-              <div style={{ fontSize: '0.84rem', color: 'var(--text-primary)', fontWeight: 500, lineHeight: 1.45 }}>
-                {currentStage.fix}
-              </div>
-            </div>
-          </MagicCard>
-
-          {/* Card 6: Crafture Engine (AnimatedBeam + Mascot, 1-col) */}
-          <MagicCard className="bento-card bento-span-8">
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap' }}>
-              <div style={{ flex: '1 1 260px' }}>
-                <span className="badge-emerald-sm" style={{ display: 'inline-block', marginBottom: '12px' }}>
-                  Crafture Career Engine
-                </span>
-                <h3 className="bento-title">Resume + LinkedIn, checked together</h3>
-                <p className="bento-desc text-pretty">
-                  Both profiles feed into one clear report so your story matches everywhere recruiters look.
-                </p>
-              </div>
-              <CraftureMascot size={56} />
-            </div>
-
-            {/* Animated SVG Beam connecting Resume & LinkedIn -> Crafture GPS */}
-            <div
-              className="bento-mockup"
-              style={{
-                marginTop: '16px',
-                borderRadius: '16px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '12px',
-                padding: '18px 20px',
-              }}
-            >
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                <div style={{ padding: '8px 14px', borderRadius: '10px', background: 'var(--bg-surface-white)', border: '1px solid var(--border-subtle)', fontSize: '0.82rem', fontWeight: 700 }}>
-                  Resume PDF
-                </div>
-                <div style={{ padding: '8px 14px', borderRadius: '10px', background: 'var(--bg-surface-white)', border: '1px solid var(--border-subtle)', fontSize: '0.82rem', fontWeight: 700 }}>
-                  LinkedIn URL
-                </div>
-              </div>
-
-              <svg viewBox="0 0 180 80" style={{ flex: 1, maxWidth: '200px', height: '72px' }} aria-hidden="true">
-                <path d="M 0 18 C 70 18, 100 40, 180 40" stroke="var(--border-subtle)" strokeWidth="2.5" fill="none" />
-                <path d="M 0 62 C 70 62, 100 40, 180 40" stroke="var(--border-subtle)" strokeWidth="2.5" fill="none" />
-                <motion.path
-                  d="M 0 18 C 70 18, 100 40, 180 40"
-                  stroke="#10B981"
-                  strokeWidth="2.5"
-                  strokeDasharray="12 14"
-                  fill="none"
-                  animate={{ strokeDashoffset: [26, 0] }}
-                  transition={{ duration: 1.4, repeat: Infinity, ease: 'linear' }}
-                />
-                <motion.path
-                  d="M 0 62 C 70 62, 100 40, 180 40"
-                  stroke="#15803D"
-                  strokeWidth="2.5"
-                  strokeDasharray="12 14"
-                  fill="none"
-                  animate={{ strokeDashoffset: [26, 0] }}
-                  transition={{ duration: 1.4, repeat: Infinity, ease: 'linear' }}
-                />
-              </svg>
-
-              <div
-                style={{
-                  padding: '12px 16px',
-                  borderRadius: '14px',
-                  background: '#15803D',
-                  color: '#FFFFFF',
-                  fontWeight: 700,
-                  fontSize: '0.86rem',
-                  textAlign: 'center',
-                }}
+            <AnimatePresence mode="wait">
+              <motion.div
+                className="tool-body"
+                key={tool}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               >
-                Career GPS Report
-              </div>
-            </div>
-          </MagicCard>
+                {tool === 'Role match' && (
+                  <>
+                    <h3>How does your resume match the role?</h3>
+                    <p>Choose a target role and tap a flagged skill to see why recruiters look for it.</p>
+                    <div className="field">
+                      <label htmlFor="target-role">Target role</label>
+                      <select
+                        id="target-role"
+                        value={role}
+                        onChange={(e) => {
+                          const next = e.target.value;
+                          setRole(next);
+                          const data = ROLE_DATA[next];
+                          setSelectedSkill(data.missing[0]);
+                          mascot?.explain({
+                            label: next,
+                            text: `${data.score}% sample match. Notice ${data.missing[0]} and ${data.missing[1]}—we check if they appear in real work bullets.`,
+                            pose: 'compass',
+                          });
+                        }}
+                      >
+                        {Object.keys(ROLE_DATA).map((name) => (
+                          <option key={name}>{name}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="sample-result sample-role-grid" aria-live="polite">
+                      <ScoreGauge score={selectedRole.score} />
+                      <div className="role-detail-col">
+                        <strong className="tabular-nums">
+                          {selectedRole.score}% <small>sample match</small>
+                        </strong>
+                        <p>Skills to check in your experience</p>
+                        <div className="tags" role="group" aria-label="Sample missing skills">
+                          {selectedRole.missing.map((skill, idx) => (
+                            <motion.button
+                              key={`${role}-${skill}`}
+                              type="button"
+                              className="skill-tag-btn"
+                              aria-pressed={selectedSkill === skill}
+                              onClick={() => {
+                                setSelectedSkill(skill);
+                                mascot?.explain({
+                                  label: skill,
+                                  text: SKILL_NOTES[skill],
+                                  pose: 'compass',
+                                });
+                              }}
+                              initial={{ opacity: 0, scale: 0.92 }}
+                              animate={{ opacity: 1, scale: 1 }}
+                              transition={{ duration: 0.2, delay: idx * 0.05 }}
+                            >
+                              {skill}
+                            </motion.button>
+                          ))}
+                        </div>
+                        {SKILL_NOTES[selectedSkill] && (
+                          <p className="skill-note">{SKILL_NOTES[selectedSkill]}</p>
+                        )}
+                      </div>
+                    </div>
+                  </>
+                )}
 
+                {tool === 'Resume bullets' && (
+                  <>
+                    <h3>Make an achievement specific.</h3>
+                    <p>Compare a vague bullet with a rewrite using the STAR method.</p>
+                    <Choices
+                      labels={['Original', 'STAR rewrite']}
+                      value={bullet}
+                      change={(val) => {
+                        setBullet(val);
+                        mascot?.explain({
+                          label: val,
+                          text:
+                            val === 'STAR rewrite'
+                              ? 'Notice the difference: concrete tool (SQL), stakeholder (product managers), and measurable outcome.'
+                              : 'Vague phrases like "helped the team" get skipped—switch to STAR rewrite to see the upgrade.',
+                          pose: val === 'STAR rewrite' ? 'growth' : 'compass',
+                        });
+                      }}
+                    />
+                    <AnimatePresence mode="wait">
+                      <motion.blockquote
+                        key={bullet}
+                        className={`sample-quote ${bullet === 'STAR rewrite' ? 'is-upgraded' : ''}`}
+                        initial={{ opacity: 0, x: bullet === 'STAR rewrite' ? 10 : -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.22 }}
+                      >
+                        {bullet === 'Original'
+                          ? '“Helped the team with customer reports and fixed dashboard bugs.”'
+                          : '“Rebuilt weekly customer reports in SQL so product managers could spot drop-offs faster.”'}
+                      </motion.blockquote>
+                    </AnimatePresence>
+                  </>
+                )}
+
+                {tool === 'Language check' && (
+                  <>
+                    <h3>Write the way you work.</h3>
+                    <p>Check the language behind each bullet before you apply.</p>
+                    <Choices
+                      labels={GUARD_BADGES.map((g) => g.label)}
+                      value={guard}
+                      change={(val) => {
+                        setGuard(val);
+                        const found = GUARD_BADGES.find((g) => g.label === val);
+                        mascot?.explain({
+                          label: val,
+                          text: found.tip,
+                          pose: 'compass',
+                        });
+                      }}
+                    />
+                    <div className="sample-result" aria-live="polite">
+                      <span className="guard-chip">{selectedGuard.level}</span>
+                      <p>{selectedGuard.tip}</p>
+                    </div>
+                  </>
+                )}
+
+                {tool === 'LinkedIn visibility' && (
+                  <>
+                    <h3>Meet a recruiter’s search terms.</h3>
+                    <p>See how titles and location settings affect a sample profile.</p>
+                    <Choices
+                      labels={['Original', 'Apply fix']}
+                      value={profile}
+                      change={(val) => {
+                        setProfile(val);
+                        mascot?.explain({
+                          label: `LinkedIn · ${val}`,
+                          text:
+                            val === 'Apply fix'
+                              ? 'Aligned with US hiring-manager searches so your profile appears in recruiter filters.'
+                              : 'Generic titles and missing city tags hide qualified profiles from US recruiter searches.',
+                          pose: 'network',
+                        });
+                      }}
+                    />
+                    <div className="sample-result" aria-live="polite">
+                      <strong>
+                        {profile === 'Original'
+                          ? 'Generic title · City missing'
+                          : 'Mid-level analyst · US remote or hybrid'}
+                      </strong>
+                      <div className="visibility-meter" aria-hidden="true">
+                        <span>Recruiter search match</span>
+                        <div className="meter-bar">
+                          <motion.div
+                            className="meter-fill"
+                            animate={{ width: profile === 'Original' ? '34%' : '88%' }}
+                            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                          />
+                        </div>
+                      </div>
+                      <p>Example hiring manager searches</p>
+                      <ul>
+                        <li>Data Analyst SQL Tableau</li>
+                        <li>Product Analytics 3+ YOE</li>
+                        <li>Reporting Analyst US Remote</li>
+                      </ul>
+                    </div>
+                  </>
+                )}
+
+                {tool === 'Search funnel' && (
+                  <>
+                    <h3>Find your next action.</h3>
+                    <p>Select the stage where your applications tend to stall.</p>
+                    <Choices
+                      labels={FUNNEL_STAGES.map((s) => s.label)}
+                      value={stage}
+                      change={(val) => {
+                        setStage(val);
+                        const st = FUNNEL_STAGES.find((s) => s.label === val);
+                        mascot?.explain({
+                          label: `${val} Stage`,
+                          text: st.fix,
+                          pose: 'compass',
+                        });
+                      }}
+                    />
+                    <div className="funnel-bars" aria-hidden="true">
+                      {FUNNEL_STAGES.map((s) => (
+                        <div key={s.label} className={`funnel-col ${s.label === stage ? 'is-selected' : ''}`}>
+                          <div className="funnel-track">
+                            <motion.div
+                              className="funnel-fill"
+                              initial={{ height: 0 }}
+                              animate={{ height: `${s.rate}%` }}
+                              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                            />
+                          </div>
+                          <small>{s.label}</small>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="sample-result" aria-live="polite">
+                      {selectedStage.fix}
+                    </p>
+                  </>
+                )}
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
     </section>

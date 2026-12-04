@@ -1,102 +1,94 @@
 'use client';
-
-import React, { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
+import Brand from './Brand';
+import Icon from './Icons';
 import ThemeToggle from './ThemeToggle';
-
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://carrer-gps-asess.onrender.com';
+import { appUrl, extraLinks, primaryLinks } from './navigation';
 
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [activeNav, setActiveNav] = useState('hero');
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('');
+  const toggle = useRef(null);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 260, damping: 32, restDelta: 0.001 });
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
-      const sections = ['hero', 'problem', 'features', 'beforeafter', 'howitworks', 'pricing', 'faq'];
-      const scrollPos = window.scrollY + 180;
-      for (const id of sections) {
-        const el = document.getElementById(id);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPos >= top && scrollPos < top + height) {
-            setActiveNav(id);
-            break;
-          }
-        }
-      }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
+      },
+      { rootMargin: '-10% 0px -55% 0px' },
+    );
+    document.querySelectorAll('main section[id]').forEach((section) => observer.observe(section));
+    const desktop = matchMedia('(min-width: 801px)');
+    const close = () => setOpen(false);
+    desktop.addEventListener('change', close);
+    return () => {
+      observer.disconnect();
+      desktop.removeEventListener('change', close);
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  function link([id, name]) {
+    return (
+      <a
+        key={id}
+        href={'#' + id}
+        aria-current={active === id ? 'location' : undefined}
+        onClick={() => setOpen(false)}
+      >
+        {name}
+      </a>
+    );
+  }
+
   return (
-    <header className={`header ${isScrolled ? 'scrolled' : ''}`} role="banner" id="mainHeader">
-      <div className="container nav-container">
-        <a href="#hero" className="brand-logo" aria-label="Crafture Career GPS Home" onClick={() => setIsDrawerOpen(false)}>
-          <img src="/assets/images/crafture-logo.png" alt="Crafture Logo" className="brand-logo-img" width="136" height="40" />
-          
-        </a>
-
-        <nav aria-label="Primary Navigation" className="desktop-nav">
-          <ul className="nav-links">
-            <li><a href="#problem" className={`nav-link ${activeNav === 'problem' ? 'active' : ''}`}>Why No Calls</a></li>
-            <li><a href="#features" className={`nav-link ${activeNav === 'features' ? 'active' : ''}`}>Tools</a></li>
-            <li><a href="#beforeafter" className={`nav-link ${activeNav === 'beforeafter' ? 'active' : ''}`}>Before &amp; After</a></li>
-            <li><a href="#howitworks" className={`nav-link ${activeNav === 'howitworks' ? 'active' : ''}`}>How It Works</a></li>
-            <li><a href="#pricing" className={`nav-link ${activeNav === 'pricing' ? 'active' : ''}`}>Pricing</a></li>
-            <li><a href="#faq" className={`nav-link ${activeNav === 'faq' ? 'active' : ''}`}>FAQ</a></li>
-          </ul>
+    <header
+      className="masthead"
+      onKeyDown={(e) => {
+        if (open && e.key === 'Escape') {
+          setOpen(false);
+          toggle.current.focus();
+        }
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+    >
+      <div className="wrap nav-inner">
+        <Brand />
+        <nav className="desktop-links" aria-label="Primary">
+          {primaryLinks.map(link)}
         </nav>
-
-        <div className="nav-actions">
+        <div className="nav-end">
           <ThemeToggle />
-
-          <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-shimmer btn-sm nav-cta" id="navFreeAnalysisBtn">
-            <span>Start Free Check</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </a>
-
-          <button
-            className="mobile-nav-toggle"
-            id="mobileMenuBtn"
-            aria-label="Toggle navigation menu"
-            aria-expanded={isDrawerOpen}
-            onClick={() => setIsDrawerOpen(prev => !prev)}
+          <a
+            className="button primary nav-cta"
+            href={appUrl}
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
+            Start free check
+          </a>
+          <button
+            className="icon-button menu-toggle"
+            ref={toggle}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            onClick={() => setOpen(!open)}
+          >
+            <Icon name={open ? 'close' : 'menu'} />
           </button>
         </div>
       </div>
-
-      <div className={`mobile-drawer ${isDrawerOpen ? 'open' : ''}`} id="mobileDrawer" style={{ display: isDrawerOpen ? 'flex' : 'none' }}>
-        <a href="#hero" className="mobile-link" onClick={() => setIsDrawerOpen(false)}>Home</a>
-        <a href="#problem" className="mobile-link" onClick={() => setIsDrawerOpen(false)}>Why No Calls</a>
-        <a href="#features" className="mobile-link" onClick={() => setIsDrawerOpen(false)}>Tools</a>
-        <a href="#beforeafter" className="mobile-link" onClick={() => setIsDrawerOpen(false)}>Before &amp; After</a>
-        <a href="#howitworks" className="mobile-link" onClick={() => setIsDrawerOpen(false)}>How It Works</a>
-        <a href="#pricing" className="mobile-link" onClick={() => setIsDrawerOpen(false)}>Pricing</a>
-        <a href="#community" className="mobile-link" onClick={() => setIsDrawerOpen(false)}>Reviews</a>
-        <a href="#faq" className="mobile-link" onClick={() => setIsDrawerOpen(false)}>FAQ</a>
-
-        <div className="mobile-drawer-theme-row">
-          <span className="mobile-theme-text">Theme</span>
-          <ThemeToggle showLabel={true} className="mobile-theme-btn" />
-        </div>
-
-        <div className="mobile-drawer-cta">
-          <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-block">
-            Check My Job Search
-          </a>
-        </div>
-      </div>
+      {open && (
+        <nav id="mobile-nav" className="mobile-links wrap" aria-label="Mobile">
+          {[...primaryLinks, ...extraLinks].map(link)}
+        </nav>
+      )}
+      <motion.div className="nav-progress-rail" style={{ scaleX }} aria-hidden="true" />
     </header>
   );
 }

@@ -1,5 +1,5 @@
 import './globals.css';
-import { ThemeProvider } from '../context/ThemeContext';
+import AppProviders from '../components/AppProviders';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://careergps.io';
 const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://carrer-gps-asess.onrender.com';
@@ -85,7 +85,8 @@ const softwareAppSchema = {
       name: 'Free Career Check',
       price: '0',
       priceCurrency: 'USD',
-      description: 'Full Career Health Report, ATS check against 90+ US JDs, and 7-Day & 30/60/90 Action Plan.',
+      description:
+        'Full Career Health Report, ATS check against 90+ US JDs, and 7-Day & 30/60/90 Action Plan.',
     },
     {
       '@type': 'Offer',
@@ -102,13 +103,6 @@ const softwareAppSchema = {
       description: 'Full AI tools plus a dedicated US career coach and weekly 1-on-1 prep.',
     },
   ],
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.9',
-    reviewCount: '850',
-    bestRating: '5',
-    worstRating: '1',
-  },
 };
 
 const faqSchema = {
@@ -179,17 +173,19 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap"
-          rel="stylesheet"
+          rel="preload"
+          href="/assets/fonts/inter-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
         />
         <link
           rel="preload"
-          as="video"
-          href="/assets/crafture-mascot-transparent.webm"
-          type="video/webm"
+          href="/assets/fonts/instrument-serif-italic.woff"
+          as="font"
+          type="font/woff"
+          crossOrigin="anonymous"
         />
         <script
           dangerouslySetInnerHTML={{
@@ -210,7 +206,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <AppProviders>{children}</AppProviders>
       </body>
     </html>
   );
