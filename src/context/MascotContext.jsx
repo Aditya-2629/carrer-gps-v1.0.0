@@ -66,8 +66,7 @@ export function MascotProvider({ children }) {
   const [activeSection, setActiveSection] = useState('hero');
   const [overrideTip, setOverrideTip] = useState(null);
   const [expanded, setExpanded] = useState(false);
-  const [introRevealed, setIntroRevealed] = useState(false);
-  const [introReplaySignal, setIntroReplaySignal] = useState(0);
+
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll('main section[id]'));
@@ -101,16 +100,6 @@ export function MascotProvider({ children }) {
     setOverrideTip(null);
   }, []);
 
-  const markIntroRevealed = useCallback(() => {
-    setIntroRevealed(true);
-  }, []);
-
-  const replayIntro = useCallback(() => {
-    setIntroRevealed(false);
-    setIntroReplaySignal((n) => n + 1);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
-
   const currentTip = overrideTip || SECTION_GUIDANCE[activeSection] || SECTION_GUIDANCE.hero;
 
   const value = useMemo(
@@ -122,10 +111,6 @@ export function MascotProvider({ children }) {
       explain,
       clearExplain,
       isCustomTip: Boolean(overrideTip),
-      introRevealed,
-      introReplaySignal,
-      markIntroRevealed,
-      replayIntro,
     }),
     [
       activeSection,
@@ -134,10 +119,6 @@ export function MascotProvider({ children }) {
       explain,
       clearExplain,
       overrideTip,
-      introRevealed,
-      introReplaySignal,
-      markIntroRevealed,
-      replayIntro,
     ],
   );
 

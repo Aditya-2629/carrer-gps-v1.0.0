@@ -59,7 +59,6 @@ export default function HeroTerrain3D({
   onFallback,
   resetSignal,
   dropSignal = 0,
-  introRevealed = true,
 }) {
   const containerRef = useRef(null);
   const activeIdRef = useRef(activeWaypoint);
@@ -87,11 +86,9 @@ export default function HeroTerrain3D({
   }, [resetSignal]);
 
   useEffect(() => {
-    if (introRevealed) {
-      dropStateRef.current = { startAt: performance.now(), active: true };
-      requestRenderRef.current();
-    }
-  }, [introRevealed, dropSignal]);
+    dropStateRef.current = { startAt: performance.now(), active: true };
+    requestRenderRef.current();
+  }, [dropSignal]);
 
   useEffect(() => {
     onSelectRef.current = onSelectWaypoint;

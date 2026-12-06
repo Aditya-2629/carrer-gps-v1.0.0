@@ -1,9 +1,10 @@
 'use client';
 
-import { useCallback, useState, useSyncExternalStore } from 'react';
+import { useCallback, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { motion } from 'framer-motion';
 import Icon from './Icons';
+import { useReducedMotionPreference } from './useReducedMotionPreference';
 import { TERRAIN_WAYPOINTS } from './terrainWaypoints';
 import { useMascot } from '../context/MascotContext';
 
@@ -16,17 +17,8 @@ const QUADRANT_CLIP_PATHS = [
   { id: 'se', clip: 'inset(50% 0 0 50%)', delay: 0.42, x: 16, y: -96 },
 ];
 
-const motionQuery = '(prefers-reduced-motion: reduce)';
-function subscribeMotion(callback) {
-  const query = window.matchMedia(motionQuery);
-  query.addEventListener('change', callback);
-  return () => query.removeEventListener('change', callback);
-}
-const readReducedMotion = () => window.matchMedia(motionQuery).matches;
-const serverReducedMotion = () => false;
-
 export default function TerrainFigure() {
-  const reduceMotion = useSyncExternalStore(subscribeMotion, readReducedMotion, serverReducedMotion);
+  const reduceMotion = useReducedMotionPreference();
   const [failed, setFailed] = useState(false);
   const [webglReady, setWebglReady] = useState(false);
   const [webglFallback, setWebglFallback] = useState(false);
@@ -34,7 +26,6 @@ export default function TerrainFigure() {
   const [resetSignal, setResetSignal] = useState(0);
   const [dropSignal, setDropSignal] = useState(0);
   const mascot = useMascot();
-  const introRevealed = mascot ? mascot.introRevealed : true;
 
   const currentWaypoint =
     TERRAIN_WAYPOINTS.find((w) => w.id === activeWaypoint) || TERRAIN_WAYPOINTS[3];
@@ -95,7 +86,7 @@ export default function TerrainFigure() {
                 <motion.picture
                   key={q.id}
                   style={{ clipPath: q.clip }}
-                  initial={!reduceMotion && introRevealed ? { opacity: 0, x: q.x, y: q.y, scale: 0.94 } : false}
+                  initial={!reduceMotion && dropSignal > 0 ? { opacity: 0, x: q.x, y: q.y, scale: 0.94 } : false}
                   animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
                   transition={{ duration: reduceMotion ? 0 : 0.72, delay: reduceMotion ? 0 : q.delay, ease: [0.16, 1, 0.3, 1] }}
                 >
@@ -127,7 +118,6 @@ export default function TerrainFigure() {
             onFallback={() => setWebglFallback(true)}
             resetSignal={resetSignal}
             dropSignal={dropSignal}
-            introRevealed={introRevealed}
           />
         )}
 

@@ -1,8 +1,10 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { useMascot } from '../context/MascotContext';
 import Icon from './Icons';
+import { useReducedMotionPreference } from './useReducedMotionPreference';
 
 const MILESTONES = [
   'Profile upload',
@@ -13,6 +15,18 @@ const MILESTONES = [
 
 export default function HeroBaselineStage() {
   const mascot = useMascot();
+  const guideRef = useRef(null);
+  const videoRef = useRef(null);
+  const visible = useInView(guideRef, { once: true, amount: 0.35 });
+  const reducedMotion = useReducedMotionPreference();
+  const [walking, setWalking] = useState(false);
+
+  function replayWalk() {
+    const video = videoRef.current;
+    if (!video) return;
+    video.currentTime = 0;
+    video.play().catch(() => setWalking(false));
+  }
 
   return (
     <motion.div
@@ -50,9 +64,10 @@ export default function HeroBaselineStage() {
           />
         </svg>
 
-        <div className="baseline-stage-content">
+        <div className="baseline-stage-content" ref={guideRef}>
           <motion.div
             className="baseline-mascot-slot"
+            data-walking={!reducedMotion && walking}
             animate={{ y: [0, -4, 0] }}
             transition={{ duration: 1.4, ease: 'easeInOut' }}
           >
@@ -63,6 +78,20 @@ export default function HeroBaselineStage() {
               height="100"
               className="standing-media"
             />
+            {visible && !reducedMotion && (
+              <video
+                ref={videoRef}
+                className="baseline-walk"
+                src="/assets/crafture-mascot-transparent.webm"
+                muted
+                playsInline
+                autoPlay
+                aria-hidden="true"
+                onPlaying={() => setWalking(true)}
+                onEnded={() => setWalking(false)}
+                onError={() => setWalking(false)}
+              />
+            )}
           </motion.div>
 
           <div className="baseline-speech">
@@ -94,14 +123,12 @@ export default function HeroBaselineStage() {
                 : 'Select a stop on the map. I’ll explain how each part of your career check works.'}
             </p>
             <div className="baseline-actions">
-              <button
-                type="button"
-                className="baseline-action-btn"
-                onClick={() => mascot?.replayIntro()}
-              >
-                <Icon name="play" size={14} />
-                Replay intro
-              </button>
+              {!reducedMotion && (
+                <button type="button" className="baseline-action-btn" onClick={replayWalk}>
+                  <Icon name="play" size={14} />
+                  Replay mascot walk
+                </button>
+              )}
               <a href="#features" className="baseline-link-btn">
                 Inspect sample toolkit
               </a>

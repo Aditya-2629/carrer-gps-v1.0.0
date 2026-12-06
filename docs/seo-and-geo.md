@@ -15,7 +15,7 @@ Set `NEXT_PUBLIC_SITE_URL` to the actual public marketing origin before building
 - The homepage contains an Organization, SoftwareApplication and FAQPage JSON-LD graph. FAQ answers come from the same source as the visible accordion, `src/content/faqs.js`.
 - The application offers match the default monthly prices shown on the page. No aggregate rating or invented review count is included.
 - `robots.txt` allows crawling and links to the sitemap. Unknown routes return a 404 with `noindex` and do not inherit homepage structured data.
-- Local fonts and reserved illustration dimensions limit layout shifts. WebGL loads separately; the closing scene loads near the viewport. Both scenes stop rendering at rest.
+- Local fonts and reserved illustration dimensions limit layout shifts. The terrain’s WebGL scene loads separately and stops rendering at rest.
 
 ## Production verification still required
 

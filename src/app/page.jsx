@@ -1,4 +1,3 @@
-import HomeClientShell from '../components/HomeClientShell';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
 import WhyCraftureStrip from '../components/WhyCraftureStrip';
@@ -105,7 +104,7 @@ const structuredData = {
 
 export default function HomePage() {
   return (
-    <HomeClientShell>
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -132,6 +131,6 @@ export default function HomePage() {
       </main>
       <MascotGuide />
       <Footer />
-    </HomeClientShell>
+    </>
   );
 }
