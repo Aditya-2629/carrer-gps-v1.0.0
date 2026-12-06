@@ -7,20 +7,11 @@ export default function Footer() {
         <div className="footer-top">
           <a className="footer-wordmark" href="#hero" aria-label="Crafture Career GPS, back to top">
             <img
-              src="/assets/images/crafture-logo.png"
+              src="/assets/images/crafture-logo-display.webp"
               width="200"
               height="67"
               loading="lazy"
               alt="Crafture — Your journey to excellence starts here"
-              className="logo-light"
-            />
-            <img
-              src="/assets/images/crafture-logo-dark.webp"
-              width="200"
-              height="67"
-              loading="lazy"
-              alt="Crafture — Your journey to excellence starts here"
-              className="logo-dark"
             />
           </a>
           <nav aria-label="Footer">

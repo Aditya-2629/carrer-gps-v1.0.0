@@ -12,10 +12,11 @@ export default function Hero() {
       <div className="wrap hero-layout">
         <motion.div
           className="hero-copy"
-          initial={{ opacity: 0, y: 14 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
         >
+          <div className="eyebrow"><span className="rule"/>RESUME &amp; LINKEDIN CHECK</div>
           <h1 id="hero-title">
             Your career,
             <br />
@@ -47,7 +48,7 @@ export default function Hero() {
           </div>
         </motion.div>
         <motion.div
-          initial={{ opacity: 0, scale: 0.97 }}
+          initial={false}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
         >

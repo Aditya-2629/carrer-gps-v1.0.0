@@ -73,17 +73,16 @@ export function MascotProvider({ children }) {
     const sections = Array.from(document.querySelectorAll('main section[id]'));
     if (!sections.length) return;
 
+    let previousSection = null;
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             const nextId = entry.target.id;
-            setActiveSection((prev) => {
-              if (prev !== nextId) {
-                setOverrideTip(null);
-              }
-              return nextId;
-            });
+            if (previousSection === nextId) continue;
+            previousSection = nextId;
+            setActiveSection(nextId);
+            setOverrideTip((tip) => tip?.section === nextId ? tip : null);
           }
         }
       },

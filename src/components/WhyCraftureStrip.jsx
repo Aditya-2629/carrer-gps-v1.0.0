@@ -47,7 +47,7 @@ export default function WhyCraftureStrip() {
           <motion.div
             className="fact"
             key={fact.label}
-            initial={{ opacity: 0, y: 12 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.42, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}

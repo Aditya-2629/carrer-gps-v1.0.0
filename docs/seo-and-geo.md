@@ -1,125 +1,26 @@
-# Career GPS — SEO & Generative Engine Optimization (GEO) Manual
+# Crafture Career GPS: search configuration
 
-> **Objective:** Maximize visibility on Google SERPs, Bing, and AI search engines (ChatGPT Search, Perplexity AI, Google Gemini, Claude Search).
+The marketing page is rendered to HTML by Next.js. Its headings, plan details and FAQ answers are available before JavaScript runs. The 3D map is an enhancement with an immediate image fallback.
 
----
+## Domain configuration
 
-## 1. Structured Data (JSON-LD Schemas)
+Set `NEXT_PUBLIC_SITE_URL` to the actual public marketing origin before building for production. The current fallback is `https://careergps.io`; this repository does not verify ownership or deployment at that domain. See `.env.example`.
 
-Career GPS embeds 3 enterprise-grade JSON-LD schemas inside [`index.html`](file:///c:/Users/hp/Desktop/ADITYA/exp/referso%20clone/index.html) to enable Google Rich Snippets and accurate AI knowledge extraction.
+`src/content/site.js` supplies that origin to canonical links, Open Graph URLs, organization data, `robots.txt` and `sitemap.xml`. `NEXT_PUBLIC_APP_URL` independently controls the assessment destination.
 
-### 1.1 `SoftwareApplication` Schema
+## Implemented metadata
 
-Allows search engines to display star ratings, product category, and verified pricing directly on search result pages:
+- The homepage title and description describe the resume and LinkedIn check.
+- Open Graph and Twitter cards use `/assets/images/career-check-preview.jpg`, a 1200 × 630 image featuring the original Crafture logo and terrain.
+- The homepage contains an Organization, SoftwareApplication and FAQPage JSON-LD graph. FAQ answers come from the same source as the visible accordion, `src/content/faqs.js`.
+- The application offers match the default monthly prices shown on the page. No aggregate rating or invented review count is included.
+- `robots.txt` allows crawling and links to the sitemap. Unknown routes return a 404 with `noindex` and do not inherit homepage structured data.
+- Local fonts and reserved illustration dimensions limit layout shifts. WebGL loads separately; the closing scene loads near the viewport. Both scenes stop rendering at rest.
 
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Career GPS",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Web, Cloud, All Devices",
-  "url": "https://careergps.io",
-  "description": "Career GPS is an AI-powered Career Operating System that identifies job search bottlenecks, automates ATS resume tailoring, and deploys autonomous agents for candidate applications.",
-  "offers": [
-    {
-      "@type": "Offer",
-      "name": "Starter Plan",
-      "price": "0",
-      "priceCurrency": "USD",
-      "description": "1 Career Health Analysis, ATS Diagnostic scan, 5 AI optimizations"
-    },
-    {
-      "@type": "Offer",
-      "name": "Career GPS AI Plan",
-      "price": "150",
-      "priceCurrency": "USD",
-      "billingDuration": "P1M",
-      "description": "Full AI job search team (8 agents), up to 50 applications per day"
-    },
-    {
-      "@type": "Offer",
-      "name": "Elite AI + Human Plan",
-      "price": "300",
-      "priceCurrency": "USD",
-      "billingDuration": "P1M",
-      "description": "Full AI agents plus dedicated US recruitment consultant and 1:1 coaching"
-    }
-  ],
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "reviewCount": "850",
-    "bestRating": "5",
-    "worstRating": "1"
-  }
-}
-```
+## Production verification still required
 
-### 1.2 `Organization` Schema
+After deploying to the confirmed domain, inspect the live canonical, sitemap, robots file, social image and assessment links. Submit the sitemap and inspect the homepage in Google Search Console. Run the Rich Results Test against the public URL and collect real-user Core Web Vitals.
 
-Establishes brand ownership, authority, and official links:
+Valid structured data does not guarantee a special search appearance, indexing, rankings, or AI-search citations. In particular, Google's software-app rich-result requirements include a qualifying rating or review; this implementation deliberately does not manufacture one. FAQ rich results also have restricted eligibility.
 
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Career GPS",
-  "url": "https://careergps.io",
-  "logo": "https://careergps.io/crafture-logo.png",
-  "sameAs": ["https://carrer-gps-asess.onrender.com/"]
-}
-```
-
-### 1.3 `FAQPage` Schema (High-Value AI Citation Engine)
-
-AI engines (ChatGPT, Perplexity, Gemini) query structured FAQ schemas to construct direct answers with source attribution. 6 questions with exact verbatim answers are embedded:
-
-1. **How does Career GPS automate my job applications?**
-2. **Will my resume pass Applicant Tracking Systems (ATS)?**
-3. **What is the role of the Human Consultant in the Elite plan?**
-4. **Why not buy separate AI tools like ChatGPT or resume builders?**
-5. **Is Career GPS free to try?**
-6. **Can I upgrade or cancel later?**
-
----
-
-## 2. On-Page Search Hierarchy & Meta Tags
-
-### 2.1 Heading Hierarchy
-
-- **Strict Single `<h1>`:** Located in [`src/components/Hero.jsx`](file:///c:/Users/hp/Desktop/ADITYA/exp/referso%20clone/src/components/Hero.jsx):  
-  _"Everything Between You and Your Next U.S. Job — In One Place."_
-- **Logical `<h2>` Sections:**
-  - `Why The Job Search Feels Broken` (Problem Section)
-  - `Your Career Health Diagnostic` (Diagnostic Section)
-  - `Your Dedicated AI Search Team` (Bento Features)
-  - `Before & After Career GPS` (Comparison Slider)
-  - `The Dual Engine: AI Scale + Human Strategy` (Human + AI)
-  - `Transparent, Predictable Investment` (Pricing Section)
-  - `Your 4-Phase Roadmap to Offer Letters` (Process Timeline)
-  - `Real Engineers & Leaders Landing Real Offers` (Community Section)
-  - `Frequently Asked Questions` (FAQ Section)
-
-### 2.2 Social Metadata (Open Graph & Twitter Cards)
-
-- `og:type`: `website`
-- `og:site_name`: `Career GPS`
-- `og:title`: `Career GPS | Your Personal AI Job Search Operating System`
-- `og:description`: High-converting summary of the autonomous AI fleet + human coach value proposition.
-- `og:image`: High-resolution logo mark (`/crafture-logo.png`) with dimensions `1200x630`.
-- `twitter:card`: `summary_large_image`.
-- `canonical`: `https://careergps.io/`.
-- `robots`: `index, follow, max-image-preview:large, max-snippet:-1`.
-
----
-
-## 3. Generative Engine Optimization (GEO) Tactics
-
-1. **Entity-Based Content Structure:** Content explicitly maps key entities: `ATS compliance`, `Greenhouse / Lever ATS parsers`, `Boolean recruiter search`, `Autonomous AI agents`, and `U.S. Tech Recruitment`.
-2. **Direct Verifiable Statistics:**
-   - 1,200+ placed professionals
-   - 38-day average offer cycle
-   - 96% ATS parsing benchmark
-   - $35,000 – $75,000 cost of job search delay
-3. **Fast Web Vitals:** Preconnected Google Fonts (`fonts.googleapis.com`), zero heavy bundle dependencies, and fast static initial paint score under 0.8 seconds.
+References: [Google software-app documentation](https://developers.google.com/search/docs/appearance/structured-data/software-app), [Google FAQ documentation](https://developers.google.com/search/docs/appearance/structured-data/faqpage), [Google canonical guidance](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls).

@@ -1,3 +1,4 @@
+export const metadata = { title: 'Page not found | Crafture Career GPS', robots: { index: false } };
 import Brand from '../components/Brand';
 
 export default function NotFound() {

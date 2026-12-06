@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import Icon from './Icons';
 import { useMascot } from '../context/MascotContext';
 
@@ -27,6 +27,12 @@ const steps = [
 
 export default function ProcessTimeline() {
   const mascot = useMascot();
+  const reduceMotion = useReducedMotion();
+
+  function explainStep(step, index) {
+    mascot?.explain({ section: 'howitworks', label: step.title, text: step.tip, pose: index === 2 ? 'growth' : 'compass' });
+    mascot?.setExpanded(true);
+  }
 
   return (
     <section className="section wrap" id="howitworks">
@@ -56,8 +62,10 @@ export default function ProcessTimeline() {
             cy="11"
             r="4.5"
             fill="#ff671b"
-            animate={{ cx: [20, 880, 20] }}
-            transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
+            cx="20"
+            whileInView={{ cx: reduceMotion ? 880 : [20, 880] }}
+            viewport={{ once: true }}
+            transition={{ duration: reduceMotion ? 0 : 1.1, ease: 'easeInOut' }}
           />
         </svg>
 
@@ -65,18 +73,11 @@ export default function ProcessTimeline() {
           {steps.map((step, i) => (
             <motion.li
               key={step.title}
-              initial={{ opacity: 0, y: 16 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.45, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{ y: -4 }}
-              onMouseEnter={() =>
-                mascot?.explain({
-                  label: step.title,
-                  text: step.tip,
-                  pose: i === 2 ? 'growth' : 'compass',
-                })
-              }
+              whileHover={reduceMotion ? undefined : { y: -2 }}
             >
               <div className="step-top">
                 <span className="step-icon">
@@ -85,6 +86,11 @@ export default function ProcessTimeline() {
               </div>
               <h3>{step.title}</h3>
               <p>{step.copy}</p>
+              <button type="button" className="step-guide-action"
+                aria-label={`Ask the guide about ${step.title.toLowerCase()}`}
+                onClick={() => explainStep(step, i)}>
+                Ask the guide <Icon name="chevron" size={14} />
+              </button>
             </motion.li>
           ))}
         </ol>

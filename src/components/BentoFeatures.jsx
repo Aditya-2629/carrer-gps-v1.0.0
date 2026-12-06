@@ -195,7 +195,7 @@ export default function BentoFeatures() {
               <span>SAMPLE REPORT</span>
             </div>
 
-            <AnimatePresence mode="wait">
+            <AnimatePresence initial={false} mode="wait">
               <motion.div
                 className="tool-body"
                 key={tool}
@@ -287,7 +287,7 @@ export default function BentoFeatures() {
                         });
                       }}
                     />
-                    <AnimatePresence mode="wait">
+                    <AnimatePresence initial={false} mode="wait">
                       <motion.blockquote
                         key={bullet}
                         className={`sample-quote ${bullet === 'STAR rewrite' ? 'is-upgraded' : ''}`}

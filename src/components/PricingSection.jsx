@@ -157,7 +157,7 @@ export default function PricingSection() {
               <motion.article
                 className={`plan ${plan.featured ? 'is-featured' : ''}`}
                 key={plan.name}
-                initial={{ opacity: 0, y: 14 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.4, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
@@ -169,7 +169,7 @@ export default function PricingSection() {
                 </div>
                 <p>{plan.info}</p>
                 <div className="price" aria-live="polite">
-                  <AnimatePresence mode="wait">
+                  <AnimatePresence initial={false} mode="wait">
                     <motion.strong
                       key={plan.monthly ? `${plan.name}-${cycle}` : 'free'}
                       className="tabular-nums"

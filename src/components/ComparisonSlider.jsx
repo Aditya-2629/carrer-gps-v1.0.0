@@ -86,7 +86,7 @@ export default function ComparisonSlider() {
                 </motion.span>
                 {title}
               </dt>
-              <AnimatePresence mode="wait">
+              <AnimatePresence initial={false} mode="wait">
                 <motion.dd
                   key={`${title}-${position}`}
                   initial={{ opacity: 0, x: position ? 8 : -8 }}

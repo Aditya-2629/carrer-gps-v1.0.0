@@ -13,8 +13,8 @@ const GROWTH_BARS = [
 export default function IntroSplash({ replaySignal = 0, onSplashMount, onRevealStart, onComplete }) {
   const [visible, setVisible] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
-  const [isDarkTheme, setIsDarkTheme] = useState(false);
   const exitedRef = useRef(false);
+  const skipRef = useRef(null);
   const exitTimerRef = useRef(null);
   const callbacksRef = useRef({ onSplashMount, onRevealStart, onComplete });
 
@@ -25,13 +25,19 @@ export default function IntroSplash({ replaySignal = 0, onSplashMount, onRevealS
   const triggerExit = useCallback(() => {
     if (exitedRef.current) return;
     exitedRef.current = true;
+    try {
+      sessionStorage.setItem('crafture-intro-seen', '1');
+    } catch {
+      // Replay remains available if browser storage is restricted.
+    }
     if (exitTimerRef.current) {
       clearTimeout(exitTimerRef.current);
       exitTimerRef.current = null;
     }
     setIsExiting(true);
     callbacksRef.current.onRevealStart?.();
-    setTimeout(() => {
+    exitTimerRef.current = setTimeout(() => {
+      exitTimerRef.current = null;
       setVisible(false);
       callbacksRef.current.onComplete?.();
     }, 620);
@@ -47,7 +53,13 @@ export default function IntroSplash({ replaySignal = 0, onSplashMount, onRevealS
   useEffect(() => {
     try {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reducedMotion) {
+      let seen = false;
+      try {
+        seen = sessionStorage.getItem('crafture-intro-seen') === '1';
+      } catch {
+        // A first visit can still play the animation.
+      }
+      if (reducedMotion || (!replaySignal && (seen || window.location.hash))) {
         callbacksRef.current.onRevealStart?.();
         callbacksRef.current.onComplete?.();
         return;
@@ -55,7 +67,6 @@ export default function IntroSplash({ replaySignal = 0, onSplashMount, onRevealS
 
       exitedRef.current = false;
       setIsExiting(false);
-      setIsDarkTheme(document.documentElement.getAttribute('data-theme') === 'dark');
       setVisible(true);
       callbacksRef.current.onSplashMount?.();
 
@@ -64,15 +75,23 @@ export default function IntroSplash({ replaySignal = 0, onSplashMount, onRevealS
       }, 4500);
 
       const onKey = (e) => {
-        if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') triggerExit();
+        if (exitedRef.current) return;
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          skipRef.current?.focus();
+        } else if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          triggerExit();
+        }
       };
       const onWheel = () => triggerExit();
-      window.addEventListener('keydown', onKey, { once: true });
+      window.addEventListener('keydown', onKey);
       window.addEventListener('wheel', onWheel, { once: true, passive: true });
 
       return () => {
         clearTimeout(fallbackTimer);
         if (exitTimerRef.current) clearTimeout(exitTimerRef.current);
+        exitTimerRef.current = null;
         window.removeEventListener('keydown', onKey);
         window.removeEventListener('wheel', onWheel);
       };
@@ -82,15 +101,19 @@ export default function IntroSplash({ replaySignal = 0, onSplashMount, onRevealS
     }
   }, [replaySignal, triggerExit]);
 
+  useEffect(() => {
+    if (visible) skipRef.current?.focus({ preventScroll: true });
+  }, [visible, replaySignal]);
+
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
           key={`crafture-intro-${replaySignal}`}
-          className={`intro-splash ${isDarkTheme ? 'is-dark' : ''}`}
+          className="intro-splash"
           initial={{ opacity: 1 }}
           animate={{ opacity: isExiting ? 0 : 1 }}
-          exit={{ opacity: 0 }}
+          exit={{ opacity: 0, transition: { duration: 0 } }}
           transition={{ duration: 0.54, ease: [0.16, 1, 0.3, 1] }}
           onClick={triggerExit}
           aria-label="Crafture Career GPS opening animation"
@@ -167,11 +190,7 @@ export default function IntroSplash({ replaySignal = 0, onSplashMount, onRevealS
               transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             >
               <img
-                src={
-                  isDarkTheme
-                    ? '/assets/images/crafture-text-logo-dark.webp'
-                    : '/assets/images/crafture-text-logo.png'
-                }
+                src="/assets/images/crafture-text-logo-display.webp"
                 alt="Crafture — Your journey to excellence starts here"
                 className="intro-wordmark-img"
               />
@@ -232,7 +251,7 @@ export default function IntroSplash({ replaySignal = 0, onSplashMount, onRevealS
               transition={{ duration: isExiting ? 0.55 : 0.95, ease: [0.16, 1, 0.3, 1] }}
             >
               <img
-                src={`/assets/crafture-mascot-transparent.webp?run=${replaySignal}`}
+                src={`/assets/crafture-walk.webp?run=${replaySignal}`}
                 alt="Crafture mascot walking along the logo baseline"
                 onLoad={startPlayTimer}
                 fetchPriority="high"
@@ -259,8 +278,8 @@ export default function IntroSplash({ replaySignal = 0, onSplashMount, onRevealS
             </motion.div>
           </div>
 
-          {!isExiting && (
-            <button
+          <button
+              ref={skipRef}
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
@@ -270,7 +289,6 @@ export default function IntroSplash({ replaySignal = 0, onSplashMount, onRevealS
             >
               Skip intro
             </button>
-          )}
         </motion.div>
       )}
     </AnimatePresence>

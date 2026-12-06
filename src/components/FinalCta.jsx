@@ -1,14 +1,20 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { useRef } from 'react';
 import Icon from './Icons';
-import Horizon3D from './Horizon3D';
+import dynamic from 'next/dynamic';
 import { appUrl } from './navigation';
 
+const Horizon3D = dynamic(() => import('./Horizon3D'), { ssr: false });
+
 export default function FinalCta() {
+  const sectionRef = useRef(null);
+  const inView = useInView(sectionRef, { once: true, margin: '200px' });
+  const reduceMotion = useReducedMotion();
   return (
-    <section className="closing" id="finalcta">
-      <Horizon3D />
+    <section ref={sectionRef} className="closing" id="finalcta">
+      {inView && reduceMotion === false && <Horizon3D />}
       <div className="wrap closing-inner">
         <div className="closing-copy">
           <h2>
@@ -22,7 +28,7 @@ export default function FinalCta() {
 
         <motion.div
           className="closing-mascot-action"
-          initial={{ opacity: 0, y: 12 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}

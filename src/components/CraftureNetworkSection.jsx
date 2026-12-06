@@ -52,7 +52,7 @@ export default function CraftureNetworkSection() {
     <section id="crafture-network" className="network">
       <div className="wrap section split">
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
@@ -112,7 +112,7 @@ export default function CraftureNetworkSection() {
               ))}
             </select>
           </div>
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false} mode="wait">
             <motion.div
               key={campaign}
               aria-live="polite"

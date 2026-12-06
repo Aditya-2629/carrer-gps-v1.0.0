@@ -27,20 +27,6 @@
   --mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   color-scheme: light;
 }
-:root[data-theme='dark'] {
-  --paper: #14241d;
-  --surface: #1b2f25;
-  --ink: #f0f5e9;
-  --muted: #bbc8bd;
-  --forest: #c9e8b7;
-  --green: #a7d9a9;
-  --line: #405747;
-  --tint: #203429;
-  --map: #263e2f;
-  --grid: rgba(195, 222, 178, 0.07);
-  --focus: #ffc38a;
-  color-scheme: dark;
-}
 * {
   box-sizing: border-box;
 }
@@ -332,15 +318,6 @@ main:focus {
   width: auto;
   object-fit: contain;
 }
-.logo-dark {
-  display: none;
-}
-[data-theme='dark'] .logo-light {
-  display: none;
-}
-[data-theme='dark'] .logo-dark {
-  display: block;
-}
 .brand-product-tag {
   display: inline-flex;
   align-items: center;
@@ -573,6 +550,10 @@ main:focus {
   object-fit: contain;
   filter: drop-shadow(0 8px 5px rgb(25 58 38 / 0.13));
 }
+.terrain-webgl canvas {
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
 .terrain-webgl {
   position: absolute;
   inset: 0;
@@ -611,28 +592,42 @@ main:focus {
 .terrain-waypoints {
   position: relative;
   z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 4px 18px 8px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 4px 16px 10px;
+  border-block: 1px solid var(--line);
+  background: var(--paper);
 }
 .waypoint-pill {
-  font: 600 0.7rem/1.2 var(--mono);
-  padding: 5px 9px;
-  border-radius: 4px;
-  border: 1px solid var(--line);
-  background: var(--surface);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 5px;
+  font: 580 .76rem/1.2 Inter, Arial, sans-serif;
+  padding: 8px 2px;
   color: var(--muted);
+  position: relative;
 }
-.waypoint-pill:hover {
-  border-color: var(--green);
-  color: var(--ink);
+.waypoint-marker {
+  width: 8px;
+  height: 8px;
+  background: var(--paper);
+  border: 1px solid var(--green);
+  border-radius: 50%;
+  z-index: 1;
 }
-.waypoint-pill[aria-pressed='true'] {
-  background: var(--forest);
-  color: var(--paper);
-  border-color: var(--forest);
+.waypoint-pill:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  left: 50%;
+  top: 12px;
+  border-top: 1px solid var(--line);
+  pointer-events: none;
 }
+.waypoint-pill:hover, .waypoint-pill[aria-pressed=true] {color: var(--forest)}
+.waypoint-pill[aria-pressed=true] {font-weight: 730}
+.waypoint-pill[aria-pressed=true] .waypoint-marker {background: #cb622c; border-color: #9f471d}
 .terrain figcaption {
   margin-top: auto;
   padding-bottom: 15px;
@@ -1762,9 +1757,6 @@ details[open] > summary:after {
   perspective: 1200px;
   cursor: pointer;
 }
-.intro-splash.is-dark {
-  background: #14241d;
-}
 .intro-aura {
   position: absolute;
   width: 560px;
@@ -2267,11 +2259,6 @@ details[open] > summary:after {
   border-radius: 4px;
   margin-bottom: 6px;
 }
-[data-theme='dark'] .guard-chip {
-  color: #ffd0b5;
-  background: #3d2113;
-  border-color: #7c4223;
-}
 .visibility-meter {
   margin: 12px 0;
   display: grid;
@@ -2336,50 +2323,84 @@ details[open] > summary:after {
   color: var(--ink);
 }
 
-/* --- Problem Section & Diagnosis 3D --- */
+/* --- Problem Section & Diagnostic Funnel --- */
 .problem-left > p {
   margin-top: 16px;
   max-width: 42ch;
 }
-.diagnosis-3d-frame {
+.diag-funnel-card {
   margin-top: 22px;
   border: 1px solid var(--line);
-  background: var(--map);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.diagnosis-3d-canvas {
-  width: 100%;
-  height: 250px;
-}
-.diagnosis-3d-fallback {
-  padding: 20px;
-  display: grid;
-  gap: 8px;
-}
-.diag-tier {
-  padding: 10px 14px;
-  border: 1px solid var(--line);
   background: var(--surface);
-  border-radius: 5px;
-  font: 600 0.82rem/1.3 var(--mono);
+  border-radius: 8px;
+  padding: 18px 20px;
+  display: grid;
+  gap: 16px;
 }
-.diag-tier.active {
-  border-color: #ff671b;
-  background: var(--tint);
-}
-.diagnosis-3d-caption {
+.diag-funnel-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 14px;
-  border-top: 1px solid var(--line);
-  background: var(--surface);
-  font-size: 0.82rem;
-}
-.diagnosis-3d-caption span {
-  font: 600 0.72rem/1 var(--mono);
+  font: 600 0.72rem/1.2 var(--mono);
+  letter-spacing: 0.08em;
   color: var(--green);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.diag-funnel-head span:last-child {
+  color: var(--muted);
+}
+.diag-funnel-bars {
+  display: grid;
+  gap: 10px;
+}
+.diag-bar-row {
+  display: grid;
+  gap: 7px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: var(--tint);
+  text-align: left;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.diag-bar-row:hover {
+  border-color: var(--line);
+}
+.diag-bar-row.is-selected {
+  background: var(--surface);
+  border-color: var(--green);
+}
+.diag-bar-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.diag-bar-meta strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.diag-bar-meta span {
+  font: 500 0.75rem/1.2 var(--mono);
+  color: var(--muted);
+}
+.diag-bar-track {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+.diag-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+}
+.diag-funnel-note {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--muted);
+  padding-top: 4px;
 }
 .diagnosis-item {
   transition: background-color 0.2s;
@@ -2515,12 +2536,6 @@ details[open] > summary:after {
   opacity: 1;
   filter: none;
 }
-[data-theme='dark'] .company-logo-svg {
-  filter: grayscale(100%) invert(0.92) contrast(1.05);
-}
-[data-theme='dark'] .marquee-item:hover .company-logo-svg {
-  filter: invert(0.92) brightness(1.15);
-}
 @keyframes company-marquee {
   from {
     transform: translateX(0);
@@ -2629,11 +2644,11 @@ details[open] > summary:after {
 }
 @media (max-width: 800px) {
   .baseline-stage-content {
-    grid-template-columns: 1fr;
-    gap: 14px;
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 18px;
   }
   .baseline-mascot-slot {
-    width: 100%;
+    width: 80px;
     height: 96px;
   }
   .walker-media,
@@ -2660,3 +2675,91 @@ details[open] > summary:after {
     flex-wrap: wrap;
   }
 }
+
+/* Raised enamel markers echo the stacked terrain along the route. */
+.steps .step-icon {
+  color: #214f38;
+  border-radius: 50%;
+  border: 1px solid #85a28b;
+  background: linear-gradient(145deg, #f4f8e9, #bad2ba);
+  box-shadow: inset 0 0 0 3px #e3efdb, 0 2px 0 #83a58a, 0 4px 0 #517557, 0 6px 5px #254b341a;
+}
+.step-guide-action {
+  grid-column: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  padding: 8px 0;
+  min-height: 44px;
+  margin-top: 6px;
+  color: var(--green);
+  font-weight: 600;
+  font-size: .85rem;
+}
+.step-guide-action:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.diagnostic-section { background: #f6f7f0; border-block: 1px solid var(--line); }
+.diagnostic-layout {display:grid;grid-template-columns:1fr 1.04fr;gap:clamp(32px,6vw,94px);align-items:center}
+.diagnostic-layout h2 {max-width:13ch}
+.diagnostic-intro {max-width:46ch;margin:18px 0 24px}
+.diagnostic-choices>div {border-top:1px solid var(--line)}
+.diagnostic-choices>div:last-child {border-bottom:1px solid var(--line)}
+.diagnostic-choices button {display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;font-weight:600;min-height:50px;padding:9px 0}
+.diagnostic-choices button[aria-expanded=true] {color:var(--green)}
+.diagnostic-choices p {margin:0 0 18px;max-width:48ch;font-size:.94rem}
+.diagnostic-model {color:#edf4e8;background-color:#183b30;background-image:linear-gradient(#aecdb00c 1px,transparent 1px),linear-gradient(90deg,#aecdb00c 1px,transparent 1px);background-size:26px 26px;border-radius:8px;overflow:hidden;padding:20px 24px;isolation:isolate}
+.model-heading,.diagnostic-model figcaption {display:flex;align-items:center;gap:9px;font:500 .77rem/1.4 var(--mono)}
+.model-heading {border-bottom:1px solid #577568;padding-bottom:13px}
+.model-stage {height:300px;position:relative;max-width:500px;margin:auto}
+.model-level {position:absolute;inset:0;pointer-events:none}
+.model-plate {position:absolute;left:32%;top:calc(25% + var(--level)*20%);width:34%;aspect-ratio:1.1;background:#a7c6a7;color:#315e48;border-radius:12%;border:1px solid #c1d7b9;transform:translate(-50%,-50%) perspective(650px) rotateX(53deg) rotateZ(-36deg);box-shadow:-1px 2px #799e82,-2px 4px #799e82,-3px 6px #6e9277,-4px 8px #557961,-5px 10px #446b53,-8px 16px 8px #071e2433;z-index:calc(4 - var(--level));transition:transform .3s,background .3s}
+.model-level[data-active=true] .model-plate {background:#e1edc8;color:#224c36;transform:translate(-50%,-55%) perspective(650px) rotateX(53deg) rotateZ(-36deg)}
+.plate-print {position:absolute;inset:9%;border:1px solid currentColor;border-radius:9%;padding:11%;display:grid;align-content:center;justify-items:start;gap:6%}
+.plate-print i {height:2px;width:80%;background:currentColor;opacity:.6}.plate-print i:last-child {width:50%}
+.model-tag {position:absolute;left:62%;top:calc(25% + var(--level)*20%);transform:translateY(-50%);pointer-events:auto;z-index:5;color:#d9eada;text-align:left;font-size:.83rem;line-height:1.3;min-height:44px;padding:6px 0 6px 12px;border-left:2px solid #708d78}
+.model-tag:before {content:'';position:absolute;right:100%;top:50%;width:clamp(13px,3vw,48px);border-top:1px solid #83a28c}
+.model-tag[aria-pressed=true] {color:#fff2d9;border-color:#ff995b;font-weight:650}.model-tag[aria-pressed=true]:before {border-color:#ff995b}
+.diagnostic-model figcaption {border-top:1px solid #577568;padding-top:14px;color:#d5e4d6}
+.model-key {background:#ff995b;width:16px;height:3px}
+.terrain-reset-btn,.waypoint-pill {min-height:34px}
+@media(max-width:800px){.diagnostic-layout{grid-template-columns:1fr}.diagnostic-layout h2{max-width:20ch}.diagnostic-choices{max-width:64ch}.model-stage{height:260px}}
+@media(max-width:480px){.diagnostic-model{padding:15px}.model-stage{height:218px}.model-tag{font-size:.76rem}.plate-print svg{width:26px;height:26px}.terrain-reset-btn,.waypoint-pill{min-height:40px}}
+@media(prefers-reduced-motion:reduce){.model-plate{transition:none}}
+
+@media (max-width: 640px) {
+  .baseline-track-wrap { padding: 16px 14px 22px; }
+  .baseline-stage-content { grid-template-columns: 54px minmax(0, 1fr); gap: 12px; align-items: start; }
+  .baseline-mascot-slot { width: 54px; height: 68px; }
+  .baseline-mascot-slot .standing-media { width: 54px; height: 68px; object-fit: contain; }
+  .baseline-wordmark-img { height: 23px; }
+  .baseline-milestones { display: none; }
+  .baseline-dialogue { font-size: .88rem; line-height: 1.5; }
+  .baseline-actions { gap: 4px 10px; }
+  .waypoint-pill { padding-inline: 2px; font-size: .7rem; }
+}
+
+@media (max-width: 370px) {
+  .hero h1 { font-size: 2.9rem; }
+  .map-top { margin-inline: 12px; gap: 8px; font-size: .62rem; }
+  .map-top > span { white-space: nowrap; gap: 5px; }
+  .map-top-actions { gap: 6px; }
+  .terrain-reset-btn { white-space: nowrap; font-size: .62rem; padding-inline: 6px; }
+}
+
+/* Survey labels and a compact guide keep the map readable at every size. */
+.map-callout { display: flex; align-items: center; gap: 8px; border-radius: 2px; }
+.map-step { padding-right: 8px; border-right: 1px solid #c7d2be; color: #8e461e; font-variant-numeric: tabular-nums; }
+.baseline-track-wrap { border-radius: 3px; }
+.baseline-milestones li { background: none; border: 0; padding: 0; font-size: .68rem; }
+.baseline-milestones li + li::before { content: '/'; margin-right: 8px; color: var(--muted); opacity: .6; }
+.baseline-action-btn { background: none; border-color: transparent; padding-left: 0; }
+@media (min-width: 641px) and (max-width: 800px) {
+  .baseline-wordmark-img { height: 26px; }
+  .baseline-milestones { gap: 6px; }
+  .baseline-dialogue { font-size: .94rem; }
+  .baseline-mascot-slot .standing-media { width: 80px; height: 88px; }
+}
+
+/* Reserve a label lane above the model so the summit stays unobscured. */
+.terrain-webgl, .terrain-poster { top: 30px; }

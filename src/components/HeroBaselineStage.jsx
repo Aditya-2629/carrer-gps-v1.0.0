@@ -18,7 +18,7 @@ export default function HeroBaselineStage() {
     <motion.div
       className="hero-baseline-stage"
       aria-label="Crafture career guide"
-      initial={{ opacity: 0, y: 14 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
     >
@@ -54,7 +54,7 @@ export default function HeroBaselineStage() {
           <motion.div
             className="baseline-mascot-slot"
             animate={{ y: [0, -4, 0] }}
-            transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+            transition={{ duration: 1.4, ease: 'easeInOut' }}
           >
             <img
               src="/assets/images/mascot-compass.webp"
@@ -68,24 +68,17 @@ export default function HeroBaselineStage() {
           <div className="baseline-speech">
             <div className="baseline-wordmark-row">
               <img
-                src="/assets/images/crafture-text-logo.png"
+                src="/assets/images/crafture-text-logo-display.webp"
                 alt="Crafture — Your journey to excellence starts here"
                 width="170"
                 height="44"
-                className="baseline-wordmark-img logo-light"
-              />
-              <img
-                src="/assets/images/crafture-text-logo-dark.webp"
-                alt="Crafture — Your journey to excellence starts here"
-                width="170"
-                height="44"
-                className="baseline-wordmark-img logo-dark"
+                className="baseline-wordmark-img"
               />
               <ul className="baseline-milestones" aria-label="Check milestones">
                 {MILESTONES.map((label, idx) => (
                   <motion.li
                     key={label}
-                    initial={{ opacity: 0, y: 4 }}
+                    initial={false}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.3, delay: 0.15 + idx * 0.08 }}
@@ -95,9 +88,10 @@ export default function HeroBaselineStage() {
                 ))}
               </ul>
             </div>
-            <p className="baseline-dialogue">
-              “Click any waypoint on the 3D terrain above, or walk through each section with me to
-              see what is blocking callbacks and how to fix it first.”
+            <p className="baseline-dialogue" aria-live="polite" aria-atomic="true">
+              {mascot?.currentTip.source === 'terrain'
+                ? mascot.currentTip.text
+                : 'Select a stop on the map. I’ll explain how each part of your career check works.'}
             </p>
             <div className="baseline-actions">
               <button

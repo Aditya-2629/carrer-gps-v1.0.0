@@ -1,10 +1,13 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { useCallback, useState, useSyncExternalStore } from 'react';
+import dynamic from 'next/dynamic';
 import { motion } from 'framer-motion';
 import Icon from './Icons';
-import HeroTerrain3D, { TERRAIN_WAYPOINTS } from './HeroTerrain3D';
+import { TERRAIN_WAYPOINTS } from './terrainWaypoints';
 import { useMascot } from '../context/MascotContext';
+
+const HeroTerrain3D = dynamic(() => import('./HeroTerrain3D'), { ssr: false });
 
 const QUADRANT_CLIP_PATHS = [
   { id: 'nw', clip: 'inset(0 50% 50% 0)', delay: 0.05, x: -18, y: -90 },
@@ -13,7 +16,17 @@ const QUADRANT_CLIP_PATHS = [
   { id: 'se', clip: 'inset(50% 0 0 50%)', delay: 0.42, x: 16, y: -96 },
 ];
 
+const motionQuery = '(prefers-reduced-motion: reduce)';
+function subscribeMotion(callback) {
+  const query = window.matchMedia(motionQuery);
+  query.addEventListener('change', callback);
+  return () => query.removeEventListener('change', callback);
+}
+const readReducedMotion = () => window.matchMedia(motionQuery).matches;
+const serverReducedMotion = () => false;
+
 export default function TerrainFigure() {
+  const reduceMotion = useSyncExternalStore(subscribeMotion, readReducedMotion, serverReducedMotion);
   const [failed, setFailed] = useState(false);
   const [webglReady, setWebglReady] = useState(false);
   const [webglFallback, setWebglFallback] = useState(false);
@@ -32,6 +45,7 @@ export default function TerrainFigure() {
       const wp = TERRAIN_WAYPOINTS.find((w) => w.id === id);
       if (wp && mascot) {
         mascot.explain({
+          source: 'terrain',
           label: wp.label,
           text: wp.tip,
           pose: id === 'plan' ? 'growth' : 'compass',
@@ -57,9 +71,9 @@ export default function TerrainFigure() {
               setDropSignal((n) => n + 1);
               setResetSignal((n) => n + 1);
             }}
-            aria-label="Replay 4-block terrain assembly"
+            aria-label="Replay terrain assembly"
           >
-            Replay drop
+            Replay route
           </button>
           <span className="north" aria-hidden="true">
             N <i />
@@ -69,7 +83,7 @@ export default function TerrainFigure() {
 
       <div className="terrain-art">
         {/* 4-Quadrant Sky-Drop Poster / Fallback (visible immediately on SSR or non-WebGL) */}
-        <div className={`terrain-poster ${webglReady && !webglFallback ? 'hidden-under-3d' : ''}`}>
+        <div className={`terrain-poster ${webglReady && !reduceMotion && !webglFallback ? 'hidden-under-3d' : ''}`}>
           {failed ? (
             <div className="map-fallback">
               <Icon name="route" size={90} />
@@ -81,9 +95,9 @@ export default function TerrainFigure() {
                 <motion.picture
                   key={q.id}
                   style={{ clipPath: q.clip }}
-                  initial={introRevealed ? { opacity: 0, x: q.x, y: q.y, scale: 0.94 } : false}
-                  animate={introRevealed ? { opacity: 1, x: 0, y: 0, scale: 1 } : { opacity: 0 }}
-                  transition={{ duration: 0.72, delay: q.delay, ease: [0.16, 1, 0.3, 1] }}
+                  initial={!reduceMotion && introRevealed ? { opacity: 0, x: q.x, y: q.y, scale: 0.94 } : false}
+                  animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.72, delay: reduceMotion ? 0 : q.delay, ease: [0.16, 1, 0.3, 1] }}
                 >
                   <source media="(max-width: 600px)" srcSet="/assets/terrain/route-small.webp" />
                   <img
@@ -105,7 +119,7 @@ export default function TerrainFigure() {
         </div>
 
         {/* Real-time Three.js 4-Block Sky-Drop 3D Terrain */}
-        {!webglFallback && (
+        {!reduceMotion && !webglFallback && (
           <HeroTerrain3D
             activeWaypoint={activeWaypoint}
             onSelectWaypoint={handleSelectWaypoint}
@@ -118,6 +132,7 @@ export default function TerrainFigure() {
         )}
 
         <div className="map-callout" aria-live="polite">
+          <span className="map-step">0{TERRAIN_WAYPOINTS.indexOf(currentWaypoint) + 1}</span>
           {currentWaypoint.title}
         </div>
       </div>
@@ -131,6 +146,7 @@ export default function TerrainFigure() {
             aria-pressed={activeWaypoint === wp.id}
             onClick={() => handleSelectWaypoint(wp.id)}
           >
+            <span className="waypoint-marker" aria-hidden="true" />
             {wp.label}
           </button>
         ))}
@@ -141,7 +157,7 @@ export default function TerrainFigure() {
           <i />
           Your career path
         </span>
-        <span className="view-label">{webglReady && !webglFallback ? 'INTERACTIVE 3D' : 'ISOMETRIC VIEW'}</span>
+        <span className="view-label">{webglReady && !reduceMotion && !webglFallback ? 'DRAG TO EXPLORE' : 'SELECT A STOP'}</span>
       </figcaption>
       <b className="cross c1" aria-hidden="true">
         +

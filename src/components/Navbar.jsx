@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import Brand from './Brand';
 import Icon from './Icons';
-import ThemeToggle from './ThemeToggle';
 import { appUrl, extraLinks, primaryLinks } from './navigation';
 
 export default function Navbar() {
@@ -62,7 +61,6 @@ export default function Navbar() {
           {primaryLinks.map(link)}
         </nav>
         <div className="nav-end">
-          <ThemeToggle />
           <a
             className="button primary nav-cta"
             href={appUrl}

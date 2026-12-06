@@ -107,7 +107,7 @@ export default function CommunitySection() {
         </div>
 
         <div className="review-stage" aria-live="polite">
-          <AnimatePresence mode="wait" custom={direction}>
+          <AnimatePresence initial={false} mode="wait" custom={direction}>
             <motion.div
               key={item.id}
               custom={direction}

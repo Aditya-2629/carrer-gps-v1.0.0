@@ -2,37 +2,10 @@
 
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { isWebGLAvailable } from './webglSupport';
 
-export const TERRAIN_WAYPOINTS = [
-  {
-    id: 'profile',
-    label: 'Profile',
-    title: 'Resume + LinkedIn Upload',
-    tip: 'Upload your resume and LinkedIn together so we can see how recruiters read both side-by-side.',
-    t: 0.04,
-  },
-  {
-    id: 'benchmark',
-    label: '90+ US JDs',
-    title: 'Live Market Benchmark',
-    tip: 'We scan 90+ real US job descriptions in your field to flag skills missing from your work history.',
-    t: 0.36,
-  },
-  {
-    id: 'star',
-    label: 'STAR Bullets',
-    title: 'Recruiter Language Fixes',
-    tip: 'Vague bullets are rewritten into measurable STAR outcomes with zero robotic buzzwords.',
-    t: 0.68,
-  },
-  {
-    id: 'plan',
-    label: 'Action Plan',
-    title: 'Action plan',
-    tip: 'Leave with exact fixes for this week and a clear 30-, 60-, and 90-day interview roadmap.',
-    t: 0.98,
-  },
-];
+import { TERRAIN_WAYPOINTS } from './terrainWaypoints';
+import { buildTerracedRelief } from './terrainGeometry';
 
 // Topographic height field matching scripts/render-terrain.py
 function elevation(x, y) {
@@ -90,6 +63,7 @@ export default function HeroTerrain3D({
 }) {
   const containerRef = useRef(null);
   const activeIdRef = useRef(activeWaypoint);
+  const requestRenderRef = useRef(() => {});
   const onSelectRef = useRef(onSelectWaypoint);
   const onReadyRef = useRef(onReady);
   const onFallbackRef = useRef(onFallback);
@@ -102,17 +76,20 @@ export default function HeroTerrain3D({
     if (wp) {
       orbitRef.current.targetAzimuth = 0.44 + wp.t * 0.24;
       orbitRef.current.targetPolar = 0.97 - wp.t * 0.06;
+      requestRenderRef.current();
     }
   }, [activeWaypoint]);
 
   useEffect(() => {
     orbitRef.current.targetAzimuth = 0.54;
     orbitRef.current.targetPolar = 0.96;
+    requestRenderRef.current();
   }, [resetSignal]);
 
   useEffect(() => {
     if (introRevealed) {
       dropStateRef.current = { startAt: performance.now(), active: true };
+      requestRenderRef.current();
     }
   }, [introRevealed, dropSignal]);
 
@@ -127,14 +104,14 @@ export default function HeroTerrain3D({
     if (!container) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) {
+    if (reducedMotion || !isWebGLAvailable()) {
       onFallbackRef.current?.();
       return;
     }
 
     let renderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'default' });
     } catch {
       onFallbackRef.current?.();
       return;
@@ -157,7 +134,7 @@ export default function HeroTerrain3D({
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 60);
-    const lookTarget = new THREE.Vector3(0.04, 0.55, 0.0);
+    const lookTarget = new THREE.Vector3(0.04, 0.25, 0.0);
 
     // Lighting
     const hemi = new THREE.HemisphereLight(0xd9ebd4, 0x1a3b2d, 1.08);
@@ -180,17 +157,6 @@ export default function HeroTerrain3D({
     rimLight.position.set(4.5, 5.0, -4.0);
     scene.add(rimLight);
 
-    const syncThemeLights = () => {
-      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-      hemi.intensity = dark ? 0.94 : 1.08;
-      keyLight.intensity = dark ? 1.72 : 1.88;
-      rimLight.intensity = dark ? 0.95 : 0.72;
-    };
-    syncThemeLights();
-
-    const themeObs = new MutationObserver(syncThemeLights);
-    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-
     const world = new THREE.Group();
     scene.add(world);
 
@@ -203,8 +169,7 @@ export default function HeroTerrain3D({
       const by = -vz;
       const rawH = elevation(vx, by);
       const snappedH = Math.floor(rawH / STEP) * STEP + 0.02;
-      const edgeDist = Math.min(HALF - Math.abs(vx), HALF - Math.abs(vz));
-      return edgeDist < 0.09 ? Math.max(0.04, snappedH * (edgeDist / 0.09)) : snappedH;
+      return snappedH;
     };
 
     // Build 4 independent 3D quadrant blocks that fall from the sky and lock together
@@ -216,7 +181,6 @@ export default function HeroTerrain3D({
       return mat;
     };
 
-    const RES_Q = 42;
     const Q_SIZE = HALF;
 
     // Precompute full route curve so we can slice its 3D segments cleanly into each of the 4 quadrants
@@ -276,31 +240,16 @@ export default function HeroTerrain3D({
         new THREE.MeshStandardMaterial({ color: 0x265342, roughness: 0.72, metalness: 0.05 }),
       );
       const baseMesh = new THREE.Mesh(new THREE.BoxGeometry(Q_SIZE, 0.28, Q_SIZE), baseMat);
-      baseMesh.position.set(centerX, -0.1, centerZ);
+      baseMesh.position.set(centerX, -0.14, centerZ);
       baseMesh.receiveShadow = true;
       baseMesh.castShadow = true;
       blockGroup.add(baseMesh);
 
       // 2. Stepped contour relief mesh for this quadrant
-      const geo = new THREE.PlaneGeometry(Q_SIZE, Q_SIZE, RES_Q, RES_Q);
-      geo.rotateX(-Math.PI / 2);
-      const posAttr = geo.attributes.position;
-      const colors = new Float32Array(posAttr.count * 3);
-
-      for (let i = 0; i < posAttr.count; i++) {
-        const wx = posAttr.getX(i) + centerX;
-        const wz = posAttr.getZ(i) + centerZ;
-        const h = sampleSnappedHeight(wx, wz);
-        posAttr.setXYZ(i, wx, h, wz);
-
-        const t = Math.min(1, Math.max(0, (h - 0.12) / 1.7));
-        const col = lowCol.clone().lerp(highCol, t);
-        colors[i * 3] = col.r;
-        colors[i * 3 + 1] = col.g;
-        colors[i * 3 + 2] = col.b;
-      }
-      geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-      geo.computeVertexNormals();
+      const geo = buildTerracedRelief({
+        centerX, centerZ, size: Q_SIZE, step: STEP, lowColor: lowCol, highColor: highCol,
+        heightAt: (x, z) => elevation(x, -z),
+      });
 
       const terrainMat = registerOpacityMat(
         mats,
@@ -315,30 +264,6 @@ export default function HeroTerrain3D({
       terrainMesh.castShadow = true;
       terrainMesh.receiveShadow = true;
       blockGroup.add(terrainMesh);
-
-      // 3. Solid architectural cut-seam walls along x=0 and z=0 so falling 3D blocks look solid from all angles
-      const wallMat = registerOpacityMat(
-        mats,
-        new THREE.MeshStandardMaterial({ color: 0x366d56, roughness: 0.78, side: THREE.DoubleSide }),
-      );
-      const makeCutWall = (axis) => {
-        const segs = 40;
-        const wallGeo = new THREE.PlaneGeometry(Q_SIZE, 1, segs, 1);
-        const wAttr = wallGeo.attributes.position;
-        for (let i = 0; i <= segs; i++) {
-          const u = -Q_SIZE / 2 + (i / segs) * Q_SIZE;
-          const wx = axis === 'x' ? centerX + u : 0;
-          const wz = axis === 'x' ? 0 : centerZ + u;
-          const h = sampleSnappedHeight(wx, wz);
-          // Top row (indices 0..segs) -> h, Bottom row -> 0
-          wAttr.setXYZ(i, wx, h, wz);
-          wAttr.setXYZ(i + segs + 1, wx, 0.02, wz);
-        }
-        wallGeo.computeVertexNormals();
-        return new THREE.Mesh(wallGeo, wallMat);
-      };
-      blockGroup.add(makeCutWall('x'));
-      blockGroup.add(makeCutWall('z'));
 
       // 4. Local pine trees inside this quadrant
       const barkMat = registerOpacityMat(
@@ -467,6 +392,7 @@ export default function HeroTerrain3D({
     const seamMat = new THREE.MeshBasicMaterial({
       color: 0x9ce2a9,
       transparent: true,
+      depthWrite: false,
       opacity: 0,
       side: THREE.DoubleSide,
     });
@@ -482,6 +408,7 @@ export default function HeroTerrain3D({
     const shockRingMat = new THREE.MeshBasicMaterial({
       color: 0x58b947,
       transparent: true,
+      depthWrite: false,
       opacity: 0,
       side: THREE.DoubleSide,
     });
@@ -535,6 +462,7 @@ export default function HeroTerrain3D({
       new THREE.MeshBasicMaterial({
         color: 0xff671b,
         transparent: true,
+        depthWrite: false,
         opacity: 0.65,
         side: THREE.DoubleSide,
       }),
@@ -570,6 +498,7 @@ export default function HeroTerrain3D({
         new THREE.MeshBasicMaterial({
           color: 0xff671b,
           transparent: true,
+          depthWrite: false,
           opacity: 0.55,
           side: THREE.DoubleSide,
         }),
@@ -593,72 +522,72 @@ export default function HeroTerrain3D({
     // Pointer interaction
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
-    let dragging = false;
-    let movedDuringDrag = false;
-    let lastX = 0;
-    let lastY = 0;
     const canvas = renderer.domElement;
+    let gesture = null;
 
-    const onPointerDown = (e) => {
-      dragging = true;
-      movedDuringDrag = false;
-      lastX = e.clientX;
-      lastY = e.clientY;
-    };
-
-    const onPointerMove = (e) => {
+    function hitWaypoint(event) {
       const rect = canvas.getBoundingClientRect();
-      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      pointer.set(
+        ((event.clientX - rect.left) / rect.width) * 2 - 1,
+        1 - ((event.clientY - rect.top) / rect.height) * 2,
+      );
+      raycaster.setFromCamera(pointer, camera);
+      return raycaster.intersectObjects(pinHitMeshes, false)[0];
+    }
 
-      if (dragging) {
-        const dx = e.clientX - lastX;
-        const dy = e.clientY - lastY;
-        if (Math.abs(dx) + Math.abs(dy) > 3) movedDuringDrag = true;
-        orbitRef.current.targetAzimuth = THREE.MathUtils.clamp(
-          orbitRef.current.targetAzimuth - dx * 0.0055,
-          -0.25,
-          1.35,
-        );
-        orbitRef.current.targetPolar = THREE.MathUtils.clamp(
-          orbitRef.current.targetPolar - dy * 0.004,
-          0.62,
-          1.18,
-        );
-        lastX = e.clientX;
-        lastY = e.clientY;
-      } else {
+    function onPointerDown(event) {
+      if (gesture || !event.isPrimary || event.button !== 0) return;
+      gesture = {
+        id: event.pointerId, startX: event.clientX, startY: event.clientY,
+        lastX: event.clientX, lastY: event.clientY, dragging: false,
+      };
+      canvas.setPointerCapture(event.pointerId);
+    }
+
+    function onPointerMove(event) {
+      if (!gesture) {
+        if (event.pointerType !== 'mouse') return;
+        const hit = hitWaypoint(event);
         orbitRef.current.targetAzimuth = 0.54 - pointer.x * 0.09;
         orbitRef.current.targetPolar = 0.96 - pointer.y * 0.06;
-        raycaster.setFromCamera(pointer, camera);
-        const hits = raycaster.intersectObjects(pinHitMeshes, false);
-        canvas.style.cursor = hits.length ? 'pointer' : 'grab';
+        canvas.style.cursor = hit ? 'pointer' : 'grab';
+        requestRender();
+        return;
       }
-    };
-
-    const onPointerUp = (e) => {
-      if (dragging && !movedDuringDrag) {
-        const rect = canvas.getBoundingClientRect();
-        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-        raycaster.setFromCamera(pointer, camera);
-        const hits = raycaster.intersectObjects(pinHitMeshes, false);
-        if (hits.length) {
-          onSelectRef.current?.(hits[0].object.userData.waypointId);
-        }
+      if (event.pointerId !== gesture.id) return;
+      if (!gesture.dragging) {
+        const x = Math.abs(event.clientX - gesture.startX);
+        const y = Math.abs(event.clientY - gesture.startY);
+        if (Math.hypot(x, y) < 6 || (event.pointerType === 'touch' && y > x)) return;
+        gesture.dragging = true;
       }
-      dragging = false;
-    };
+      const orbit = orbitRef.current;
+      orbit.targetAzimuth = THREE.MathUtils.clamp(orbit.targetAzimuth - (event.clientX - gesture.lastX) * 0.0055, -0.25, 1.35);
+      orbit.targetPolar = THREE.MathUtils.clamp(orbit.targetPolar - (event.clientY - gesture.lastY) * 0.004, 0.62, 1.18);
+      gesture.lastX = event.clientX;
+      gesture.lastY = event.clientY;
+      requestRender();
+    }
 
-    const onPointerLeave = () => {
-      dragging = false;
-      canvas.style.cursor = 'default';
-    };
+    function cancelGesture(event) {
+      if (gesture?.id === event.pointerId) gesture = null;
+    }
+
+    function onPointerUp(event) {
+      if (gesture?.id !== event.pointerId) return;
+      const distance = Math.hypot(event.clientX - gesture.startX, event.clientY - gesture.startY);
+      if (!gesture.dragging && distance < 6) {
+        const hit = hitWaypoint(event);
+        if (hit) onSelectRef.current?.(hit.object.userData.waypointId);
+      }
+      cancelGesture(event);
+    }
 
     canvas.addEventListener('pointerdown', onPointerDown);
-    window.addEventListener('pointermove', onPointerMove);
-    window.addEventListener('pointerup', onPointerUp);
-    canvas.addEventListener('pointerleave', onPointerLeave);
+    canvas.addEventListener('pointermove', onPointerMove);
+    canvas.addEventListener('pointerup', onPointerUp);
+    canvas.addEventListener('pointercancel', cancelGesture);
+    canvas.addEventListener('lostpointercapture', cancelGesture);
 
     const ro = new ResizeObserver((entries) => {
       for (const entry of entries) {
@@ -667,6 +596,7 @@ export default function HeroTerrain3D({
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);
+        requestRender();
       }
     });
     ro.observe(container);
@@ -675,6 +605,7 @@ export default function HeroTerrain3D({
     const io = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting;
+        if (visible) requestRender();
       },
       { threshold: 0.02 },
     );
@@ -682,19 +613,35 @@ export default function HeroTerrain3D({
 
     let rafId = 0;
     let firstFrameSent = false;
-    const clock = new THREE.Clock();
+    let routeProgress = TERRAIN_WAYPOINTS[0].t;
+    let lastFrameAt = 0;
+    let lastDropAt = 0;
+    const targetScaleVector = new THREE.Vector3();
+    const beaconPoint = new THREE.Vector3();
 
-    const animate = () => {
-      rafId = requestAnimationFrame(animate);
+    function requestRender() {
+      if (!rafId && visible && !document.hidden) rafId = requestAnimationFrame(animate);
+    }
+    requestRenderRef.current = requestRender;
+    const onVisibilityChange = () => {
+      lastFrameAt = 0;
+      if (!document.hidden) requestRender();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    function animate(now) {
+      rafId = 0;
       if (!visible || document.hidden) return;
-
-      const t = clock.getElapsedTime();
+      // Frame-rate independent easing stays consistent on phones and high-refresh displays.
+      const dt = lastFrameAt ? Math.min((now - lastFrameAt) / 1000, 0.05) : 1 / 60;
+      lastFrameAt = now;
+      const ease = 1 - Math.exp(-7 * dt);
 
       // Smooth camera orbit
       const o = orbitRef.current;
-      o.azimuth += (o.targetAzimuth - o.azimuth) * 0.08;
-      o.polar += (o.targetPolar - o.polar) * 0.08;
-      const radius = 8.4;
+      o.azimuth += (o.targetAzimuth - o.azimuth) * ease;
+      o.polar += (o.targetPolar - o.polar) * ease;
+      const radius = 10.2;
       camera.position.set(
         Math.sin(o.azimuth) * Math.sin(o.polar) * radius,
         Math.cos(o.polar) * radius + 0.9,
@@ -705,6 +652,10 @@ export default function HeroTerrain3D({
       // 4-Block Sky-Drop Assembly Animation
       const drop = dropStateRef.current;
       const elapsedDrop = drop.active ? (performance.now() - drop.startAt) / 1000 : 0;
+      if (drop.startAt !== lastDropAt) {
+        lastDropAt = drop.startAt;
+        routeProgress = TERRAIN_WAYPOINTS[0].t;
+      }
       const fallDuration = 0.85;
       let allLanded = true;
 
@@ -734,6 +685,8 @@ export default function HeroTerrain3D({
         const fade = Math.min(1, localT * 1.45);
         mats.forEach((m) => {
           m.opacity = fade;
+          m.transparent = fade < 1;
+          m.depthWrite = fade >= 1;
         });
       });
 
@@ -750,41 +703,40 @@ export default function HeroTerrain3D({
         shockRingMat.opacity = 0;
       }
 
-      // Show animated route beacon, compass & waypoint pins once assembled
+      // The beacon travels to the selected milestone, then comes to rest.
       overlaysGroup.visible = allLanded;
       compassGroup.visible = allLanded;
-      compassGroup.rotation.y = Math.sin(t * 0.7) * 0.16;
-      world.position.y = allLanded ? Math.sin(t * 0.85) * 0.025 : 0;
-
+      const selected = TERRAIN_WAYPOINTS.find((wp) => wp.id === activeIdRef.current);
+      const targetProgress = selected?.t ?? 0.98;
+      let settling = false;
       if (allLanded) {
-        const pathProgress = (t * 0.14) % 1;
-        const bPt = curve.getPointAt(pathProgress);
-        beaconGroup.position.set(bPt.x, bPt.y + 0.06, bPt.z);
-        const pulse = 1 + Math.sin(t * 5) * 0.22;
-        beaconHalo.scale.set(pulse, pulse, 1);
+        routeProgress += (targetProgress - routeProgress) * (1 - Math.exp(-3.8 * dt));
+        if (Math.abs(targetProgress - routeProgress) < 0.0001) routeProgress = targetProgress;
+        curve.getPointAt(routeProgress, beaconPoint);
+        beaconGroup.position.set(beaconPoint.x, beaconPoint.y + 0.06, beaconPoint.z);
+        beaconHalo.scale.setScalar(1.15);
 
-        waypointMeshes.forEach((m, idx) => {
+        waypointMeshes.forEach((m) => {
           const isSelected = m.id === activeIdRef.current;
-          m.pinHead.rotation.y = t * (isSelected ? 2.1 : 0.9) + idx;
-          m.group.position.y = m.baseY + Math.sin(t * 2.2 + idx * 1.1) * 0.035 + (isSelected ? 0.08 : 0);
-          const targetScale = isSelected ? 1.42 : 1.0;
-          m.pinHead.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.12);
+          const targetY = m.baseY + (isSelected ? 0.08 : 0);
+          m.group.position.y += (targetY - m.group.position.y) * ease;
+          const targetScale = isSelected ? 1.42 : 1;
+          m.pinHead.scale.lerp(targetScaleVector.setScalar(targetScale), ease);
+          if (Math.abs(m.pinHead.scale.x - targetScale) > 0.001) settling = true;
           m.pinHead.material.emissive.setHex(isSelected ? 0xff671b : 0x174c38);
-          m.pinHead.material.emissiveIntensity = isSelected ? 0.85 : 0.3;
-          m.pulseRing.material.opacity = isSelected ? 0.85 : 0.3;
-          const rScale = isSelected ? 1.35 + Math.sin(t * 4) * 0.18 : 1;
-          m.pulseRing.scale.set(rScale, rScale, 1);
+          m.pinHead.material.emissiveIntensity = isSelected ? 0.65 : 0.2;
+          m.pulseRing.material.opacity = isSelected ? 0.75 : 0.22;
+          m.pulseRing.scale.setScalar(isSelected ? 1.35 : 1);
         });
       }
 
-      // Waving summit pennant
-      if (flagGeo && flagBasePos) {
+      // A single gentle flutter during assembly, with a still silhouette afterward.
+      if (flagGeo && flagBasePos && elapsedDrop <= 2.2) {
         const fArr = flagGeo.attributes.position.array;
+        const flutter = Math.max(0, 1 - elapsedDrop / 2.2);
         for (let i = 0; i < fArr.length; i += 3) {
           const xLocal = flagBasePos[i];
-          const yLocal = flagBasePos[i + 1];
-          fArr[i + 2] = flagBasePos[i + 2] + Math.sin(xLocal * 10 - t * 5.2) * 0.035 * (xLocal / 0.52);
-          if (xLocal > 0.45 && Math.abs(yLocal) < 0.06) fArr[i] = xLocal - 0.08;
+          fArr[i + 2] = flagBasePos[i + 2] + Math.sin(xLocal * 10 - elapsedDrop * 5.2) * 0.035 * (xLocal / 0.52) * flutter;
         }
         flagGeo.attributes.position.needsUpdate = true;
         flagGeo.computeVertexNormals();
@@ -795,19 +747,36 @@ export default function HeroTerrain3D({
         firstFrameSent = true;
         onReadyRef.current?.();
       }
-    };
+      const cameraMoving = Math.abs(o.targetAzimuth - o.azimuth) + Math.abs(o.targetPolar - o.polar) > 0.0001;
+      if ((drop.active && elapsedDrop < 2.2) || (allLanded && Math.abs(targetProgress - routeProgress) > 0.0001) || settling || cameraMoving) {
+        requestRender();
+      }
+    }
 
-    animate();
+    const handleContextLoss = () => onFallbackRef.current?.();
+    canvas.addEventListener('webglcontextlost', handleContextLoss);
+    requestRender();
 
     return () => {
+      canvas.removeEventListener('webglcontextlost', handleContextLoss);
       cancelAnimationFrame(rafId);
+      requestRenderRef.current = () => {};
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       ro.disconnect();
       io.disconnect();
-      themeObs.disconnect();
       canvas.removeEventListener('pointerdown', onPointerDown);
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerup', onPointerUp);
-      canvas.removeEventListener('pointerleave', onPointerLeave);
+      canvas.removeEventListener('pointermove', onPointerMove);
+      canvas.removeEventListener('pointerup', onPointerUp);
+      canvas.removeEventListener('pointercancel', cancelGesture);
+      canvas.removeEventListener('lostpointercapture', cancelGesture);
+      const resources = new Set();
+      scene.traverse((object) => {
+        if (object.geometry) resources.add(object.geometry);
+        const materials = Array.isArray(object.material) ? object.material : [object.material];
+        materials.filter(Boolean).forEach((material) => resources.add(material));
+      });
+      resources.forEach((resource) => resource.dispose());
+      keyLight.shadow.dispose();
       renderer.dispose();
       if (canvas.parentNode === container) container.removeChild(canvas);
     };
