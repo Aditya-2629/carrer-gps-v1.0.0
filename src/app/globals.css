@@ -8,33 +8,35 @@
   --color-emerald-primary: #10B981;
   --color-emerald-dark: #059669;
   --color-emerald-light: #34D399;
-  --color-canvas: #F8FAFC;
+  --color-forest: #17251F;
+  --color-charcoal: #252B28;
+  --color-canvas: #F5F7F5;
+  --color-border: #E5EAE6;
   --font-poppins: 'Poppins', sans-serif;
   --font-body: 'Plus Jakarta Sans', sans-serif;
 }
 
 /* ==========================================================================
    CAREER GPS — HIGH-ENERGY MODERN SAAS DESIGN SYSTEM
-   Referso Architecture & Vibrant Modern Tech Aesthetic
-   Colors: Electric Indigo & Violet (#10B981, #0D9488, #15803D),
-   Neon Growth Emerald (#10B981, #059669), Cyber Cyan (#0D9488),
-   High-Contrast Obsidian (#0F172A), Ultra-Clean Canvas (#F8FAFC, #FFFFFF)
+   Crafture Brand Palette (light-first):
+   Crafture Green #15803D · Deep Forest #17251F · Charcoal #252B28
+   Light Canvas #F5F7F5 · White #FFFFFF · Border #E5EAE6
    ========================================================================== */
 
 /* --- Root Variables & Tokens (3D Tangible Light Theme & Rich Obsidian Dark Theme) --- */
 :root {
-  /* Canvas & Backgrounds (Crisp, modern slate-tinted canvas for dramatic 3D card pop) */
-  --bg-canvas: #F8FAFC;
-  --bg-canvas-rgb: 248, 250, 252;
+  /* Canvas & Backgrounds (Crafture light canvas #F5F7F5) */
+  --bg-canvas: #F5F7F5;
+  --bg-canvas-rgb: 245, 247, 245;
   --bg-surface-white: #FFFFFF;
-  --bg-surface-muted: #F1F5F9;
+  --bg-surface-muted: #EDF1ED;
   --bg-surface-card: #FFFFFF;
-  
-  /* High-Contrast Premium Slate / Obsidian Text */
-  --text-primary: #0F172A;
-  --text-secondary: #334155;
-  --text-muted: #64748B;
-  --text-subtle: #94A3B8;
+
+  /* Crafture Text: Deep Forest headings, Charcoal body */
+  --text-primary: #17251F;
+  --text-secondary: #252B28;
+  --text-muted: #5C6E63;
+  --text-subtle: #8A9A90;
 
   /* Primary Electric Indigo */
   --primary: #15803D;
@@ -74,9 +76,9 @@
   --crimson-text: #DC2626;
   --crimson-glow: rgba(239, 68, 68, 0.15);
 
-  /* Borders (Tactile 3D Depth) */
-  --border-subtle: #CBD5E1;
-  --border-medium: #94A3B8;
+  /* Borders (Crafture border #E5EAE6) */
+  --border-subtle: #E5EAE6;
+  --border-medium: #C7D2C9;
   --border-focus: #15803D;
 
   /* Typography */
@@ -97,14 +99,14 @@
   --transition-theme: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* --- Dark Theme Tokens (Deep Obsidian & High-Craft Component Colors) --- */
+/* --- Dark Theme Tokens (Deep Forest #17251F & High-Craft Component Colors) --- */
 [data-theme="dark"] {
-  /* Canvas & Backgrounds (Rich Obsidian Space) */
-  --bg-canvas: #090B11;
-  --bg-canvas-rgb: 9, 11, 17;
-  --bg-surface-white: #111726;
-  --bg-surface-muted: #172033;
-  --bg-surface-card: #111726;
+  /* Canvas & Backgrounds (Deep Forest Space) */
+  --bg-canvas: #17251F;
+  --bg-canvas-rgb: 23, 37, 31;
+  --bg-surface-white: #1E2E26;
+  --bg-surface-muted: #24382D;
+  --bg-surface-card: #1E2E26;
 
   /* High-Contrast Crisp Slate / Off-White Text */
   --text-primary: #FFFFFF;
@@ -4250,5 +4252,432 @@ img, svg {
   }
   .testimonial-card-main {
     padding: 24px 18px;
+  }
+}
+/* ==========================================================================
+   AGENT 4 · CHATBOT, BRAND IDENTITY & FINAL CTA
+   Crafture brand palette: #15803D / #17251F / #252B28 / #F5F7F5 / #E5EAE6
+   ========================================================================== */
+
+/* --- FAQ: allow longer answers to expand fully --- */
+.faq-card.open .faq-answer-panel {
+  max-height: 420px;
+}
+
+/* --- Final CTA: two-action row --- */
+.cta-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cta-next-step {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  max-width: 560px;
+  line-height: 1.6;
+  margin: 4px auto 0;
+}
+
+/* --- Brand Identity Section --- */
+.brand-section {
+  padding-top: 80px;
+}
+
+.brand-loop {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.brand-loop-step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  background: var(--bg-surface-white);
+  border: 1px solid var(--border-subtle);
+  border-bottom: 3px solid var(--border-medium);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-normal), border-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.brand-loop-step:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary-light);
+  border-bottom-color: var(--primary);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.brand-loop-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-loop-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.brand-loop-text {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.brand-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 56px;
+}
+
+.brand-card {
+  padding: 28px;
+}
+
+.brand-card-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.brand-card-text {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.brand-subheading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.brand-values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 56px;
+}
+
+.brand-value-card {
+  padding: 22px;
+}
+
+.brand-value-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.brand-value-text {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.brand-goals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.brand-goal-card {
+  padding: 22px 24px;
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--primary);
+  border-radius: 14px;
+}
+
+.brand-goal-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.brand-goal-text {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* --- Chat Widget (floating guided assistant) --- */
+.chat-widget {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.chat-launcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 20px;
+  border-radius: 9999px;
+  background: var(--primary-dark);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 6px 20px rgba(21, 128, 61, 0.4);
+  border: 1px solid transparent;
+  transition: background var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.chat-launcher:hover {
+  background: var(--primary);
+  box-shadow: 0 8px 26px rgba(21, 128, 61, 0.5);
+}
+
+.chat-launcher:focus-visible,
+.chat-close-btn:focus-visible,
+.chat-chip:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.chat-launcher-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 8px #34D399;
+  animation: pulseDot 2s infinite ease-in-out;
+  flex-shrink: 0;
+}
+
+.chat-panel {
+  width: min(360px, calc(100vw - 40px));
+  max-height: min(560px, calc(100vh - 110px));
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface-white);
+  border: 1px solid var(--border-subtle);
+  border-bottom: 3px solid var(--border-medium);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card-hover);
+  overflow: hidden;
+}
+
+.chat-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  background: var(--primary-dark);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .chat-panel-header {
+  background: #10B981;
+}
+
+.chat-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.chat-header-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.chat-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+.chat-subtitle {
+  font-size: 0.74rem;
+  opacity: 0.85;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chat-online-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34D399;
+  flex-shrink: 0;
+}
+
+.chat-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+  transition: background var(--transition-fast);
+}
+
+.chat-close-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 140px;
+}
+
+.chat-msg {
+  max-width: 88%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.chat-msg-bot {
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+  border-bottom-left-radius: 4px;
+  align-self: flex-start;
+}
+
+.chat-msg-user {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-bottom-right-radius: 4px;
+  align-self: flex-end;
+}
+
+.chat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 16px 12px;
+}
+
+.chat-chip {
+  padding: 7px 13px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-surface-white);
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.chat-chip:hover {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: var(--primary);
+}
+
+.chat-cta-row {
+  display: flex;
+  gap: 10px;
+  padding: 0 16px 12px;
+}
+
+.chat-cta-row .btn {
+  flex: 1;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.chat-disclaimer {
+  padding: 0 18px 14px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* --- Brand + Chat responsive --- */
+@media (max-width: 900px) {
+  .brand-loop {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .brand-grid {
+    grid-template-columns: 1fr;
+  }
+  .brand-values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .brand-goals-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .brand-loop {
+    grid-template-columns: 1fr;
+  }
+  .brand-values-grid {
+    grid-template-columns: 1fr;
+  }
+  .chat-launcher-label {
+    display: none;
+  }
+  .chat-launcher {
+    padding: 13px;
+    border-radius: 50%;
+  }
+  .cta-actions-row {
+    flex-direction: column;
+  }
+  .cta-actions-row .btn-xl {
+    width: 100%;
   }
 }
