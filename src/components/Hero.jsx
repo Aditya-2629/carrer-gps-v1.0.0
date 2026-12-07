@@ -1,15 +1,19 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { CraftureMascot, NumberTicker } from './MagicPrimitives';
+import HeroLoopDemo from './HeroLoopDemo';
+import ReactiveMascot from './ReactiveMascot';
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://carrer-gps-asess.onrender.com';
+
+const FLOW_STEPS = ['Assess', 'Diagnose', 'Optimise', 'Execute', 'Improve'];
 
 export default function Hero() {
   const keywords = ['prep for interviews', 'work your day job', 'spend time with family', 'rest and recharge'];
   const [keywordIndex, setKeywordIndex] = useState(0);
   const [previewScore, setPreviewScore] = useState(64);
-  const canvasRef = useRef(null);
+  const [ctaHovered, setCtaHovered] = useState(false);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -23,110 +27,96 @@ export default function Hero() {
     return () => clearTimeout(timer);
   }, []);
 
-  // Ambient fluid gradient canvas effect (Crafture Forest, Emerald & Teal)
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let animationFrameId;
-    let width = (canvas.width = canvas.offsetWidth);
-    let height = (canvas.height = canvas.offsetHeight);
-
-    const handleResize = () => {
-      if (!canvas) return;
-      width = canvas.width = canvas.offsetWidth;
-      height = canvas.height = canvas.offsetHeight;
-    };
-
-    window.addEventListener('resize', handleResize);
-
-    let t = 0;
-    let mouse = { x: width * 0.5, y: height * 0.35 };
-
-    const handleMouseMove = (e) => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-
-    const render = () => {
-      t += 0.008;
-      ctx.clearRect(0, 0, width, height);
-
-      const x1 = width * 0.45 + Math.sin(t * 0.9) * (width * 0.22) + (mouse.x - width * 0.5) * 0.08;
-      const y1 = height * 0.35 + Math.cos(t * 0.7) * (height * 0.18) + (mouse.y - height * 0.3) * 0.08;
-      const r1 = Math.min(width, height) * 0.65;
-      const g1 = ctx.createRadialGradient(x1, y1, 0, x1, y1, r1);
-      g1.addColorStop(0, 'rgba(16, 185, 129, 0.22)');
-      g1.addColorStop(0.5, 'rgba(21, 128, 61, 0.10)');
-      g1.addColorStop(1, 'rgba(16, 185, 129, 0)');
-      ctx.fillStyle = g1;
-      ctx.fillRect(0, 0, width, height);
-
-      const x2 = width * 0.55 + Math.cos(t * 0.8) * (width * 0.2) - (mouse.x - width * 0.5) * 0.06;
-      const y2 = height * 0.5 + Math.sin(t * 1.1) * (height * 0.16);
-      const r2 = Math.min(width, height) * 0.55;
-      const g2 = ctx.createRadialGradient(x2, y2, 0, x2, y2, r2);
-      g2.addColorStop(0, 'rgba(21, 128, 61, 0.18)');
-      g2.addColorStop(0.6, 'rgba(21, 128, 61, 0.05)');
-      g2.addColorStop(1, 'rgba(21, 128, 61, 0)');
-      ctx.fillStyle = g2;
-      ctx.fillRect(0, 0, width, height);
-
-      animationFrameId = requestAnimationFrame(render);
-    };
-
-    render();
-
-    return () => {
-      window.removeEventListener('resize', handleResize);
-      window.removeEventListener('mousemove', handleMouseMove);
-      cancelAnimationFrame(animationFrameId);
-    };
-  }, []);
-
   return (
     <section className="hero-section" id="hero" aria-labelledby="hero-title">
-      <canvas ref={canvasRef} className="hero-gradient-canvas" aria-hidden="true" />
-      <div className="hero-radial-vignette" aria-hidden="true" />
-
       <div className="container hero-container">
-        <div className="hero-badge-wrap">
-          <span className="badge badge-emerald">
-            <span className="pulse-dot" aria-hidden="true"></span>
-            Free 2-Minute Job Search Check
-          </span>
-        </div>
+        {/* Split hero: copy left, live product loop right */}
+        <div className="grid w-full items-center gap-10 text-center lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:text-left">
+          <div className="flex flex-col items-center lg:items-start">
+            <div className="hero-badge-wrap">
+              <span className="badge badge-emerald">
+                <span className="pulse-dot" aria-hidden="true"></span>
+                Free 2-Minute Job Search Check
+              </span>
+            </div>
 
-        <h1 className="hero-title text-balance" id="hero-title">
-          Applying to 100s of Jobs With No Callbacks?<br />
-          <span className="gradient-text">Find Out Why in 2 Minutes.</span>
-        </h1>
+            <h1 className="hero-title text-balance" id="hero-title">
+              Sent hundreds of applications and heard nothing back?<br />
+              <span className="gradient-text">Find out why — in about two minutes.</span>
+            </h1>
 
-        <div className="hero-rotating-wrap">
-          <span>Crafture keeps your search moving while you{' '}</span>
-          <span className="rotating-pill" id="rotatingKeyword">{keywords[keywordIndex]}</span>
-        </div>
+            <div className="hero-rotating-wrap">
+              <span>Crafture keeps your search moving while you{' '}</span>
+              <span className="rotating-pill" id="rotatingKeyword">{keywords[keywordIndex]}</span>
+            </div>
 
-        <p className="hero-desc text-pretty">
-          Upload your resume and LinkedIn. We compare your profile against 90+ real US job descriptions and show you what to fix first.
-        </p>
+            {/* What Crafture does — career intelligence, not a consultancy */}
+            <p className="hero-desc text-pretty" style={{ marginBottom: '14px' }}>
+              <strong style={{ color: 'var(--text-primary)' }}>Crafture is a career intelligence platform.</strong>{' '}
+              Our AI career assessment reads your resume and LinkedIn, pinpoints exactly where
+              your search is stalling, and turns it into a fix-first plan you can act on this week.
+            </p>
 
-        <div className="hero-cta-group">
-          <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg btn-shimmer" id="heroStartBtn">
-            <span>Check My Job Search</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
-          <a href="#pricing" className="btn btn-secondary btn-lg" id="heroPricingBtn">
-            <span>See Pricing</span>
-          </a>
+            <p className="hero-desc text-pretty" style={{ marginBottom: '28px' }}>
+              We compare your profile against 90+ real US job descriptions — surfacing the
+              ATS resume optimization gaps and LinkedIn recruiter SEO misses that keep you
+              invisible — then rebuild your strongest stories with the STAR method resume
+              approach and map the next steps onto a 30/60/90 day career roadmap.
+            </p>
+
+            {/* How it works: Assess → Diagnose → Optimise → Execute → Improve */}
+            <ol
+              className="mb-7 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-2 lg:justify-start"
+              aria-label="How Crafture works"
+            >
+              {FLOW_STEPS.map((step, i) => (
+                <li key={step} className="flex items-center gap-1.5">
+                  <span
+                    className="rounded-full px-2.5 py-1 text-[11px] font-bold"
+                    style={i === 0
+                      ? { background: '#15803D', color: '#FFFFFF' }
+                      : { background: '#F5F7F5', color: '#252B28', border: '1px solid #E5EAE6' }}
+                  >
+                    {i + 1}. {step}
+                  </span>
+                  {i < FLOW_STEPS.length - 1 && (
+                    <span style={{ color: '#15803D', fontSize: '12px' }} aria-hidden="true">→</span>
+                  )}
+                </li>
+              ))}
+            </ol>
+
+            <div
+              className="hero-cta-group"
+              onMouseEnter={() => setCtaHovered(true)}
+              onMouseLeave={() => setCtaHovered(false)}
+            >
+              <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg btn-shimmer" id="heroStartBtn">
+                <span>Check My Job Search</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="#pricing" className="btn btn-secondary btn-lg" id="heroPricingBtn">
+                <span>See Pricing</span>
+              </a>
+            </div>
+
+            <p className="text-sm font-medium" style={{ color: 'var(--text-muted)' }}>
+              Free 2-minute check &nbsp;·&nbsp; No big upfront fees &nbsp;·&nbsp; No cut of your salary
+            </p>
+          </div>
+
+          {/* Right: looping product demo + reactive mascot accent */}
+          <div className="relative pb-2">
+            <HeroLoopDemo />
+            <ReactiveMascot
+              reactive={ctaHovered}
+              size={112}
+              className="pointer-events-none absolute -bottom-3 left-0 z-10 sm:-left-3"
+            />
+          </div>
         </div>
 
         {/* Compact Live Score Preview Card + Animated Crafture Mascot */}
