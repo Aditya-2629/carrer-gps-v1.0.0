@@ -56,18 +56,19 @@ export default function ComparisonSlider() {
       <div className="container">
 
         <div className="section-intro text-center">
-          <div className="badge badge-emerald">Before &amp; After</div>
+          <div className="badge badge-emerald">Before &amp; After · STAR Method Resume</div>
           <h2 className="section-heading" id="slider-heading">
-            Slide to see <span className="gradient-text">the difference.</span>
+            From a vague line to a <span className="gradient-text">STAR story.</span>
           </h2>
           <p className="section-subtext">
-            Drag the green line left or right to compare searching alone vs. using Crafture Career GPS.
+            Drag the green line left or right to see the same bullet before and after the STAR rewrite — the
+            version a recruiter can actually picture.
           </p>
         </div>
 
         <div className="slider-labels-header">
-          <span className="label-manual text-crimson">Searching Alone (By Hand)</span>
-          <span className="label-auto text-emerald">With Crafture Career GPS</span>
+          <span className="label-manual text-crimson">Before · Weak Bullet</span>
+          <span className="label-auto text-emerald">After · STAR Rewrite</span>
         </div>
 
         <div
@@ -84,40 +85,53 @@ export default function ComparisonSlider() {
           <div className="slider-panel panel-before">
             <div className="panel-inner">
               <div className="panel-badge-wrap">
-                <span className="badge badge-crimson-sm">DOING IT ALONE</span>
+                <span className="badge badge-crimson-sm">WEAK BULLET</span>
+              </div>
+              <div
+                style={{
+                  background: 'rgba(255,255,255,0.75)',
+                  border: '1px solid var(--crimson-border)',
+                  borderRadius: '14px',
+                  padding: '18px 20px',
+                  margin: '16px 0',
+                }}
+              >
+                <p style={{ fontSize: '1.02rem', lineHeight: 1.6, color: 'var(--text-primary)', fontStyle: 'italic' }}>
+                  &ldquo;Helped the team with customer reports and fixed dashboard bugs.&rdquo;
+                </p>
               </div>
               <div className="panel-checklist">
                 <div className="check-item">
                   <span className="cross-icon">✕</span>
                   <div>
-                    <h4 className="item-heading">Rewriting Your Resume</h4>
-                    <p className="item-text">2+ hours of editing your resume by hand for every single job.</p>
+                    <h4 className="item-heading">No clear result</h4>
+                    <p className="item-text">What actually improved? A recruiter cannot tell.</p>
                   </div>
                 </div>
                 <div className="check-item">
                   <span className="cross-icon">✕</span>
                   <div>
-                    <h4 className="item-heading">Sending Applications</h4>
-                    <p className="item-text">Endless scrolling, copy-pasting, and filling out long forms.</p>
+                    <h4 className="item-heading">Vague verbs</h4>
+                    <p className="item-text">&ldquo;Helped&rdquo; and &ldquo;fixed&rdquo; hide what you really did.</p>
                   </div>
                 </div>
                 <div className="check-item">
                   <span className="cross-icon">✕</span>
                   <div>
-                    <h4 className="item-heading">Reaching Recruiters</h4>
-                    <p className="item-text">You stop reaching out whenever you get busy with interviews.</p>
+                    <h4 className="item-heading">No keywords</h4>
+                    <p className="item-text">Nothing here matches what the job post asks for.</p>
                   </div>
                 </div>
                 <div className="check-item">
                   <span className="cross-icon">✕</span>
                   <div>
-                    <h4 className="item-heading">Tracking Replies</h4>
-                    <p className="item-text">Recruiter messages get buried and follow-ups are forgotten.</p>
+                    <h4 className="item-heading">Easy to skip</h4>
+                    <p className="item-text">Reads like every other resume in the pile.</p>
                   </div>
                 </div>
               </div>
               <div className="panel-footer-note text-crimson">
-                ⚠️ Every time you pause, your job search loses momentum
+                ⚠️ A bullet like this gets skimmed, not remembered
               </div>
             </div>
           </div>
@@ -129,40 +143,54 @@ export default function ComparisonSlider() {
           >
             <div className="panel-inner">
               <div className="panel-badge-wrap">
-                <span className="badge badge-emerald-sm">WITH CAREER GPS</span>
+                <span className="badge badge-emerald-sm">STAR METHOD FIX</span>
+              </div>
+              <div
+                style={{
+                  background: 'rgba(255,255,255,0.75)',
+                  border: '1px solid var(--mint-border)',
+                  borderRadius: '14px',
+                  padding: '18px 20px',
+                  margin: '16px 0',
+                }}
+              >
+                <p style={{ fontSize: '1.02rem', lineHeight: 1.6, color: 'var(--text-primary)', fontStyle: 'italic' }}>
+                  &ldquo;Rebuilt weekly customer reports in SQL so product managers could spot drop-offs faster —
+                  cutting report prep from a full day to under an hour.&rdquo;
+                </p>
               </div>
               <div className="panel-checklist">
                 <div className="check-item">
                   <span className="check-icon text-emerald">✓</span>
                   <div>
-                    <h4 className="item-heading">Tailored Resumes Fast</h4>
-                    <p className="item-text">Your resume matches the exact job words in seconds.</p>
+                    <h4 className="item-heading">S — Situation</h4>
+                    <p className="item-text">Weekly reports took a full day to prepare.</p>
                   </div>
                 </div>
                 <div className="check-item">
                   <span className="check-icon text-emerald">✓</span>
                   <div>
-                    <h4 className="item-heading">Consistent Applications</h4>
-                    <p className="item-text">Apply to high-fit US jobs every single day without burnout.</p>
+                    <h4 className="item-heading">T — Task</h4>
+                    <p className="item-text">Make reporting faster and easier to act on.</p>
                   </div>
                 </div>
                 <div className="check-item">
                   <span className="check-icon text-emerald">✓</span>
                   <div>
-                    <h4 className="item-heading">Always-On Outreach</h4>
-                    <p className="item-text">Your job search keeps running even while you prep for calls.</p>
+                    <h4 className="item-heading">A — Action</h4>
+                    <p className="item-text">Rebuilt the reports in SQL with cleaner logic.</p>
                   </div>
                 </div>
                 <div className="check-item">
                   <span className="check-icon text-emerald">✓</span>
                   <div>
-                    <h4 className="item-heading">Clear Follow-Ups</h4>
-                    <p className="item-text">Never miss a recruiter reply or forget to follow up.</p>
+                    <h4 className="item-heading">R — Result</h4>
+                    <p className="item-text">Prep time fell to under an hour, every week.</p>
                   </div>
                 </div>
               </div>
               <div className="panel-footer-note text-emerald">
-                ✅ Follow your 7-Day &amp; 30/60/90 Action Plan until you land an offer
+                ✅ Same experience — told so a recruiter can see the value
               </div>
             </div>
           </div>

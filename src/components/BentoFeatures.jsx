@@ -63,16 +63,56 @@ const FUNNEL_STAGES = [
   },
 ];
 
+/* 100+ parameter intelligence check — what the report actually reads */
+const INTELLIGENCE_TABS = {
+  resume: {
+    label: 'Resume Intelligence',
+    headline: '100+ checks across your resume',
+    desc: 'Every line is read against real job posts, so nothing important hides in a skills list or a vague bullet.',
+    areas: [
+      { name: 'ATS Compatibility', tip: 'Reads cleanly through applicant tracking systems, no layout traps.' },
+      { name: 'Keyword Optimization', tip: 'The words recruiters search for, placed where they get seen.' },
+      { name: 'JD Alignment', tip: 'How closely your resume mirrors the roles you actually want.' },
+      { name: 'Skills & Tech Match', tip: 'Your tools and stack, checked against what live JDs ask for.' },
+      { name: 'Experience Relevance', tip: 'Whether your past roles speak to the next role, not just the last one.' },
+      { name: 'Achievement & Impact', tip: 'Real outcomes, not duties — what changed because of your work.' },
+      { name: 'Formatting & Readability', tip: 'Clean structure a recruiter can scan in six seconds.' },
+      { name: 'Summary', tip: 'A sharp opening that says who you are and what you do, fast.' },
+      { name: 'Missing Skill Gaps', tip: 'The exact skills to add before your next application.' },
+      { name: 'Role Positioning', tip: 'Are you framed for the level and roles you are targeting?' },
+    ],
+  },
+  linkedin: {
+    label: 'LinkedIn Intelligence',
+    headline: 'Your LinkedIn, tuned for recruiter search',
+    desc: 'LinkedIn recruiter SEO in plain terms: show up when hiring managers search, and say the right thing when they land.',
+    areas: [
+      { name: 'Headline', tip: 'A headline that says your role, level, and value in one line.' },
+      { name: 'About Section', tip: 'A short story that sounds like a person, not a keyword dump.' },
+      { name: 'Experience & Skills Alignment', tip: 'Resume and LinkedIn telling the same story, everywhere.' },
+      { name: 'Keyword Visibility', tip: 'The search terms for your role, woven in naturally.' },
+      { name: 'Recruiter Search Optimization', tip: 'Tuned so the right searches surface your profile first.' },
+      { name: 'Completeness', tip: 'No empty sections that make recruiters click away.' },
+      { name: 'Positioning', tip: 'Clear about the roles you want — and the level you work at.' },
+      { name: 'Industry Relevance', tip: 'Language and focus that match your target industry.' },
+      { name: 'Discoverability', tip: 'Settings and signals that help recruiters find you at all.' },
+    ],
+  },
+};
+
 export default function BentoFeatures() {
   const [activeRole, setActiveRole] = useState('Data Analyst');
   const [starMode, setStarMode] = useState('star'); // 'weak' | 'star'
   const [activeGuard, setActiveGuard] = useState('buzzwords');
   const [linkedinFixed, setLinkedinFixed] = useState(false);
   const [activeStage, setActiveStage] = useState('Apps');
+  const [intelligenceTab, setIntelligenceTab] = useState('resume');
+  const [activeArea, setActiveArea] = useState(null);
 
   const roleInfo = ROLE_DATA[activeRole];
   const currentGuard = GUARD_BADGES.find((b) => b.id === activeGuard) || GUARD_BADGES[0];
   const currentStage = FUNNEL_STAGES.find((s) => s.id === activeStage) || FUNNEL_STAGES[0];
+  const intelligence = INTELLIGENCE_TABS[intelligenceTab];
 
   return (
     <section className="section bento-section" id="features" aria-labelledby="features-heading">
@@ -80,12 +120,89 @@ export default function BentoFeatures() {
         <div className="section-intro text-center">
           <div className="badge badge-emerald">Interactive Preview</div>
           <h2 className="section-heading text-balance" id="features-heading">
-            Try the tools <span className="gradient-text">right here on the page.</span>
+            A career intelligence platform, <span className="gradient-text">not another checklist.</span>
           </h2>
           <p className="section-subtext text-pretty">
-            Click a role, flip a resume bullet, or test your LinkedIn visibility to see how Crafture Career GPS works.
+            Try the tools right here on the page. Click a role, flip a resume bullet, or explore what the report
+            actually checks — 100+ parameters across your resume and LinkedIn, cross-checked against 90+ real job posts.
           </p>
         </div>
+
+        {/* 100+ Parameter Resume & LinkedIn Intelligence + 90+ JD Cross-Check */}
+        <MagicCard className="bento-card" style={{ gridColumn: '1 / -1', marginBottom: '24px' }}>
+          <div className="bento-card-content">
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginBottom: '12px' }}>
+              <span className="badge-emerald-sm">100+ PARAMETER INTELLIGENCE • 90+ JD CROSS-CHECK</span>
+              <div style={{ display: 'flex', gap: '6px', background: 'var(--bg-surface-muted)', padding: '4px', borderRadius: '9999px', border: '1px solid var(--border-subtle)' }}>
+                {Object.entries(INTELLIGENCE_TABS).map(([key, tab]) => {
+                  const active = intelligenceTab === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => { setIntelligenceTab(key); setActiveArea(null); }}
+                      aria-pressed={active}
+                      style={{
+                        padding: '7px 16px',
+                        borderRadius: '9999px',
+                        fontSize: '0.82rem',
+                        fontWeight: 700,
+                        background: active ? '#15803D' : 'transparent',
+                        color: active ? '#FFFFFF' : 'var(--text-secondary)',
+                        transition: 'all 150ms ease',
+                      }}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            <h3 className="bento-title">{intelligence.headline}</h3>
+            <p className="bento-desc text-pretty">{intelligence.desc}</p>
+            <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: '10px' }}>
+              Tap any area to see what the check looks for.
+            </p>
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
+              gap: '10px',
+              marginTop: '18px',
+            }}
+          >
+            {intelligence.areas.map((area) => {
+              const active = activeArea === area.name;
+              return (
+                <button
+                  key={area.name}
+                  type="button"
+                  onClick={() => setActiveArea(active ? null : area.name)}
+                  aria-pressed={active}
+                  style={{
+                    textAlign: 'left',
+                    padding: '14px 16px',
+                    borderRadius: '12px',
+                    border: active ? '1.5px solid #15803D' : '1px solid var(--border-subtle)',
+                    background: active ? 'var(--mint-bg)' : 'var(--bg-surface-muted)',
+                    transition: 'all 150ms ease',
+                  }}
+                >
+                  <span style={{ display: 'block', fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: active ? '6px' : 0 }}>
+                    {area.name}
+                  </span>
+                  {active && (
+                    <span style={{ display: 'block', fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                      {area.tip}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </MagicCard>
 
         {/* 6-Card Interactive Fake-UI Bento Grid */}
         <div className="bento-grid">

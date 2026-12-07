@@ -4,18 +4,28 @@ export default function ProcessTimeline() {
   const steps = [
     {
       num: '01',
-      title: 'Upload Resume & LinkedIn',
-      desc: 'Drop in your current resume and LinkedIn link. No credit card or long forms needed — takes under 2 minutes.',
+      title: 'Assess',
+      desc: 'Upload your resume and LinkedIn. The AI career assessment reads both and scores your career health in about 2 minutes.',
     },
     {
       num: '02',
-      title: 'Compare Against 90+ US JDs',
-      desc: 'We check your profile against 90+ real US job descriptions in your field to spot missing keywords, layout errors, and weak bullets.',
+      title: 'Diagnose',
+      desc: 'Your job search bottleneck diagnosis pinpoints the exact stage where you stall — resume, screen, or interview.',
     },
     {
       num: '03',
-      title: 'Get Your Personalized 7-Day Action Plan & 30-60-90 Day Career Roadmap',
-      desc: 'Receive a clear report showing what to fix first, STAR Method bullet upgrades, and a step-by-step plan to land more interviews.',
+      title: 'Optimise',
+      desc: 'ATS resume optimization, LinkedIn recruiter SEO, and STAR method resume rewrites — all inside one clear report.',
+    },
+    {
+      num: '04',
+      title: 'Execute',
+      desc: 'Follow your 30/60/90 day career roadmap one clear action at a time, and track every application in one place.',
+    },
+    {
+      num: '05',
+      title: 'Improve',
+      desc: 'Re-run the check after each fix and watch your scores move as your funnel gets healthier, week by week.',
     },
   ];
 
@@ -26,10 +36,11 @@ export default function ProcessTimeline() {
         <div className="section-intro">
           <div className="badge badge-emerald">How It Works</div>
           <h2 className="section-heading text-balance" id="process-heading">
-            Three simple steps. <span className="gradient-text">Clear answers in 2 minutes.</span>
+            Assess. Diagnose. Optimise. <span className="gradient-text">Execute. Improve.</span>
           </h2>
           <p className="section-subtext text-pretty">
-            Stop guessing what recruiters want. See the exact fixes that turn silent applications into phone screens.
+            Crafture is a career intelligence platform, not a consultancy — a connected loop that keeps making your
+            job search sharper, instead of a one-off report you read once and forget.
           </p>
         </div>
 
