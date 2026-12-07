@@ -1,7 +1,7 @@
 import './globals.css';
 import { ThemeProvider } from '../context/ThemeContext';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://careergps.io';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.crafture.me';
 const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://carrer-gps-asess.onrender.com';
 
 export const metadata = {

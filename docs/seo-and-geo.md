@@ -19,7 +19,7 @@ Allows search engines to display star ratings, product category, and verified pr
   "name": "Career GPS",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web, Cloud, All Devices",
-  "url": "https://careergps.io",
+  "url": "https://www.crafture.me",
   "description": "Career GPS is an AI-powered Career Operating System that identifies job search bottlenecks, automates ATS resume tailoring, and deploys autonomous agents for candidate applications.",
   "offers": [
     {
@@ -65,8 +65,8 @@ Establishes brand ownership, authority, and official links:
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "Career GPS",
-  "url": "https://careergps.io",
-  "logo": "https://careergps.io/crafture-logo.png",
+  "url": "https://www.crafture.me",
+  "logo": "https://www.crafture.me/crafture-logo.png",
   "sameAs": ["https://carrer-gps-asess.onrender.com/"]
 }
 ```
@@ -109,7 +109,7 @@ AI engines (ChatGPT, Perplexity, Gemini) query structured FAQ schemas to constru
 - `og:description`: High-converting summary of the autonomous AI fleet + human coach value proposition.
 - `og:image`: High-resolution logo mark (`/crafture-logo.png`) with dimensions `1200x630`.
 - `twitter:card`: `summary_large_image`.
-- `canonical`: `https://careergps.io/`.
+- `canonical`: `https://www.crafture.me/`.
 - `robots`: `index, follow, max-image-preview:large, max-snippet:-1`.
 
 ---

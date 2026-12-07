@@ -1,5 +1,5 @@
 export default function sitemap() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://careergps.io';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.crafture.me';
 
   return [
     {
