@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import AudienceReveal from './AudienceReveal';
 import ApplicationMotion from './ApplicationMotion';
 import StorySequence from './StorySequence';
 import story from './crafture-story.module.css';
@@ -44,7 +45,21 @@ const application = [
 ];
 
 const audiences = [
-  ['First professional role in the U.S.', 'Pick one project, internship, or class assignment that matches a responsibility in the job posting. Add it near the top of your resume.'],
+  [
+    "Students",
+    "Pick a class project, coursework, or internship that matches one responsibility in a job posting."
+  ],
+  [
+    "Recent grads",
+    "For your first U.S. role, put a relevant project or internship near the top of your resume."
+  ],
+  [
+    "Early-career professionals",
+    "Use a specific example from work to show what you can already do, especially when switching roles."
+  ]
+];
+
+const otherSituations = [
   ['Changing roles or specialties', 'Compare one target job posting with work you’ve already done. Lead with a task you’ve handled that the new role also asks for.'],
   ['Returning to work after a break', 'Pick one project from before your break that’s relevant to your target role. Put it near the top of your resume so it’s easy to find.'],
   ['Factoring in work authorization', 'Check each posting for work authorization or sponsorship language before tailoring your application. If it’s unclear, ask the recruiter.'],
@@ -59,12 +74,17 @@ export default function CraftureStory() {
             <h2 id="crafture-audience">Who it’s for</h2>
             <p>Crafture is for people looking for work in the U.S. Start with the experience you have today, whether you’re applying for your first professional role or changing direction after years in the workforce.</p>
           </header>
-          <ul className={story.audienceList} role="list">
+          <AudienceReveal>
             {audiences.map(([title, guidance]) => (
               <li key={title} className={story.audienceCard}>
                 <h3 className={story.audienceHeading}>{title}</h3>
                 <p className={story.guidance}><strong>First step:</strong> {guidance}</p>
               </li>
+            ))}
+          </AudienceReveal>
+          <ul className={story.audienceNotes} role="list" aria-label="Other job search situations">
+            {otherSituations.map(([title,guidance])=>(
+              <li key={title}><strong>{title}:</strong> {guidance}</li>
             ))}
           </ul>
         </div>
