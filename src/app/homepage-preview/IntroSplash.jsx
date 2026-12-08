@@ -26,11 +26,6 @@ export default function IntroSplash({ replaySignal = 0, onSplashMount, onRevealS
   const triggerExit = useCallback(() => {
     if (exitedRef.current) return;
     exitedRef.current = true;
-    try {
-      sessionStorage.setItem('crafture-intro-seen', '1');
-    } catch {
-      // Replay remains available if browser storage is restricted.
-    }
     if (exitTimerRef.current) {
       clearTimeout(exitTimerRef.current);
       exitTimerRef.current = null;
@@ -54,13 +49,8 @@ export default function IntroSplash({ replaySignal = 0, onSplashMount, onRevealS
   useEffect(() => {
     try {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
-      let seen = false;
-      try {
-        seen = sessionStorage.getItem('crafture-intro-seen') === '1';
-      } catch {
-        // A first visit can still play the animation.
-      }
-      if (reducedMotion || (!replaySignal && (seen || window.location.hash))) {
+      const deepLink = window.location.hash && window.location.hash !== '#hero';
+      if (reducedMotion || (!replaySignal && deepLink)) {
         callbacksRef.current.onRevealStart?.();
         callbacksRef.current.onComplete?.();
         return;
@@ -191,7 +181,7 @@ export default function IntroSplash({ replaySignal = 0, onSplashMount, onRevealS
               transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             >
               <img
-                src="/assets/images/crafture-text-logo-display.webp"
+                src="/assets/images/crafture-text-logo.png"
                 alt="Crafture — Your journey to excellence starts here"
                 className="intro-wordmark-img"
               />
@@ -252,7 +242,7 @@ export default function IntroSplash({ replaySignal = 0, onSplashMount, onRevealS
               transition={{ duration: isExiting ? 0.55 : 0.95, ease: [0.16, 1, 0.3, 1] }}
             >
               <img
-                src={`/assets/crafture-walk.webp?run=${replaySignal}`}
+                src={`/assets/crafture-mascot-transparent.webp?run=${replaySignal}`}
                 alt="Crafture mascot walking along the logo baseline"
                 onLoad={startPlayTimer}
                 fetchPriority="high"
