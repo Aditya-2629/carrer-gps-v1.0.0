@@ -1,4 +1,4 @@
-.section{background:#f5f9f5;border-top:1px solid #e6eee8;padding-block:var(--section-space)}
+.section{scroll-margin-top:5rem;background:#f5f9f5;border-top:1px solid #e6eee8;padding-block:var(--section-space)}
 .wrap{width:min(calc(100% - 2rem),76rem);margin-inline:auto}
 .eyebrow{color:#1b694a;font-size:.76rem;font-weight:800;letter-spacing:.09em;margin:0 0 .5rem}
 .wrap h2{margin:0;color:#172b21;font-size:clamp(2rem,4.6vw,4.1rem);line-height:1.04;letter-spacing:-.045em}
