@@ -45,10 +45,10 @@ const application = [
 ];
 
 const audiences = [
-  ['first', 'First professional role in the U.S.', 'Use coursework, projects, or internships to show what you can do.'],
-  ['switch', 'Changing roles or specialties', 'Identify the work and skills you can bring into a new role.'],
-  ['return', 'Returning to work after a break', 'Bring the experience most relevant to your next role into view.'],
-  ['work', 'Factoring in work authorization', 'Focus your search on roles that fit your work authorization needs.'],
+  ['First professional role in the U.S.', 'Use coursework, projects, or internships to show what you can do.'],
+  ['Changing roles or specialties', 'Identify the work and skills you can bring into a new role.'],
+  ['Returning to work after a break', 'Bring the experience most relevant to your next role into view.'],
+  ['Factoring in work authorization', 'Focus your search on roles that fit your work authorization needs.'],
 ];
 
 export default function CraftureStory() {
@@ -100,17 +100,14 @@ export default function CraftureStory() {
             <h2 id="crafture-audience">Who it’s for</h2>
             <p>Crafture is for people looking for work in the U.S. Start with the experience you have today, whether you’re applying for your first professional role or changing direction after years in the workforce.</p>
           </header>
-          <StorySequence label="Audience examples" interval={2900}>
-            {audiences.map(([kind, title, guidance]) => (
-              <article key={kind} className={story.audienceCard}>
-                <div className={story.route} data-route={kind} aria-hidden="true">
-                  <i /><i /><i />
-                </div>
+          <ul className={story.audienceList} role="list">
+            {audiences.map(([title, guidance]) => (
+              <li key={title} className={story.audienceCard}>
                 <h3>{title}</h3>
                 <p className={story.guidance}>{guidance}</p>
-              </article>
+              </li>
             ))}
-          </StorySequence>
+          </ul>
         </div>
       </section>
     </>
