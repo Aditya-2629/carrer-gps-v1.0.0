@@ -1,0 +1,22 @@
+.offerSection,.trustSection{padding:clamp(3.6rem,7vw,6.2rem) 0}
+.offerSection{background:#f2f8f0;border-block:1px solid #e0ecdf}
+.trustSection{background:#fff}
+.wrap,.trustGrid{width:min(calc(100% - 2rem),74rem);margin-inline:auto}
+.offerIntro{max-width:45rem;margin-bottom:1.9rem}
+.eyebrow{font-size:.86rem;font-weight:750;color:#23664a;margin:0 0 .75rem}
+.offerIntro h2,.trustGrid h2{margin:0 0 1rem;line-height:1.01;letter-spacing:-.06em;font-size:clamp(2.32rem,5.3vw,4.6rem);text-wrap:balance;color:#172c22}
+.offerIntro>p:not(.eyebrow),.trustGrid>div>p:not(.eyebrow){margin:0;color:#435a4c;font-size:clamp(1rem,1.55vw,1.16rem);line-height:1.6;text-wrap:pretty}
+.deliverableGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+.deliverable{min-width:0;padding:1.25rem;background:#fff;border:1px solid #d8e8da;border-radius:.7rem}
+.icon{display:grid;place-items:center;width:2.75rem;height:2.75rem;background:#ebf6e5;border-radius:.5rem;color:#156645}
+.deliverable h3{font-size:clamp(1.21rem,2.2vw,1.52rem);line-height:1.13;letter-spacing:-.035em;color:#183328;margin:.85rem 0 .55rem;text-wrap:balance}
+.deliverable p,.founders dd{color:#43594d;margin:0;line-height:1.58;text-wrap:pretty}
+.primary{display:inline-flex;align-items:center;min-height:46px;padding:.55rem .95rem;margin-top:1.3rem;background:#165f40;color:#fff;font-weight:750;border-radius:.45rem}
+.primary:hover{background:#114c35}
+.textLink{display:inline-flex;align-items:center;min-height:44px;margin-top:.8rem;color:#145d40;font-weight:750;text-decoration:underline;text-underline-offset:.24em}
+.trustGrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(1.25rem,5vw,5rem);align-items:end}
+.trustGrid h2{font-size:clamp(2.12rem,4.6vw,3.85rem)}
+.founders{display:grid;margin:0}
+.founders div{border-top:1px solid #cfe3d4;padding:.95rem 0 1rem}
+.founders dt{color:#173d2c;margin:0 0 .3rem;font-weight:800;font-size:1.08rem}
+@media(max-width:720px){.deliverableGrid,.trustGrid{grid-template-columns:minmax(0,1fr)}.offerIntro{margin-bottom:1.3rem}}

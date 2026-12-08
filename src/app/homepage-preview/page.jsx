@@ -6,6 +6,7 @@ import BrandMotion from './BrandMotion';
 import PainBento from './PainBento';
 import NavInteractions from './NavInteractions';
 import CraftureStory from './CraftureStory';
+import { BuiltFromHiring, WhatYouGet } from './CraftureProof';
 import ResumeComparison from './ResumeComparison';
 import { DraftCompanyStrip, ProductMotion } from './PreviewMotion';
 
@@ -113,10 +114,8 @@ export default function CraftureHomepagePreview() {
           <aside id="services" className={styles.services}><p className={styles.eyebrow}>HUMAN SUPPORT</p><h3>Looking for hands-on career guidance?</h3><p>Career services are separate from Crafture’s software products.</p></aside>
         </div></section>
 
-        <section id="pricing" className={styles.sectionMuted}><div className={styles.split}>
-          <div><p className={styles.eyebrow}>GETTING STARTED</p><h2>See what’s included.</h2><p className={styles.lead}>Start with the product that fits your next move.</p></div>
-          <div className={styles.offer}><h3>Your full report is free.</h3><p>Start with a preview. After your conversation with the Crafture team, we’ll email your full report and a tailored, ATS-friendly resume.</p><Link className={styles.primary} href={products.gps}>Explore Career GPS</Link></div>
-        </div></section>
+        <WhatYouGet />
+        <BuiltFromHiring />
 
         <section id="faq" className={styles.section}><div className={styles.split}><div><p className={styles.eyebrow}>FAQ</p><h2>Before you get started.</h2></div><div className={styles.faq}>{questions.map(([q,a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
 
