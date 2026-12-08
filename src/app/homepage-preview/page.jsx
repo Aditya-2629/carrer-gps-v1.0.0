@@ -4,6 +4,7 @@ import styles from './preview.module.css';
 import WalkingIntro from './WalkingIntro';
 import BrandMotion from './BrandMotion';
 import PainBento from './PainBento';
+import CraftureStory from './CraftureStory';
 import { DraftCompanyStrip, ProductMotion } from './PreviewMotion';
 
 export const metadata = {
@@ -62,10 +63,10 @@ export default function CraftureHomepagePreview() {
         <Brand />
         <nav className={styles.desktopNav} aria-label="Main navigation">
           <details className={styles.dropdown}><summary>Products <span aria-hidden="true">⌄</span></summary><div><Link href={products.gps}>Career GPS <small>Know what to improve</small></Link><Link href={products.network}>Networker <small>Organize your outreach</small></Link></div></details>
-          <Link href="#services">Services</Link><Link href="#resources">Resources</Link><Link href="#why">Company</Link>
+          <Link href="#services">Services</Link><Link href="#resources">Resources</Link><Link href="/about">About</Link>
         </nav>
         <Link className={styles.headerCta} href={products.gps}>Explore Career GPS</Link>
-        <details className={styles.mobileNav}><summary>Menu <span aria-hidden="true">☰</span></summary><nav aria-label="Mobile navigation"><strong>Products</strong><Link href={products.gps}>Career GPS</Link><Link href={products.network}>Networker</Link><Link href="#services">Services</Link><Link href="#resources">Resources</Link><Link href="#why">Company</Link></nav></details>
+        <details className={styles.mobileNav}><summary>Menu <span aria-hidden="true">☰</span></summary><nav aria-label="Mobile navigation"><strong>Products</strong><Link href={products.gps}>Career GPS</Link><Link href={products.network}>Networker</Link><Link href="#services">Services</Link><Link href="#resources">Resources</Link><Link href="/about">About</Link></nav></details>
       </div></header>
       <main id="homepage-main">
         <section className={styles.hero}><div className={styles.heroInner}>
@@ -83,10 +84,7 @@ export default function CraftureHomepagePreview() {
 
         <PainBento />
 
-        <section id="why" className={styles.sectionMuted}><div className={styles.split}>
-          <div><p className={styles.eyebrow}>WHY CRAFTURE</p><h2>Useful feedback tells you what to change.</h2><p className={styles.lead}>A score is only a starting point. Crafture helps you connect a finding to something you can do before your next application.</p></div>
-          <div className={styles.insight}><span className={styles.sample}>Sample insight</span><dl><dt>What we found</dt><dd>SQL appears in Skills, but there’s no example of how you used it.</dd><dt>What to do next</dt><dd>Add a bullet about a real project where SQL helped you answer a business question.</dd></dl></div>
-        </div></section>
+        <CraftureStory />
 
         <section id="products" className={styles.section}><div className={styles.wrap}>
           <div className={styles.sectionHead}><p className={styles.eyebrow}>EXPLORE CRAFTURE</p><h2>Find the right tool for your next move.</h2><p>Diagnose what’s holding up your search, or start a more personal conversation with the right people.</p></div>
@@ -112,7 +110,7 @@ export default function CraftureHomepagePreview() {
         <section className={styles.final}><div className={styles.wrap}><p className={styles.eyebrow}>YOUR NEXT MOVE</p><h2>Find your next step with Crafture.</h2><div className={styles.actions}><Link className={styles.primary} href={products.gps}>Explore Career GPS</Link><Link className={styles.secondary} href="#products">See all products</Link></div></div></section>
       </main>
       <footer className={styles.footer}><div className={styles.wrap}>
-        <div className={styles.footerGrid}><div><Brand /><p>Tools for a more focused U.S. job search.</p></div><div><strong>Products</strong><Link href={products.gps}>Career GPS</Link><Link href={products.network}>Networker</Link></div><div><strong>Resources</strong><Link href="#resources">Start here</Link><Link href="#faq">FAQ</Link></div><div><strong>Company</strong><Link href="#why">Why Crafture</Link><Link href="#services">Career services</Link></div></div>
+        <div className={styles.footerGrid}><div><Brand /><p>Tools for a more focused U.S. job search.</p></div><div><strong>Products</strong><Link href={products.gps}>Career GPS</Link><Link href={products.network}>Networker</Link></div><div><strong>Resources</strong><Link href="#resources">Start here</Link><Link href="#faq">FAQ</Link></div><div><strong>Company</strong><Link href="/about">About Crafture</Link><Link href="#why">Why Crafture</Link><Link href="#services">Career services</Link></div></div>
         <small>© {new Date().getFullYear()} Crafture.</small>
       </div></footer>
       </div>
