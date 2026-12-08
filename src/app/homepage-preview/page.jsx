@@ -3,6 +3,7 @@ import Link from 'next/link';
 import styles from './preview.module.css';
 import WalkingIntro from './WalkingIntro';
 import BrandMotion from './BrandMotion';
+import PainBento from './PainBento';
 import { DraftCompanyStrip, ProductMotion } from './PreviewMotion';
 
 export const metadata = {
@@ -54,6 +55,8 @@ function Report({ wide = false }) {
 export default function CraftureHomepagePreview() {
   return (
     <div className={styles.site} id="top">
+      <WalkingIntro />
+      <div data-crafture-home-content>
       <a className={styles.skip} href="#homepage-main">Skip to content</a>
       <header className={styles.header}><div className={styles.headerInner}>
         <Brand />
@@ -74,19 +77,11 @@ export default function CraftureHomepagePreview() {
           </div>
           <div className={styles.heroVisual}>
             <BrandMotion />
-            <WalkingIntro />
           </div>
         </div></section>
         <DraftCompanyStrip />
 
-        <section className={styles.section} id="comparison"><div className={styles.wrap}>
-          <div className={styles.sectionHead}><p className={styles.eyebrow}>THE JOB SEARCH CAN GET STUCK</p><h2>Where are you getting stuck?</h2><p>Recognizing the problem helps you decide what to work on first.</p></div>
-          <div className={styles.painGrid}>
-            <article><h3>Applications go quiet</h3><ul><li>You apply but don’t get interviews.</li><li>Your résumé isn’t getting noticed.</li><li>Recruiters stop replying.</li><li>Your LinkedIn profile isn’t getting seen.</li></ul></article>
-            <article><h3>You get close, then stall</h3><ul><li>Rejections arrive without feedback.</li><li>Interviews don’t turn into offers.</li><li>Your skills don’t match the roles you’re targeting.</li></ul></article>
-            <article><h3>The next step isn’t clear</h3><ul><li>You aren’t sure which career direction to take.</li><li>You’re learning skills without a clear goal.</li><li>You keep applying to roles that aren’t a good fit.</li></ul></article>
-          </div>
-        </div></section>
+        <PainBento />
 
         <section id="why" className={styles.sectionMuted}><div className={styles.split}>
           <div><p className={styles.eyebrow}>WHY CRAFTURE</p><h2>Useful feedback tells you what to change.</h2><p className={styles.lead}>A score is only a starting point. Crafture helps you connect a finding to something you can do before your next application.</p></div>
@@ -120,6 +115,7 @@ export default function CraftureHomepagePreview() {
         <div className={styles.footerGrid}><div><Brand /><p>Tools for a more focused U.S. job search.</p></div><div><strong>Products</strong><Link href={products.gps}>Career GPS</Link><Link href={products.network}>Networker</Link></div><div><strong>Resources</strong><Link href="#resources">Start here</Link><Link href="#faq">FAQ</Link></div><div><strong>Company</strong><Link href="#why">Why Crafture</Link><Link href="#services">Career services</Link></div></div>
         <small>© {new Date().getFullYear()} Crafture.</small>
       </div></footer>
+      </div>
     </div>
   );
 }

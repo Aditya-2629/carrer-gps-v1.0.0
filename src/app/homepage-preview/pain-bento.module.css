@@ -1,0 +1,24 @@
+.section{background:#fff;padding:clamp(3.75rem,8vw,7rem) 0;scroll-margin-top:2rem}
+.wrap{width:min(calc(100% - 3rem),76rem);margin-inline:auto}
+.intro{max-width:44rem;margin-bottom:clamp(1.9rem,4vw,3rem)}
+.intro p,.label{font-size:.79rem;font-weight:750;letter-spacing:.092em;text-transform:uppercase;color:#1a6a4e}
+.intro h2{margin:.7rem 0 .8rem;color:#12271d;font-size:clamp(2.2rem,5.3vw,4.6rem);line-height:1;letter-spacing:-.064em;text-wrap:balance}
+.intro div{font-size:clamp(1rem,1.6vw,1.16rem);color:#46574c;line-height:1.55;max-width:37rem}
+.grid{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:.9rem}
+.tile{min-width:0;position:relative;isolation:isolate;overflow:hidden;border:1px solid #e4ecdf;border-radius:1.05rem;background:#f6f8f3;padding:clamp(1.15rem,2.55vw,2.05rem);color:#142c21}
+.tile[data-kind='inbox']{grid-row:span 2;display:flex;flex-direction:column;background:#f4f9e7;border-color:#dfebc8}
+.tile[data-kind='compass']{background:#f5f8fc;border-color:#e2eaf3}
+.label{display:flex;gap:.72rem;align-items:center}
+.label span{display:grid;place-items:center;width:2.6rem;height:2.6rem;border:1px solid #d2e3d7;border-radius:.52rem;background:#fff}
+.tile h3{margin:.9rem 0 .85rem;font-size:clamp(1.42rem,2.75vw,2.2rem);letter-spacing:-.048em;line-height:1.07;text-wrap:balance}
+.tile[data-kind='inbox'] h3{max-width:13ch;font-size:clamp(1.85rem,4.15vw,3.25rem)}
+.tile ul{display:grid;gap:.36rem;padding-inline-start:1.1rem;margin:0;list-style-type:disc;color:#334d41;line-height:1.5;font-size:clamp(.94rem,1.25vw,1.02rem)}
+.tile li::marker{color:#358a62}
+.art{width:100%;max-width:29rem;align-self:center;margin:auto 0 -.75rem;padding-top:1rem}
+.art svg{display:block;width:100%;height:auto;overflow:visible}
+@supports (animation-timeline:view()){
+ .envelope{animation:letter-arrive linear both;animation-timeline:view();animation-range:entry 0% cover 34%}
+ @keyframes letter-arrive{from{transform:translate(24px,13px) rotate(4deg);opacity:.65}to{transform:none;opacity:1}}
+}
+@media(max-width:700px){.wrap{width:calc(100% - 2rem)}.grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}.tile[data-kind='inbox']{grid-row:auto}.art{max-width:21rem;margin-bottom:-.15rem}}
+@media(prefers-reduced-motion:reduce){.envelope{animation:none}}

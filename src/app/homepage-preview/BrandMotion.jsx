@@ -52,13 +52,17 @@ export default function BrandMotion(){
     const preference=()=>{if(reduce.matches)setAnimate(false)};
     small.addEventListener('change',size);
     reduce.addEventListener('change',preference);
+    const start=()=>setAnimate(true);
     const observer=new IntersectionObserver(([entry])=>{
       if(!entry.isIntersecting)return;
-      if(!reduce.matches&&!navigator.connection?.saveData)setAnimate(true);
+      if(!reduce.matches&&!navigator.connection?.saveData){
+        if(document.querySelector('[data-crafture-intro]'))window.addEventListener('crafture:intro-end',start,{once:true});
+        else start();
+      }
       observer.disconnect();
     },{threshold:.25});
     if(ref.current)observer.observe(ref.current);
-    return ()=>{small.removeEventListener('change',size);reduce.removeEventListener('change',preference);observer.disconnect()};
+    return ()=>{small.removeEventListener('change',size);reduce.removeEventListener('change',preference);window.removeEventListener('crafture:intro-end',start);observer.disconnect()};
   },[]);
   return <div ref={ref} className={styles.brandStage} aria-hidden="true">
     {animate ? <Player component={Scene} inputProps={{wide}} durationInFrames={FRAMES} fps={FPS}
