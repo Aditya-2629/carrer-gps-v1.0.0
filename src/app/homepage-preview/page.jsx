@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from './preview.module.css';
+import faq from './faq.module.css';
 import WalkingIntro from './WalkingIntro';
 import BrandMotion from './BrandMotion';
 import PainBento from './PainBento';
@@ -105,7 +106,19 @@ export default function CraftureHomepagePreview() {
           <aside id="services" className={styles.services}><h3>Prefer to work with a person?</h3><p>Crafture also offers career services.</p></aside>
         </div></section>
 
-        <section id="faq" className={styles.section}><div className={styles.split}><div><h2>Common questions</h2></div><div className={styles.faq}>{questions.map(([q,a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
+        <section id="faq" className={faq.section} aria-labelledby="faq-heading">
+          <div className={faq.wrap}>
+            <h2 id="faq-heading">Common questions</h2>
+            <div className={faq.list}>
+              {questions.map(([question, answer]) => (
+                <details key={question}>
+                  <summary>{question}<span className={faq.sign} aria-hidden="true" /></summary>
+                  <p>{answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
 
         <section className={styles.final}><div className={styles.wrap}><h2>Start with one change.</h2><div className={styles.actions}><Link className={styles.primary} href={products.gps}>Explore Career GPS</Link><Link className={styles.secondary} href="#products">See all products</Link></div></div></section>
       </main>
