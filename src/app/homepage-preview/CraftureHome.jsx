@@ -8,6 +8,7 @@ import PainBento from './PainBento';
 import NavInteractions from './NavInteractions';
 import CraftureStory from './CraftureStory';
 import ProductDemo from './ProductDemo';
+import CommunityReviews from './CommunityReviews';
 import FaqHover from './FaqHover';
 
 const products = {
@@ -110,6 +111,7 @@ export default function CraftureHome() {
           </div>
         </section>
 
+        <CommunityReviews />
         <section id="faq" className={faq.section} aria-labelledby="faq-heading">
           <div className={faq.wrap}>
             <h2 id="faq-heading">Common questions</h2>
