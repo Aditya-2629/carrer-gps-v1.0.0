@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import styles from './preview.module.css';
 import faq from './faq.module.css';
-import WalkingIntro from './WalkingIntro';
+import IntroShell from './IntroShell';
 import BrandMotion from './BrandMotion';
 import PainBento from './PainBento';
 import NavInteractions from './NavInteractions';
@@ -43,8 +43,7 @@ function Brand({ href = '#top' }) {
 export default function CraftureHomepagePreview() {
   return (
     <div className={styles.site} id="top">
-      <WalkingIntro />
-      <div data-crafture-home-content>
+      <IntroShell>
       <a className={styles.skip} href="#homepage-main">Skip to content</a>
       <header className={styles.header}><NavInteractions /><div className={styles.headerInner}>
         <Brand />
@@ -68,7 +67,7 @@ export default function CraftureHomepagePreview() {
           </nav>
         </details>
       </div></header>
-      <main id="homepage-main">
+      <main id="homepage-main" tabIndex={-1}>
         <section className={styles.hero}><div className={styles.heroInner}>
           <div className={styles.heroCopy}>
             <h1>A clearer plan for <em>your U.S. job search.</em></h1>
@@ -87,7 +86,7 @@ export default function CraftureHomepagePreview() {
         <section id="products" className={styles.productsSection} aria-labelledby="products-heading">
           <div className={styles.wrap}>
             <div className={styles.sectionHead}>
-              <h2 id="products-heading">Pick a tool for your job search.</h2>
+              <h2 id="products-heading">Pick a tool for your <span className={styles.displayAccent}>job search.</span></h2>
               <p>Figure out what to fix first with Career GPS, or decide who to contact and what to say with Networker.</p>
             </div>
             <div className={styles.productPair}>
@@ -143,7 +142,7 @@ export default function CraftureHomepagePreview() {
         <div className={styles.footerGrid}><div><Brand /><p>Tools for the U.S. job search.</p></div><div><strong>Products</strong><Link href={products.gps}>Career GPS</Link><Link href={products.network}>Networker</Link></div><div><strong>Company</strong><Link href="/about">About Crafture</Link><Link href="#faq">FAQ</Link><Link href="#why">Why Crafture</Link></div></div>
         <small>© {new Date().getFullYear()} Crafture.</small>
       </div></footer>
-      </div>
+      </IntroShell>
     </div>
   );
 }

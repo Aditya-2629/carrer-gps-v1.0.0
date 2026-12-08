@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import StorySequence from './StorySequence';
 import story from './crafture-story.module.css';
+import presentation from './preview.module.css';
 
 const approach = [
   {
@@ -74,7 +75,7 @@ export default function CraftureStory() {
         <div className={story.wrap}>
           <header className={story.lead}>
             <p className={story.label}>WHY CRAFTURE</p>
-            <h2 id="crafture-approach">Start with work that fits your experience.</h2>
+            <h2 id="crafture-approach">Start with work that fits <span className={presentation.displayAccent}>your experience.</span></h2>
             <p>When applications go quiet, check whether the roles fit your experience and where you stop hearing back. Crafture helps you decide where to focus first, from the roles you target to how you show your skills and reach out.</p>
           </header>
           <StorySequence label="Role selection example">
