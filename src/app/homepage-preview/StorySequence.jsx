@@ -8,7 +8,6 @@ export default function StorySequence({ label, interval = 3500, children }) {
   const [active, setActive] = useState(0);
   const [motion, setMotion] = useState(false);
   const [inView, setInView] = useState(false);
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const element = sequence.current;
@@ -35,10 +34,10 @@ export default function StorySequence({ label, interval = 3500, children }) {
 
   const count = children.length;
   useEffect(() => {
-    if (!motion || !inView || paused) return;
+    if (!motion || !inView) return;
     const timer = window.setInterval(() => setActive(index => (index + 1) % count), interval);
     return () => window.clearInterval(timer);
-  }, [count, inView, interval, motion, paused]);
+  }, [count, inView, interval, motion]);
 
   return (
     <figure ref={sequence} className={styles.sequence} aria-label={label}>
@@ -49,11 +48,6 @@ export default function StorySequence({ label, interval = 3500, children }) {
           </li>
         ))}
       </ol>
-      {motion && (
-        <button type="button" className={styles.playback} onClick={() => setPaused(value => !value)}>
-          {paused ? 'Play' : 'Pause'} {label.toLowerCase()}
-        </button>
-      )}
     </figure>
   );
 }

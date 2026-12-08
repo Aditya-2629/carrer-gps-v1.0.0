@@ -51,7 +51,6 @@ export default function BrandMotion(){
   const box=useRef(null), player=useRef(null);
   const [run,setRun]=useState(false);
   const [enabled,setEnabled]=useState(false);
-  const [paused,setPaused]=useState(false);
   const [compact,setCompact]=useState(false);
   useEffect(()=>{
     const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -72,15 +71,12 @@ export default function BrandMotion(){
     document.addEventListener('visibilitychange',refresh);
     return ()=>{observer.disconnect();phone.removeEventListener('change',size);reduce.removeEventListener('change',refresh);window.removeEventListener('crafture:intro-end',refresh);document.removeEventListener('visibilitychange',refresh)};
   },[]);
-  useEffect(()=>{if(run&&!paused)player.current?.play();else player.current?.pause()},[run,paused,enabled]);
+  useEffect(()=>{if(run)player.current?.play();else player.current?.pause()},[run,enabled]);
   return <figure ref={box} className={ui.stage} aria-label="Sample job search workflow: read the role, add a relevant resume example, then draft a personal message.">
     <div aria-hidden="true" className={ui.figureContent}>
       {enabled?<Player ref={player} component={Scene} durationInFrames={FRAMES} fps={FPS} compositionWidth={compact?440:640} compositionHeight={432}
         style={{width:'100%',height:'100%'}} loop controls={false} clickToPlay={false} doubleClickToFullscreen={false} spaceKeyToPlayOrPause={false} initiallyMuted/>
         :<div className={ui.poster}><Workspace frame={38}/></div>}
     </div>
-    {enabled&&<button className={ui.playback} type="button" onClick={()=>setPaused(!paused)}>
-      {paused?'Play workspace example':'Pause workspace example'}
-    </button>}
   </figure>;
 }

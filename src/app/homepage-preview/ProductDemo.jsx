@@ -66,7 +66,6 @@ export default function ProductDemo({ product }) {
   const [canAnimate, setCanAnimate] = useState(false);
   const [visible, setVisible] = useState(false);
   const [size, setSize] = useState(null);
-  const [paused, setPaused] = useState(false);
   const [ready, setReady] = useState(false);
   const [selected, setSelected] = useState(0);
 
@@ -106,9 +105,9 @@ export default function ProductDemo({ product }) {
 
   const showPlayer = canAnimate && ready && size?.width > 0 && size.height > 0;
   useEffect(() => {
-    if (showPlayer && visible && !paused) player.current?.play();
+    if (showPlayer && visible) player.current?.play();
     else player.current?.pause();
-  }, [showPlayer, visible, paused]);
+  }, [showPlayer, visible]);
 
   const fps = 30;
 
@@ -125,17 +124,13 @@ export default function ProductDemo({ product }) {
           </div>
         ) : <DemoPanel demo={demo} index={selected} />}
       </div>
-      <div className={styles.controls}>
-        {showPlayer ? (
-          <button type="button" onClick={() => setPaused(!paused)}>{paused ? 'Play example' : 'Pause example'}</button>
-        ) : (
-          demo.steps.map(({ tab }, index) => (
+      {!showPlayer && <div className={styles.controls}>
+        {demo.steps.map(({ tab }, index) => (
             <button key={tab} type="button" aria-pressed={selected === index} onClick={() => {
               setSelected(index);
             }}>{tab}</button>
-          ))
-        )}
-      </div>
+        ))}
+      </div>}
       {showPlayer && (
         <figcaption className={styles.transcript}>
           {demo.steps.map(({ title, before, copy }) => <p key={title}>{title}. {before && before + ' '}{copy}</p>)}
