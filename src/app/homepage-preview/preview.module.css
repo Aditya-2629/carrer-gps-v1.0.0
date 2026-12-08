@@ -232,3 +232,35 @@
 .reportOffer p { max-width: 62ch; color: var(--muted); text-wrap: pretty; }
 .reportOffer .primary { background: #128644; color: #fff; }
 .reportOffer .primary:hover { background: #166534; }
+
+/* Visual-first homepage; keep the approved logo, intro and green typography. */
+.site .hero{background:#fbfcf9;padding-bottom:clamp(1.25rem,3vw,3.4rem)}
+.hero .heroKicker,.productEyebrow{color:#176642;font-size:.72rem;font-weight:850;letter-spacing:.11em;margin:0 0 .65rem}
+.heroVisual{padding:clamp(.35rem,.9vw,.65rem);border:1px solid #d9e8d8;border-radius:1rem;background:#f0f6ee;box-shadow:0 9px 25px #264f2a0e}
+.productsSection{padding-block:var(--section-space);background:#fbfcf9}
+.productsSection .sectionHead{margin-bottom:1rem}
+.productsSection .sectionHead h2{max-width:25ch}
+.productPair{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.gpsFeature,.networkFeature{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:.65rem}
+.gpsFeature .productCopy,.networkFeature .productCopy{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.4rem .65rem}
+.productCopy .productLogo{margin:0;width:2.55rem;height:2.55rem}
+.gpsFeature .productCopy h3,.networkFeature .productCopy h3{margin:0}
+.productCopy p,.productCopy a{grid-column:1/-1}
+.networkFeature .productCopy p,.gpsFeature .productCopy p{margin:0;font-size:.94rem;max-width:56ch}
+.productCopy .cardAction,.networkFeature .cardAction{margin:0}
+.reportOffer{padding-block:var(--section-space)}
+.reportOffer .wrap{background:#edf5ec;align-items:center}
+.reportCopy{flex:1 1 20rem}
+.reportSummary{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.reportSummary span:not([aria-hidden]){display:flex;align-items:center;gap:.3rem;padding:.35rem .55rem;border:1px solid #cddfd0;border-radius:.45rem;background:#fcfefa;color:#285943;font-size:.83rem;font-weight:750}
+.reportSummary svg{width:1.15rem;height:1.15rem}
+@media(max-width:700px){
+  .site .hero{padding-top:.9rem}
+  .hero .heroKicker{font-size:.65rem;margin-bottom:.45rem}
+  .hero h1{font-size:clamp(2.55rem,10.4vw,4.15rem);margin-bottom:.63rem}
+  .hero .lead{font-size:1rem;line-height:1.45;margin-top:.55rem!important}
+  .hero .actions{margin-top:.7rem}
+  .heroInner{gap:.65rem}
+  .productPair{grid-template-columns:1fr;gap:.6rem}
+  .gpsFeature,.networkFeature{border-radius:.75rem}
+}

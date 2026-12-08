@@ -60,25 +60,23 @@ export default function CraftureHome() {
       <main id="homepage-main" tabIndex={-1}>
         <section id="hero" className={styles.hero}><div className={styles.heroInner}>
           <div className={styles.heroCopy}>
+            <p className={styles.heroKicker}>CAREER TOOLS FOR THE U.S. JOB SEARCH</p>
             <h1>A clearer plan for <em>your U.S. job search.</em></h1>
             <p className={styles.lead}>Crafture helps you find roles that fit your experience, decide what to improve first, and reach out with a plan.</p>
-            <div className={styles.actions}><Link className={styles.primary} href="#products">Explore the tools</Link><Link className={styles.secondary} href="#why">How it works</Link></div>
+            <div className={styles.actions}><Link className={styles.primary} href="#products">Explore the tools</Link><Link className={styles.secondary} href="#beforeafter">See an example</Link></div>
           </div>
           <div className={styles.heroVisual}>
             <BrandMotion />
           </div>
         </div></section>
 
-        <CraftureStory />
-
-        <PainBento />
         <SearchComparison />
 
         <section id="products" className={styles.productsSection} aria-labelledby="products-heading">
           <div className={styles.wrap}>
             <div className={styles.sectionHead}>
+              <p className={styles.productEyebrow}>THE TOOLS</p>
               <h2 id="products-heading">Pick a tool for your <span className={styles.displayAccent}>job search.</span></h2>
-              <p>Figure out what to fix first with Career GPS, or reach hiring managers and HR teams through LinkedIn campaigns with Networker.</p>
             </div>
             <div className={styles.productPair}>
               <article className={styles.gpsFeature}>
@@ -103,13 +101,20 @@ export default function CraftureHome() {
           </div>
         </section>
 
+        <CraftureStory />
+        <PainBento />
+
         <section id="pricing" className={styles.reportOffer} aria-labelledby="free-report-heading">
           <div className={styles.wrap}>
-            <div>
+            <div className={styles.reportCopy}>
               <h2 id="free-report-heading">Get your free Career GPS report</h2>
               <p>Start with a Career GPS preview. After a call with Crafture, we’ll email you the full report and a tailored, ATS-friendly resume, both free.</p>
             </div>
-            <Link className={styles.primary} href={products.gps}>Explore Career GPS <span aria-hidden="true">→</span></Link>
+            <div className={styles.reportSummary} aria-label="What’s included">
+              <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M6 3h8l4 4v14H6V3Zm8 0v5h4M9 12h6m-6 4h6"/></svg> Full report</span>
+              <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M5 4h14v16H5zM8 9h8m-8 4h8m-8 4h5"/></svg> Tailored résumé</span>
+              <Link className={styles.primary} href={products.gps}>Explore Career GPS <span aria-hidden="true">→</span></Link>
+            </div>
           </div>
         </section>
 

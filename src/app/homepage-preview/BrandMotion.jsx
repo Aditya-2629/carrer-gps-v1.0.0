@@ -33,7 +33,7 @@ function Workspace({frame, sceneFrames=DESKTOP_SCENE}){
         {steps.map((s,i)=><span key={s.kind} data-current={i===index}><b>{i+1}</b>{s.title}</span>)}
       </div>
       <div className={ui.surface}>
-        <div className={ui.document} key={step.kind} style={{opacity:inView*out,transform:'translateY('+(7*(1-inView))+'px)'}}>
+        <div className={ui.document} data-kind={step.kind} key={step.kind} style={{opacity:inView*out,transform:'translateY('+(7*(1-inView))+'px)'}}>
           <div className={ui.docHead}><span className={ui.icon}><Mark kind={step.kind}/></span><div><small>{step.label}</small><strong>{step.name}</strong></div></div>
           <div className={ui.docBody}><div className={ui.docTitle}>{step.heading}</div>
             <p>{before}<span style={{backgroundSize:(mark*100)+'% 100%'}}>{step.highlight}</span>{after}</p>

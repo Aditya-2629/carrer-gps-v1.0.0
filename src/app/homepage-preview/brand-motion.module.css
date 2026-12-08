@@ -48,3 +48,9 @@
 .docTitle{font-size:4.05cqw}
 .docBody p{font-size:4.65cqw;line-height:1.43}
 }
+/* Give the longest mobile scene room without shrinking the other two. */
+@media(max-width:600px){
+.document[data-kind=note]{padding:2.4cqw 3.45cqw;gap:1.25cqw}
+.document[data-kind=note] .docBody p{font-size:4.35cqw;line-height:1.37}
+.document[data-kind=note] .aside{font-size:3.45cqw}
+}

@@ -1,110 +1,158 @@
 'use client';
 
-import {useEffect,useRef,useState} from 'react';
+import Image from 'next/image';
+import {useCallback,useEffect,useRef,useState} from 'react';
 import {Player} from '@remotion/player';
 import {interpolate,useCurrentFrame} from 'remotion';
 import styles from './search-comparison.module.css';
 
 const fps=30;
-const beat=138;
-const rows=[
+const beat=150;
+const stages=[
   {
-    name:'Role',
-    before:'Two jobs have the same title. It’s hard to tell which one fits.',
-    after:'Choose the inventory-focused role: it asks for cycle counts you’ve already done.',
+    id:'role', label:'Role fit', beforeTitle:'Same title', afterTitle:'The role that fits',
+    before:'Two jobs say Operations Coordinator.', after:'One needs your inventory experience.',
+    detail:'Compare responsibilities, not just titles. This role asks for cycle counts you’ve already done.',
   },
   {
-    name:'Application',
-    before:'A generic resume says “helped with warehouse operations.”',
-    after:'Career GPS points to what to fix first: show the stock counts you handled and the discrepancies you flagged.',
+    id:'resume', label:'Résumé', beforeTitle:'Generic bullet', afterTitle:'Relevant work up front',
+    before:'Helped with warehouse operations.', after:'Checked stock counts and flagged discrepancies.',
+    detail:'Career GPS highlights what to fix first: make the work the role asks for easy to find.',
   },
   {
-    name:'Outreach',
-    before:'A generic LinkedIn note sits unsent.',
-    after:'Launch a Networker campaign with a relevant message for the hiring managers or HR contacts you select.',
+    id:'outreach', label:'Outreach', beforeTitle:'Note left unsent', afterTitle:'Campaign launched',
+    before:'A generic LinkedIn introduction.', after:'Reach the hiring managers you selected.',
+    detail:'In this example, a Networker campaign sends a relevant LinkedIn message to the selected hiring managers or HR contacts.',
   },
 ];
 
-function Stages(){
-  const frame=useCurrentFrame();
-  const active=Math.min(rows.length-1,Math.floor(frame/beat));
-  const progress=interpolate(frame%beat,[0,beat-1],[0,1]);
-  return <div className={styles.timeline}>
-    {rows.map(({name},i)=><span key={name} data-latest={active===i} style={{'--fill':i<active?'100%':i===active?progress*100+'%':'0%'}}/>)}
+function Glyph({kind}){
+  const paths={
+    role:<><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2M3 12h18m-11 0v2h4v-2"/></>,
+    resume:<><path d="M14 3H6v18h12V8Zm0 0v5h4M9 12h6m-6 4h6"/></>,
+    outreach:<><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></>,
+  };
+  return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{paths[kind]}</svg>;
+}
+
+function ComparisonFrame({index,amount=1}){
+  const step=stages[index];
+  return <div className={styles.frame} data-visual-stage={step.id}>
+    <div className={styles.panel}>
+      <span className={styles.panelLabel}>Before</span>
+      <div className={styles.mark}><Glyph kind={step.id}/></div>
+      <strong>{step.beforeTitle}</strong>
+      <p>{step.before}</p>
+    </div>
+    <div className={styles.panel} data-side="after">
+      <span className={styles.panelLabel}>With Crafture</span>
+      <div className={styles.mark}><Glyph kind={step.id}/></div>
+      <strong>{step.afterTitle}</strong>
+      <p><span className={styles.lineHighlight} style={{backgroundSize:(amount*100)+'% 100%'}}>{step.after}</span></p>
+    </div>
   </div>;
 }
 
+function ComparisonScene(){
+  const frame=useCurrentFrame();
+  const index=Math.floor(frame/beat);
+  const amount=interpolate(frame%beat,[18,49],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
+  return <ComparisonFrame index={index} amount={amount}/>;
+}
+
 export default function SearchComparison(){
-  const host=useRef(null);
+  const anchor=useRef(null);
+  const stage=useRef(null);
   const player=useRef(null);
-  const [enabled,setEnabled]=useState(false);
-  const [running,setRunning]=useState(false);
-  const [active,setActive]=useState(null);
+  const [size,setSize]=useState(null);
+  const [allowed,setAllowed]=useState(false);
+  const [visible,setVisible]=useState(false);
+  const [index,setIndex]=useState(1);
+  const [manual,setManual]=useState(false);
+
   useEffect(()=>{
-    const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
-    let onscreen=false;
-    const refresh=()=>{
-      const allow=!preference.matches&&!navigator.connection?.saveData;
-      setEnabled(allow);
-      setRunning(allow&&onscreen&&!document.hidden&&!document.querySelector('[data-crafture-intro]'));
+    const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+    let inView=false;
+    const update=()=>{
+      const permitted=!motion.matches&&!navigator.connection?.saveData;
+      setAllowed(permitted);
+      setVisible(permitted&&inView&&!document.hidden&&!document.querySelector('[data-crafture-intro]'));
     };
-    const observer=new IntersectionObserver(([entry])=>{onscreen=entry.isIntersecting;refresh()},{threshold:.2});
-    observer.observe(host.current);
-    refresh();
-    preference.addEventListener('change',refresh);
-    document.addEventListener('visibilitychange',refresh);
-    window.addEventListener('crafture:intro-end',refresh);
+    update();
+    const viewport=new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;update()},{threshold:.26});
+    const resize=new ResizeObserver(([{contentRect}])=>setSize({
+      width:Math.round(contentRect.width),height:Math.round(contentRect.height),
+    }));
+    viewport.observe(anchor.current);
+    resize.observe(stage.current);
+    motion.addEventListener('change',update);
+    window.addEventListener('crafture:intro-end',update);
+    document.addEventListener('visibilitychange',update);
     return ()=>{
-      observer.disconnect();
-      preference.removeEventListener('change',refresh);
-      document.removeEventListener('visibilitychange',refresh);
-      window.removeEventListener('crafture:intro-end',refresh);
+      viewport.disconnect();resize.disconnect();
+      motion.removeEventListener('change',update);
+      window.removeEventListener('crafture:intro-end',update);
+      document.removeEventListener('visibilitychange',update);
     };
-  },[]);
+  }, []);
+
+  const hasPlayer=Boolean(allowed&&size?.width>0&&size?.height>0);
   useEffect(()=>{
+    if(!hasPlayer||!player.current)return;
     const instance=player.current;
-    if(!enabled||!instance)return;
-    const onFrame=({detail})=>setActive(Math.min(rows.length-1,Math.floor(detail.frame/beat)));
-    instance.addEventListener('frameupdate',onFrame);
-    return ()=>instance.removeEventListener('frameupdate',onFrame);
-  },[enabled]);
+    const receiveFrame=({detail})=>setIndex(Math.floor(detail.frame/beat));
+    instance.addEventListener('frameupdate',receiveFrame);
+    return ()=>instance.removeEventListener('frameupdate',receiveFrame);
+  },[hasPlayer]);
+
   useEffect(()=>{
-    if(running)player.current?.play();
+    if(hasPlayer&&visible&&!manual)player.current?.play();
     else player.current?.pause();
-  },[running,enabled]);
-  return (
-    <section id="beforeafter" className={styles.section} aria-labelledby="compare-title" ref={host}>
-      <div className={styles.wrap}>
-        <header className={styles.intro}>
-          <p>BEFORE &amp; AFTER</p>
-          <h2 id="compare-title">Same job search. A clearer next step.</h2>
-          <div>Example: a warehouse worker looking for an Operations Coordinator role.</div>
-        </header>
-        <div className={styles.panels}>
-          <div className={styles.before}>
-            <h3>Before</h3>
-            <ol>{rows.map(({name,before},i)=><li key={name}>
-              <span className={styles.step} aria-hidden="true">{i+1}</span>
-              <div><strong>{name}</strong><p>{before}</p></div>
-            </li>)}</ol>
+  },[hasPlayer,visible,manual]);
+
+  const choose=useCallback((next)=>{
+    setManual(true);
+    setIndex(next);
+    player.current?.pause();
+    player.current?.seekTo(next*beat+52);
+  },[]);
+
+  return <section className={styles.section} id="beforeafter" aria-labelledby="compare-title" ref={anchor}>
+    <div className={styles.wrap}>
+      <header className={styles.header}>
+        <div>
+          <p className={styles.eyebrow}>BEFORE &amp; AFTER</p>
+          <h2 id="compare-title">Same job search.<br/><em>A clearer next step.</em></h2>
+        </div>
+        <p>See what changes when you match one role with work you’ve already done.</p>
+      </header>
+      <div className={styles.grid}>
+        <figure className={styles.demo}>
+          <figcaption>Example · Operations Coordinator</figcaption>
+          <div className={styles.stage} ref={stage} aria-hidden="true">
+            {hasPlayer?<Player ref={player} component={ComparisonScene}
+              durationInFrames={stages.length*beat} initialFrame={beat+52}
+              fps={fps} compositionWidth={size.width} compositionHeight={size.height}
+              style={{width:'100%',height:'100%'}} loop controls={false} clickToPlay={false}
+              doubleClickToFullscreen={false} spaceKeyToPlayOrPause={false} initiallyMuted/>
+              :<ComparisonFrame index={index}/>}
           </div>
-          <div className={styles.after}>
-            <div className={styles.afterHead}>
-              <h3>With Crafture</h3>
-              <div className={styles.player} aria-hidden="true">
-                {enabled?<Player ref={player} component={Stages} durationInFrames={beat*rows.length}
-                  fps={fps} compositionWidth={180} compositionHeight={12} loop controls={false}
-                  clickToPlay={false} doubleClickToFullscreen={false} spaceKeyToPlayOrPause={false}
-                  initiallyMuted style={{width:'100%',height:'100%'}}/>:null}
-              </div>
-            </div>
-            <ol>{rows.map(({name,after},i)=><li key={name} data-focus={enabled&&active===i}>
-              <span className={styles.step} aria-hidden="true">{i+1}</span>
-              <div><strong>{name}</strong><p>{after}</p></div>
-            </li>)}</ol>
+          <div role="group" aria-label="Comparison stages" className={styles.tabs}>
+            {stages.map(({id,label},i)=><button key={id} type="button" aria-pressed={index===i}
+              aria-controls="crafture-visual-comparison-detail" onClick={()=>choose(i)}>{label}</button>)}
           </div>
+          <p className={styles.sr} id="crafture-visual-comparison-detail" aria-live={manual?'polite':undefined}>
+            Before: {stages[index].before} With Crafture: {stages[index].after}
+          </p>
+          <details className={styles.detail}>
+            <summary>Read the full example <span aria-hidden="true">+</span></summary>
+            <ul>{stages.map(s=><li key={s.id}><strong>{s.label}:</strong> {s.detail}</li>)}</ul>
+          </details>
+        </figure>
+        <div className={styles.art}>
+          <Image src="/assets/crafture-evidence-editorial.webp" fill sizes="(max-width:720px) calc(100vw - 32px), 37vw" alt="" />
         </div>
       </div>
-    </section>
-  );
+    </div>
+  </section>;
 }

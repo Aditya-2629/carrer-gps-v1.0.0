@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import AudienceReveal from './AudienceReveal';
+import AudienceArt from './AudienceArt';
 import ApplicationMotion from './ApplicationMotion';
-import StorySequence from './StorySequence';
 import story from './crafture-story.module.css';
 import presentation from './preview.module.css';
 
@@ -72,16 +72,23 @@ export default function CraftureStory() {
         <div className={story.wrap}>
           <header className={story.lead}>
             <h2 id="crafture-audience">Who it’s for</h2>
-            <p>Crafture is for people looking for work in the U.S. Start with the experience you have today, whether you’re applying for your first professional role or changing direction after years in the workforce.</p>
+            <p>Start with the experience you have, wherever you are in your U.S. job search.</p>
           </header>
           <AudienceReveal>
-            {audiences.map(([title, guidance]) => (
+            {audiences.map(([title, guidance],index) => (
               <li key={title} className={story.audienceCard}>
                 <h3 className={story.audienceHeading}>{title}</h3>
-                <p className={story.guidance}><strong>First step:</strong> {guidance}</p>
+                <div className={story.audienceBody}>
+                  <div className={story.audienceArt}><AudienceArt variant={index}/></div>
+                  <div>
+                    <p className={story.audiencePrompt}>{['Show a project','Land your first U.S. role','Show what you’ve done at work'][index]}</p>
+                    <p className={story.guidance}>{guidance}</p>
+                  </div>
+                </div>
               </li>
             ))}
           </AudienceReveal>
+          <p className={story.notesLabel}>Also useful if you’re…</p>
           <ul className={story.audienceNotes} role="list" aria-label="Other job search situations">
             {otherSituations.map(([title,guidance])=>(
               <li key={title}><strong>{title}:</strong> {guidance}</li>
@@ -94,20 +101,19 @@ export default function CraftureStory() {
           <header className={story.lead}>
             <p className={story.label}>WHY CRAFTURE</p>
             <h2 id="crafture-approach">Start with work that fits <span className={presentation.displayAccent}>your experience.</span></h2>
-            <p>When applications go quiet, check whether the roles fit your experience and where you stop hearing back. Crafture helps you decide where to focus first, from the roles you target to how you show your skills and reach out.</p>
+            <p>When applications go quiet, check the role, the evidence in your résumé, and what you say when you reach out.</p>
           </header>
-          <StorySequence label="Role selection example">
-            {approach.map(({ label, title, evidence, guidance }) => (
-              <article key={label} className={story.beat}>
-                <p className={story.beatLabel}>{label}</p>
-                <div className={story.sample}>
-                  <h3>{title}</h3>
-                  <p>{evidence}</p>
-                </div>
-                <p className={story.guidance}>{guidance}</p>
-              </article>
-            ))}
-          </StorySequence>
+          <ol className={story.checklist} aria-label="Crafture’s job search approach">
+            <li><span>01</span><div><strong>Check the role</strong><p>Compare the work, not just the title.</p></div></li>
+            <li><span>02</span><div><strong>Find your evidence</strong><p>Show where you’ve done similar work.</p></div></li>
+            <li><span>03</span><div><strong>Choose a next step</strong><p>Fix what’s unclear before you apply again.</p></div></li>
+          </ol>
+          <details className={story.detailPanel}>
+            <summary>See the role-selection example <span aria-hidden="true">+</span></summary>
+            <ol className={story.exampleText}>
+              {approach.map(({label,title,evidence,guidance})=><li key={label}><strong>{title}</strong><p>{evidence} {guidance}</p></li>)}
+            </ol>
+          </details>
           <div className={story.trust}>
             <p>Crafture was built by people who’ve worked with job seekers and hiring teams.</p>
             <Link className={story.textLink} href="/about">About Crafture <span aria-hidden="true">→</span></Link>
@@ -118,6 +124,8 @@ export default function CraftureStory() {
         <div className={story.wrap}>
           <h2 id="crafture-practical">Make your next application more specific.</h2>
           <ApplicationMotion />
+          <details className={story.detailPanel}>
+            <summary>Read the application tips <span aria-hidden="true">+</span></summary>
           <ol className={story.applicationGuidance}>
             {application.map(({ label, title, guidance }) => (
               <li key={label} className={story.beat}>
@@ -127,6 +135,7 @@ export default function CraftureStory() {
               </li>
             ))}
           </ol>
+          </details>
         </div>
       </section>
     </>
