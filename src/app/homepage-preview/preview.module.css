@@ -221,13 +221,6 @@
 .productCopy h3 { margin: .35rem 0 .5rem; font-size: clamp(1.4rem, 2.6vw, 2.15rem); }
 .productCopy p { color: var(--muted); line-height: 1.5; text-wrap: pretty; }
 .productCopy .cardAction { margin-top: .65rem; min-height: 44px; display: inline-flex; align-items: center; }
-.servicesRow {
-  scroll-margin-top: 5rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.1rem;
-  margin-top: .85rem; padding: .85rem 1rem; background: #f6f9f6; border-radius: .65rem;
-  color: var(--muted);
-}
-.servicesRow h3 { margin: 0; font-size: 1rem; color: #17392a; }
-.servicesRow p { margin: 0; }
 .site .final { padding-block: var(--section-space); }
 
 @media (max-width: 1050px) {

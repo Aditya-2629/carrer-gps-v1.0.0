@@ -111,10 +111,6 @@ export default function CraftureHomepagePreview() {
                 <ProductDemo product="network" />
               </article>
             </div>
-            <aside id="services" className={styles.servicesRow} aria-labelledby="services-heading">
-              <h3 id="services-heading">Career services</h3>
-              <p>Work directly with Crafture for hands-on career guidance, available separately from the tools.</p>
-            </aside>
           </div>
         </section>
 
@@ -135,7 +131,7 @@ export default function CraftureHomepagePreview() {
         <section className={styles.final}><div className={styles.wrap}><h2>Find your next step with Crafture.</h2><div className={styles.actions}><Link className={styles.primary} href={products.gps}>Explore Career GPS</Link><Link className={styles.secondary} href="#products">See all products</Link></div></div></section>
       </main>
       <footer className={styles.footer}><div className={styles.wrap}>
-        <div className={styles.footerGrid}><div><Brand /><p>Tools for the U.S. job search.</p></div><div><strong>Products</strong><Link href={products.gps}>Career GPS</Link><Link href={products.network}>Networker</Link></div><div><strong>Company</strong><Link href="/about">About Crafture</Link><Link href="#faq">FAQ</Link><Link href="#why">Why Crafture</Link><Link href="#services">Career services</Link></div></div>
+        <div className={styles.footerGrid}><div><Brand /><p>Tools for the U.S. job search.</p></div><div><strong>Products</strong><Link href={products.gps}>Career GPS</Link><Link href={products.network}>Networker</Link></div><div><strong>Company</strong><Link href="/about">About Crafture</Link><Link href="#faq">FAQ</Link><Link href="#why">Why Crafture</Link></div></div>
         <small>© {new Date().getFullYear()} Crafture.</small>
       </div></footer>
       </div>

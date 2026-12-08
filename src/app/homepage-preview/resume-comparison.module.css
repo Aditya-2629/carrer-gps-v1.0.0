@@ -4,7 +4,7 @@
   border-block: 1px solid #e7eee7;
 }
 .wrap { width: min(calc(100% - 2rem), 76rem); margin-inline: auto; }
-.intro { max-width: 42rem; margin-bottom: clamp(1.5rem, 3vw, 2.4rem); }
+.intro { margin-bottom: clamp(1.5rem, 3vw, 2.4rem); }
 .eyebrow { margin: 0 0 .7rem; color: #176344; font-weight: 750; }
 .intro h2 {
   margin: 0 0 .85rem;
@@ -15,7 +15,7 @@
   text-wrap: balance;
 }
 .intro > p:last-child, .footer p { color: #3b5546; line-height: 1.6; margin: 0; text-wrap: pretty; }
-.intro > p:last-child { font-size: clamp(1rem, 1.55vw, 1.17rem); }
+.intro > p:last-child { max-width: 42rem; font-size: clamp(1rem, 1.55vw, 1.17rem); }
 .caseFile {
   margin: 0;
   padding: 0;
