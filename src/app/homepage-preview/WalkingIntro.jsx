@@ -7,6 +7,7 @@ export default function WalkingIntro(){
   const curtain=useRef(null);
   const [active,setActive]=useState(true);
   const [leaving,setLeaving]=useState(false);
+  const [walking,setWalking]=useState(false);
   const stop=()=>setLeaving(true);
   useEffect(()=>{
     const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -35,8 +36,12 @@ export default function WalkingIntro(){
   if(!active)return null;
   return <div ref={curtain} className={styles.openingCurtain} data-crafture-intro data-leaving={leaving} aria-hidden="true">
     <div className={styles.openingScene}>
+      <div className={styles.openingGuide} data-walking={walking}>
+        <img src="/assets/images/mascot-compass.webp" alt="" width="192" height="192" />
+        <video className={styles.openingWalk} src="/assets/crafture-mascot-transparent.webm" muted autoPlay playsInline preload="auto" onPlaying={()=>setWalking(true)} onEnded={stop} onError={stop}/>
+      </div>
       <img className={styles.openingWordmark} src="/assets/images/crafture-text-logo-display.webp" alt="" width="960" height="246" fetchPriority="high" />
-      <video className={styles.openingWalk} src="/assets/crafture-mascot-transparent.webm" muted autoPlay playsInline preload="auto" onEnded={stop} onError={stop}/>
+      <svg viewBox="0 0 680 30" preserveAspectRatio="none" className={styles.openingTrack}><path d="M 0 21 Q 125 7 260 15 T 510 18 T 680 5" fill="none" stroke="currentColor" strokeWidth="2"/></svg>
     </div>
   </div>;
 }

@@ -8,7 +8,6 @@ const logos = ['Google','Amazon','Meta','Netflix','Microsoft','Airbnb','Spotify'
 
 export function DraftCompanyStrip() {
   const [visible,setVisible]=useState(false);
-  const [paused,setPaused]=useState(false);
   const sectionRef=useRef(null);
   useEffect(()=>{
     const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting));
@@ -16,9 +15,8 @@ export function DraftCompanyStrip() {
     return ()=>observer.disconnect();
   },[]);
   return <section className={marquee.section} aria-label="Company logos" ref={sectionRef}>
-    <button type="button" className={marquee.toggle} onClick={()=>setPaused(value=>!value)}>{paused?'Resume logo animation':'Pause logo animation'}</button>
     <div className={marquee.window}>
-      <div className={marquee.track} data-running={visible&&!paused}>
+      <div className={marquee.track} data-running={visible}>
         {[0,1].map(copy=><ul key={copy} className={marquee.row} data-copy={copy===1} aria-hidden={copy===1||undefined}>
           {logos.map(logo=><li key={logo}><img src={'/assets/images/logos/'+logo.toLowerCase()+'.svg'} alt={copy?'':logo} width="100" height="31" /></li>)}
         </ul>)}

@@ -1,0 +1,21 @@
+.section{padding:clamp(3.8rem,7vw,6.6rem) 0;background:#f6faf6;border-block:1px solid #e7eee7}
+.wrap{width:min(calc(100% - 2.5rem),76rem);margin-inline:auto}
+.intro{max-width:42rem;margin-bottom:2rem}
+.intro>p{color:#1a6849;font-size:.76rem;font-weight:800;letter-spacing:.11em;margin:0 0 .8rem}
+.intro h2{font-size:clamp(2.35rem,5.4vw,4.8rem);color:#152d21;line-height:.99;letter-spacing:-.065em;text-wrap:balance;margin:0 0 .9rem}
+.intro>div{line-height:1.6;color:#3b5546;font-size:clamp(1rem,1.6vw,1.16rem)}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.comparison article{border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:.85rem;background:#fff;padding:clamp(1.2rem,3vw,2rem);min-width:0}
+.before{--accent:#b95147;--border:#ebd2ce;--marker:#f9e0dc;--tag:#96392f}
+.after{--accent:#16845a;--border:#c7e4d0;--marker:#dff3bd;--tag:#126743}
+.tag{display:inline-flex;align-items:center;gap:.5rem;color:var(--tag);font-size:.87rem;font-weight:800}
+.tag b{display:grid;place-items:center;border-radius:50%;width:1.65rem;height:1.65rem;background:var(--marker);font-size:1.05rem}
+.comparison h3{font-size:clamp(1.5rem,3.6vw,2.65rem);line-height:1.05;letter-spacing:-.05em;color:#183227;margin:.65rem 0 .85rem}
+.comparison blockquote{padding:.9rem 1rem;margin:0;background:#f7faf7;border-radius:.4rem;font-size:clamp(1rem,1.85vw,1.25rem);font-weight:650;color:#183227;line-height:1.55}
+.comparison mark{color:inherit;background:none;background-image:linear-gradient(var(--marker),var(--marker));border-radius:.18rem;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding-inline:.12em;background-repeat:no-repeat;background-size:100% 100%}
+.comparison p{color:#496053;margin:.9rem 0 0;line-height:1.5}
+.next{margin-top:1.25rem;color:#3c5447;line-height:1.6}
+.next a{display:inline-block;color:#155e40;text-decoration:underline;text-underline-offset:.2em;font-weight:750;margin-left:.4rem}
+@supports(animation-timeline:view()){.comparison mark{animation:comparison-highlight .5s linear both;animation-timeline:view();animation-range:entry 2% cover 31%}@keyframes comparison-highlight{from{background-size:0% 100%}to{background-size:100% 100%}}}
+@media(max-width:700px){.wrap{width:calc(100% - 2rem)}.comparison{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.comparison mark{animation:none}}

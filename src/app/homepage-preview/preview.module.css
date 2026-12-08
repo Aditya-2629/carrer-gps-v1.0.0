@@ -157,3 +157,16 @@
 .faq details[open]{background:#f3faf3;border-color:#c3dfcc}
 @media(hover:hover) and (pointer:fine){.flagship:hover,.networkCard:hover{transform:translateY(-2px);box-shadow:0 10px 20px #143d2210;border-color:#aad1b7}.faq details:hover{border-color:#adcfb9}}
 @media(prefers-reduced-motion:reduce){.site :is(.primary,.secondary,.headerCta,.flagship,.networkCard),.faq details{transition:none;transform:none}}
+/* Opening composition adapted from the reference branch's walking guide. */
+.openingScene{position:relative;display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:clamp(.4rem,3vw,2rem);align-items:center;justify-items:center;width:min(88vw,45rem);height:auto;padding-bottom:1.12rem}
+.openingWordmark,.openingWalk{grid-area:auto}
+.openingWordmark{width:100%;height:auto}
+.openingGuide{position:relative;display:grid;place-items:center;aspect-ratio:1.1;width:100%;overflow:hidden}
+.openingGuide img,.openingGuide video{grid-area:1/1;width:100%;height:100%;object-fit:contain}
+.openingGuide img{max-width:12rem}
+.openingGuide video{opacity:0}
+.openingGuide[data-walking='true'] img{opacity:0}
+.openingGuide[data-walking='true'] video{opacity:1}
+.openingTrack{position:absolute;bottom:0;left:0;width:100%;height:1.1rem;color:#72b07e}
+.hero h1{max-width:15ch}
+@media(max-width:600px){.openingScene{width:88vw;gap:0}}

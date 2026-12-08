@@ -19,11 +19,22 @@ export default function CraftureStory(){
         <ol className={story.steps}>{steps.map(([title,copy],i)=><li key={title}><BlurFade delay={i*.07}><span aria-hidden="true">0{i+1}</span><h3>{title}</h3><p>{copy}</p></BlurFade></li>)}</ol>
       </div>
     </section>
+    <section className={story.practical} aria-labelledby="crafture-practical">
+      <div className={story.wrap}>
+        <p className={story.label}>WHAT YOU CAN WORK ON</p>
+        <h2 id="crafture-practical">Make your next application more specific.</h2>
+        <div className={story.examples}>
+          <article><h3>Choose roles that fit your experience.</h3><p>Compare what the job actually asks you to do with projects you’ve done. A similar title doesn’t always mean the work is the same. If the gap is large, narrow the search before rewriting your résumé.</p></article>
+          <article><h3>Make your résumé and LinkedIn agree.</h3><p>Show the same kind of work in both places. Put the most relevant project or responsibility near the top, so someone scanning your profile sees why it fits the role.</p></article>
+          <article><h3>Give people a reason to reply.</h3><p>Use the role or team as your starting point. Explain why you’re reaching out and mention one relevant thing you’ve done, instead of sending the same message to everyone.</p></article>
+        </div>
+      </div>
+    </section>
     <section className={story.audience} aria-labelledby="crafture-audience">
       <div className={story.wrap}>
         <p className={story.label}>WHO WE HELP</p><h2 id="crafture-audience">Searching for a job in the U.S.?</h2>
         <p>Start wherever you are, whether you’re applying for your first role or changing direction after years of experience.</p>
-        <ul className={story.roles}><li>Early in your career</li><li>Switching roles or specialties</li><li>Returning to work after a break</li><li>Applying with work authorization constraints</li></ul>
+        <ul className={story.roles}><li>Looking for your first professional role</li><li>Switching roles or specialties</li><li>Returning to work after a break</li><li>Factoring work authorization into your search</li></ul>
       </div>
     </section>
   </>;
