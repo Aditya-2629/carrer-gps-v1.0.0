@@ -35,13 +35,14 @@ export default function CommunityReviews() {
         <p className={styles.eyebrow}>COMMUNITY</p>
         <h2 id="crafture-community">Hear from our community</h2>
         <p className={styles.intro}>What job seekers have shared about working with Crafture.</p>
-        <p className={styles.sourceNote}>Draft: these quotes are from the previous site. Google links open reviewer profiles; individual reviews haven’t been verified.</p>
+        <p className={styles.sourceNote}>Draft: quotes restored from the earlier site. One is visible on Google; the other four are awaiting source confirmation.</p>
         <ul className={styles.reviews} tabIndex={0} aria-label="Community feedback, scroll for more">
           {reviews.map(({quote,author,profile})=>(
             <li className={styles.card} key={profile}>
               <blockquote>{quote}</blockquote>
               <div className={styles.byline}>
                 <strong>{author}</strong>
+                <small>{profile.includes('/118319777645624714709/') ? 'Review visible on Google' : 'Draft · source not confirmed'}</small>
                 <a href={profile} aria-label={'Google Maps profile for '+author}>Google Maps profile <span aria-hidden="true">↗</span></a>
               </div>
             </li>
