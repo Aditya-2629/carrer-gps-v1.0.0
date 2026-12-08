@@ -18,12 +18,12 @@ const demos = {
   },
   network: {
     name: 'Networker',
-    label: 'Sample outreach',
-    seconds: 3.5,
+    label: 'Sample LinkedIn campaign',
+    seconds: 4,
     steps: [
-      { tab: 'Pick', title: 'Taylor · Hiring manager', copy: 'Taylor’s team is hiring an inventory analyst.' },
-      { tab: 'Personalize', title: 'Connect your work to the opening', copy: 'Mention your weekly inventory checks and ask about the role.' },
-      { tab: 'Review', title: 'LinkedIn draft · Unsent', copy: 'Hi Taylor, I saw your inventory analyst opening. I’ve done weekly stock checks and would love to hear about the role.' },
+      { tab: 'Create', title: 'New campaign: Inventory Analyst outreach', copy: 'Start a LinkedIn campaign for the roles you’re targeting.' },
+      { tab: 'Audience', title: 'Add hiring managers and HR contacts', copy: 'Choose who should receive your outreach and add the message you want to send.' },
+      { tab: 'Launch', title: 'Campaign launched', copy: 'Networker sends the outreach through your campaign. Example message to Taylor: “I saw your inventory analyst opening and would love to connect.”' },
     ],
   },
 };

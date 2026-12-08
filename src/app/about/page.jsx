@@ -19,8 +19,8 @@ const principles=[
 export default function AboutCrafture(){
   return <div className={ui.site}>
     <header className={ui.nav}><div className={ui.wrap}>
-      <Link href="/homepage-preview"><Image src="/assets/images/crafture-logo.png" alt="Crafture" width={138} height={46} priority/></Link>
-      <Link href="/homepage-preview">Back to home</Link>
+      <Link href="/"><Image src="/assets/images/crafture-logo.png" alt="Crafture" width={138} height={46} priority/></Link>
+      <Link href="/">Back to home</Link>
     </div></header>
     <main>
       <section className={ui.hero}><div className={ui.wrap}>
