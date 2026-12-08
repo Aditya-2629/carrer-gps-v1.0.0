@@ -4,6 +4,7 @@ import styles from './preview.module.css';
 import faq from './faq.module.css';
 import IntroShell from './IntroShell';
 import BrandMotion from './BrandMotion';
+import SearchComparison from './SearchComparison';
 import PainBento from './PainBento';
 import NavInteractions from './NavInteractions';
 import CraftureStory from './CraftureStory';
@@ -71,6 +72,7 @@ export default function CraftureHome() {
         <CraftureStory />
 
         <PainBento />
+        <SearchComparison />
 
         <section id="products" className={styles.productsSection} aria-labelledby="products-heading">
           <div className={styles.wrap}>
