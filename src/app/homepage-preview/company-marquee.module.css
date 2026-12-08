@@ -1,0 +1,13 @@
+.section{position:relative;overflow:hidden;background:#fff;border-block:1px solid #edf1ed;padding:1.15rem 0}
+.window{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;width:max-content;animation:logoMarquee 32s linear infinite;animation-play-state:paused}
+.track[data-running='true']{animation-play-state:running}
+.section:hover .track,.section:focus-within .track{animation-play-state:paused}
+.row{display:flex;flex:none;align-items:center;justify-content:space-around;gap:var(--logo-gap,2.5rem);min-width:100vw;width:max-content;padding:0 var(--logo-gap,2.5rem) 0 0;margin:0;list-style:none}
+.row li{flex:none;display:grid;place-items:center;width:clamp(5.75rem,9vw,7.7rem);height:2.2rem}
+.row img{display:block;width:100%;height:100%;object-fit:contain}
+.toggle{position:absolute;left:1rem;top:.45rem;width:1px;height:1px;padding:0;clip-path:inset(50%);white-space:nowrap;overflow:hidden;border:0;z-index:2}
+.toggle:focus-visible{width:auto;height:auto;padding:.5rem .7rem;clip-path:none;border:1px solid #1b6949;border-radius:.4rem;background:#fff;color:#124b32}
+@keyframes logoMarquee{to{transform:translateX(-50%)}}
+@media(max-width:640px){.section{--logo-gap:1.8rem;padding:.9rem 0}.row li{height:1.75rem}}
+@media(prefers-reduced-motion:reduce){.window{mask-image:none}.track{width:100%;animation:none}.row{width:100%;min-width:0;flex-wrap:wrap;padding-inline:.8rem}.row[data-copy='true'],.toggle{display:none}}
