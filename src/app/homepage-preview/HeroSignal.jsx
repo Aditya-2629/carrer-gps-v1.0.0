@@ -5,7 +5,7 @@ import styles from './preview.module.css';
 
 const phases = [
   { name: 'Find the bottleneck', caption: '01 · Diagnose', title: 'Where is your search losing momentum?', description: 'Start by looking at the gap between applications and recruiter screens.', evidence: 'Applications → recruiter screens' },
-  { name: 'Check the evidence', caption: '02 · Review', title: 'The skill is listed. The example is missing.', description: 'A target role asks for SQL, but the résumé doesn’t show where it was used.', evidence: 'SQL appears only in the Skills section' },
+  { name: 'Check the evidence', caption: '02 · Review', title: 'The skill is listed. The example is missing.', description: 'A target role asks for SQL, but the resume doesn’t show where it was used.', evidence: 'SQL appears only in the Skills section' },
   { name: 'Choose the next step', caption: '03 · Act', title: 'Add one example from real work.', description: 'Show how you used SQL in a project before sending the next application.', evidence: 'One change to make before applying again' },
 ];
 

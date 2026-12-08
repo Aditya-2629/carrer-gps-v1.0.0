@@ -4,7 +4,7 @@ const groups = [
   {
     label:'Applications',
     title:'Applying but not hearing back?',
-    symptoms:['You apply but don’t get interviews.','Your résumé isn’t getting noticed.','Recruiters stop replying.','Your LinkedIn profile isn’t getting seen.'],
+    symptoms:['You apply but don’t get interviews.','Your resume isn’t getting noticed.','Recruiters stop replying.','Your LinkedIn profile isn’t getting seen.'],
     icon:'inbox',
   },
   {

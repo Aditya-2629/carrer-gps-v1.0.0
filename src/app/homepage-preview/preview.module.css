@@ -191,3 +191,18 @@
 .site section[id]{scroll-margin-top:5rem}
 @media(max-width:760px){.header{padding:.45rem 0 .22rem}.headerInner{width:calc(100% - 1.45rem);min-height:3.45rem}.desktopNav,.headerCta{display:none}.mobileNav{display:block}.mobileNav summary{border-radius:999px;padding:.32rem .74rem}.mobileNav nav{right:0;top:calc(100% + .55rem)}.hero{padding-top:1.1rem}}
 @media(prefers-reduced-motion:reduce){.desktopNav>a,.desktopNav summary{transition:none}}
+
+/* Let the nav and hero share an outer grid and keep the workspace prominent. */
+.heroInner{width:min(calc(100% - 2rem),74rem);gap:clamp(1.5rem,4vw,3.6rem)}
+.hero h1{max-width:100%;font-size:clamp(2.9rem,5.15vw,5.5rem);line-height:1;letter-spacing:-.055em;text-wrap:balance}
+.hero h1 em{font-size:.88em;line-height:1.07;letter-spacing:-.012em}
+.hero .lead{max-width:33rem;text-wrap:pretty}
+.hero .actions{margin-top:1.35rem}
+.headerInner{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.header .headerCta{justify-self:end}
+.header .desktopNav{gap:clamp(.06rem,.35vw,.35rem)}
+.header .dropdown>div{padding:.5rem;background:#fff}
+.header .dropdown>div>a{border:1px solid transparent}
+.header .dropdown>div>a:is(:hover,:focus-visible){border-color:#d3e8d9;background:#f2f9f2}
+@media(max-width:810px){.headerInner{display:flex}.header .desktopNav,.header .headerCta{display:none}.header .mobileNav{display:block}}
+@media(max-width:760px){.hero h1{font-size:clamp(2.8rem,10.6vw,4.65rem)}.hero h1 em{font-size:.92em}.heroInner{gap:1.1rem}}

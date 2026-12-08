@@ -8,12 +8,12 @@ export const metadata = {
 export default function CareerGpsPage() {
   return <CraftureProductPreview name="Career GPS" type="CRAFTURE / CAREER ASSESSMENT"
     title="See where your job search is getting stuck."
-    description="Review your résumé, LinkedIn profile, and job search, then get a plan for what to improve first."
+    description="Review your resume, LinkedIn profile, and job search, then get a plan for what to improve first."
     steps={[
       ['Overview', 'See where your search is stalling, what to try this week, and a longer-term roadmap.'],
-      ['Résumé Lab', 'Find gaps between what your target roles ask for and the real experience your résumé shows.'],
+      ['Resume Lab', 'Find gaps between what your target roles ask for and the real experience your resume shows.'],
       ['LinkedIn', 'Get suggestions for your headline and About section based on the types of roles you want.'],
     ]}
-    closing="Start with a preview. After you speak with the Crafture team, we’ll email your full free report and a tailored, ATS-friendly résumé."
+    closing="Start with a preview. After you speak with the Crafture team, we’ll email your full free report and a tailored, ATS-friendly resume."
   />;
 }

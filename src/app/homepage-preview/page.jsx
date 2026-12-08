@@ -4,6 +4,7 @@ import styles from './preview.module.css';
 import WalkingIntro from './WalkingIntro';
 import BrandMotion from './BrandMotion';
 import PainBento from './PainBento';
+import NavInteractions from './NavInteractions';
 import CraftureStory from './CraftureStory';
 import ResumeComparison from './ResumeComparison';
 import { DraftCompanyStrip, ProductMotion } from './PreviewMotion';
@@ -28,14 +29,14 @@ const products = {
 const questions = [
   ['What is Crafture?', 'Crafture builds tools for people navigating the U.S. job search. Career services are available separately from the software.'],
   ['How are Career GPS and Networker different?', 'Career GPS helps you work out what to improve in your job search. Networker helps you organize and personalize your LinkedIn outreach.'],
-  ['Is the Career GPS report free?', 'Yes. Start with a preview. After your conversation with the Crafture team, we’ll email your full report and a tailored, ATS-friendly résumé.'],
-  ['Should I rewrite my résumé first?', 'Not always. If your experience matches the role but your résumé doesn’t show it, a rewrite can help. If you’re targeting roles that don’t fit, start there instead.'],
+  ['Is the Career GPS report free?', 'Yes. Start with a preview. After your conversation with the Crafture team, we’ll email your full report and a tailored, ATS-friendly resume.'],
+  ['Should I rewrite my resume first?', 'Not always. If your experience matches the role but your resume doesn’t show it, a rewrite can help. If you’re targeting roles that don’t fit, start there instead.'],
   ['Can I use Crafture if I’m changing careers?', 'Yes. Start with the roles you’re considering, then look for skills or experience you can carry into them.'],
   ['Does Crafture guarantee interviews or job offers?', 'No. Crafture provides tools and guidance, not a guarantee of interviews or employment.'],
 ];
 
 const guides = [
-  { title: 'Show the skill in your résumé', category: 'Résumé & LinkedIn', text: 'Choose one skill from a target job description. Find a real project where you used it. In one bullet, say what you did, how you used the skill, and what changed. Include a number only if you can support it.' },
+  { title: 'Show the skill in your resume', category: 'Resume & LinkedIn', text: 'Choose one skill from a target job description. Find a real project where you used it. In one bullet, say what you did, how you used the skill, and what changed. Include a number only if you can support it.' },
   { title: 'Find where your applications stall', category: 'U.S. Job Search', text: 'Separate applications, recruiter screens, and interviews in your tracker. Look for the first stage where progress drops off. Start by reviewing the applications or conversations at that stage, rather than changing everything at once.' },
   { title: 'Prepare one clear interview story', category: 'Interview Prep', text: 'Pick an example from real work. Explain the situation in one sentence, describe your responsibility, spend most of the answer on your actions, and close with the result.' },
 ];
@@ -51,7 +52,7 @@ function Report({ wide = false }) {
       <div className={styles.pipeline} aria-label="Example job search stages">
         <span><i aria-hidden="true"></i>Apply</span><span className={styles.pipelineFocus}><i aria-hidden="true"></i>Recruiter screen</span><span><i aria-hidden="true"></i>Interview</span>
       </div>
-      <div className={styles.reportFinding}><span>What to look at first</span><strong>Show where you used the skills your target roles ask for.</strong><small>Start with one relevant project in your résumé.</small></div>
+      <div className={styles.reportFinding}><span>What to look at first</span><strong>Show where you used the skills your target roles ask for.</strong><small>Start with one relevant project in your resume.</small></div>
     </div>
   );
 }
@@ -62,7 +63,7 @@ export default function CraftureHomepagePreview() {
       <WalkingIntro />
       <div data-crafture-home-content>
       <a className={styles.skip} href="#homepage-main">Skip to content</a>
-      <header className={styles.header}><div className={styles.headerInner}>
+      <header className={styles.header}><NavInteractions /><div className={styles.headerInner}>
         <Brand />
         <nav className={styles.desktopNav} aria-label="Main navigation">
           <details className={styles.dropdown}>
@@ -89,7 +90,7 @@ export default function CraftureHomepagePreview() {
         <section className={styles.hero}><div className={styles.heroInner}>
           <div className={styles.heroCopy}>
             <h1>Find what’s holding back <em>your U.S. job search.</em></h1>
-            <p className={styles.lead}>Applying but not hearing back? Crafture helps you see where the search stalls and what to change first, from the roles you target to your résumé, LinkedIn profile, and outreach.</p>
+            <p className={styles.lead}>Applying but not hearing back? Find what to fix first, from the roles you target to your resume, LinkedIn profile, and outreach.</p>
             <div className={styles.actions}><Link className={styles.primary} href={products.gps}>Explore Career GPS</Link><Link className={styles.secondary} href="#products">See all products</Link></div>
           </div>
           <div className={styles.heroVisual}>
@@ -106,7 +107,7 @@ export default function CraftureHomepagePreview() {
         <section id="products" className={styles.section}><div className={styles.wrap}>
           <div className={styles.sectionHead}><p className={styles.eyebrow}>EXPLORE CRAFTURE</p><h2>Find the right tool for your next move.</h2><p>Diagnose what’s holding up your search, or start a more personal conversation with the right people.</p></div>
           <div className={styles.productGrid}>
-            <Link href={products.gps} className={styles.flagship}><div><Image className={styles.productLogo} src="/assets/images/crafture-gps-logo.jpg" alt="" width={52} height={52} /><h3>Career GPS</h3><p>Check where your search is stalling. See how your résumé and LinkedIn profile line up with the roles you want, then get a plan for what to fix first.</p><span className={styles.cardAction}>Explore Career GPS</span></div><ProductMotion><Report wide /></ProductMotion></Link>
+            <Link href={products.gps} className={styles.flagship}><div><Image className={styles.productLogo} src="/assets/images/crafture-gps-logo.jpg" alt="" width={52} height={52} /><h3>Career GPS</h3><p>Check where your search is stalling. See how your resume and LinkedIn profile line up with the roles you want, then get a plan for what to fix first.</p><span className={styles.cardAction}>Explore Career GPS</span></div><ProductMotion><Report wide /></ProductMotion></Link>
             <Link href={products.network} className={styles.networkCard}><div><Image className={styles.productLogo} src="/assets/images/crafture-network-logo.jpg" alt="" width={52} height={52} /><h3>Networker</h3><p>Keep track of who you’re reaching out to and draft a LinkedIn message that connects your experience to the role.</p><span className={styles.cardAction}>Explore Networker</span></div><ProductMotion variant="network"><div className={styles.messagePreview}><strong>Example outreach</strong><div className={styles.messageDraft}><strong>Personalized message draft</strong><p>Open with why you’re reaching out, then mention one relevant thing you’ve worked on.</p></div></div></ProductMotion></Link>
           </div>
           <aside id="services" className={styles.services}><p className={styles.eyebrow}>HUMAN SUPPORT</p><h3>Looking for hands-on career guidance?</h3><p>Career services are separate from Crafture’s software products.</p></aside>
@@ -114,7 +115,7 @@ export default function CraftureHomepagePreview() {
 
         <section id="pricing" className={styles.sectionMuted}><div className={styles.split}>
           <div><p className={styles.eyebrow}>GETTING STARTED</p><h2>See what’s included.</h2><p className={styles.lead}>Start with the product that fits your next move.</p></div>
-          <div className={styles.offer}><h3>Your full report is free.</h3><p>Start with a preview. After your conversation with the Crafture team, we’ll email your full report and a tailored, ATS-friendly résumé.</p><Link className={styles.primary} href={products.gps}>Explore Career GPS</Link></div>
+          <div className={styles.offer}><h3>Your full report is free.</h3><p>Start with a preview. After your conversation with the Crafture team, we’ll email your full report and a tailored, ATS-friendly resume.</p><Link className={styles.primary} href={products.gps}>Explore Career GPS</Link></div>
         </div></section>
 
         <section id="faq" className={styles.section}><div className={styles.split}><div><p className={styles.eyebrow}>FAQ</p><h2>Before you get started.</h2></div><div className={styles.faq}>{questions.map(([q,a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>

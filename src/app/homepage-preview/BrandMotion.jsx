@@ -8,7 +8,7 @@ import ui from './brand-motion.module.css';
 const FPS=30, FRAMES=306, SCENES=102;
 const steps = [
   {title:'Read the role',label:'Job posting',name:'Data Analyst',heading:'What the role needs',copy:'Build weekly reports with SQL.',highlight:'weekly reports with SQL',aside:'Look for a specific skill in the job description.',kind:'role'},
-  {title:'Show the match',label:'Résumé',name:'Relevant experience',heading:'Show where you used it',copy:'Used SQL to automate weekly sales reporting.',highlight:'SQL to automate weekly sales reporting',aside:'Put the skill in a real example, not just a skills list.',kind:'resume'},
+  {title:'Show the match',label:'Resume',name:'Relevant experience',heading:'Show where you used it',copy:'Used SQL to automate weekly sales reporting.',highlight:'SQL to automate weekly sales reporting',aside:'Put the skill in a real example, not just a skills list.',kind:'resume'},
   {title:'Make contact',label:'Outreach draft',name:'Message to a hiring manager',heading:'Make the message specific',copy:'Hi Taylor, I saw you’re hiring a Data Analyst. I’ve used SQL to automate weekly sales reporting and would love to learn more about the role.',highlight:'used SQL to automate weekly sales reporting',aside:'A draft to review. Nothing has been sent.',kind:'note'},
 ];
 
@@ -66,7 +66,7 @@ export default function BrandMotion(){
     return ()=>{observer.disconnect();phone.removeEventListener('change',size);reduce.removeEventListener('change',refresh);window.removeEventListener('crafture:intro-end',refresh);document.removeEventListener('visibilitychange',refresh)};
   },[]);
   useEffect(()=>{if(run)player.current?.play();else player.current?.pause()},[run]);
-  return <figure ref={box} className={ui.stage} aria-label="Sample job search workflow: read the role, add a relevant résumé example, then draft a personal message.">
+  return <figure ref={box} className={ui.stage} aria-label="Sample job search workflow: read the role, add a relevant resume example, then draft a personal message.">
     <div aria-hidden="true" className={ui.figureContent}>
       {run?<Player ref={player} component={Scene} durationInFrames={FRAMES} fps={FPS} compositionWidth={compact?440:640} compositionHeight={432}
         style={{width:'100%',height:'100%'}} autoPlay loop controls={false} clickToPlay={false} doubleClickToFullscreen={false} spaceKeyToPlayOrPause={false} initiallyMuted/>

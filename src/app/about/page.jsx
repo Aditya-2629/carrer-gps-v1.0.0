@@ -29,8 +29,8 @@ export default function AboutCrafture(){
       </div></section>
       <section className={ui.section}><div className={ui.wrap}>
         <p className={ui.label}>OUR STORY</p><h2>More advice didn’t mean more clarity.</h2>
-        <p>While working in recruiting and career development, Yash and Vidhi Trivedi saw the same pattern: people rewrote their résumés, took new courses, and sent more applications without knowing why their search had stalled.</p>
-        <p>A résumé rewrite might help one person. Someone else might need to target different roles or show stronger examples of their work. Crafture grew out of that distinction.</p>
+        <p>While working in recruiting and career development, Yash and Vidhi Trivedi saw the same pattern: people rewrote their resumes, took new courses, and sent more applications without knowing why their search had stalled.</p>
+        <p>A resume rewrite might help one person. Someone else might need to target different roles or show stronger examples of their work. Crafture grew out of that distinction.</p>
         <p>Working with candidates, recruiters, and staffing teams also showed them how much can change with the market. A search that worked last year may not work today, especially when an industry slows down or employer requirements change.</p>
       </div></section>
       <section className={ui.tinted}><div className={ui.wrap}>

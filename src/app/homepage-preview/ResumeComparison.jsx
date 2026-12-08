@@ -7,7 +7,7 @@ export default function ResumeComparison(){
       <div className={ui.intro}>
         <p>HOW CRAFTURE HELPS</p>
         <h2 id="resume-comparison">See what changes before you apply again.</h2>
-        <div>In this example, a Data Analyst posting asks for SQL. The candidate already has that experience, but their résumé doesn’t show where they used it.</div>
+        <div>In this example, a Data Analyst posting asks for SQL. The candidate already has that experience, but their resume doesn’t show where they used it.</div>
       </div>
       <div className={ui.comparison}>
         <article className={ui.before}>
@@ -23,7 +23,7 @@ export default function ResumeComparison(){
           <p>The bullet connects the skill to real work. No need to add a number you can’t back up.</p>
         </article>
       </div>
-      <div className={ui.next}><strong>What changed:</strong> The résumé now shows how the candidate used a skill the role asks for. <Link href="/product/career-gps">Explore Career GPS</Link></div>
+      <div className={ui.next}><strong>What changed:</strong> The resume now shows how the candidate used a skill the role asks for. <Link href="/product/career-gps">Explore Career GPS</Link></div>
     </div>
   </section>;
 }
