@@ -6,7 +6,6 @@ import BrandMotion from './BrandMotion';
 import PainBento from './PainBento';
 import NavInteractions from './NavInteractions';
 import CraftureStory from './CraftureStory';
-import { BuiltFromHiring, WhatYouGet } from './CraftureProof';
 import ResumeComparison from './ResumeComparison';
 import { DraftCompanyStrip, ProductMotion } from './PreviewMotion';
 
@@ -113,9 +112,6 @@ export default function CraftureHomepagePreview() {
           </div>
           <aside id="services" className={styles.services}><p className={styles.eyebrow}>HUMAN SUPPORT</p><h3>Looking for hands-on career guidance?</h3><p>Career services are separate from Crafture’s software products.</p></aside>
         </div></section>
-
-        <WhatYouGet />
-        <BuiltFromHiring />
 
         <section id="faq" className={styles.section}><div className={styles.split}><div><p className={styles.eyebrow}>FAQ</p><h2>Before you get started.</h2></div><div className={styles.faq}>{questions.map(([q,a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
 
