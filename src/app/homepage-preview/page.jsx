@@ -65,16 +65,29 @@ export default function CraftureHomepagePreview() {
       <header className={styles.header}><div className={styles.headerInner}>
         <Brand />
         <nav className={styles.desktopNav} aria-label="Main navigation">
-          <details className={styles.dropdown}><summary>Products <span aria-hidden="true">⌄</span></summary><div><Link href={products.gps}>Career GPS <small>Know what to improve</small></Link><Link href={products.network}>Networker <small>Organize your outreach</small></Link></div></details>
-          <Link href="#services">Services</Link><Link href="#resources">Resources</Link><Link href="/about">About</Link>
+          <details className={styles.dropdown}>
+            <summary>Products <span aria-hidden="true">⌄</span></summary>
+            <div>
+              <Link href={products.gps}><Image src="/assets/images/crafture-gps-logo.jpg" width={38} height={38} alt="" /><span>Career GPS<small>Find what to fix in your job search</small></span></Link>
+              <Link href={products.network}><Image src="/assets/images/crafture-network-logo.jpg" width={38} height={38} alt="" /><span>Networker<small>Draft more personal outreach</small></span></Link>
+            </div>
+          </details>
+          <Link href="#why">How it works</Link>
+          <Link href="#pricing">Pricing</Link>
+          <Link href="#resources">Resources</Link>
+          <Link href="/about">About</Link>
         </nav>
         <Link className={styles.headerCta} href={products.gps}>Explore Career GPS</Link>
-        <details className={styles.mobileNav}><summary>Menu <span aria-hidden="true">☰</span></summary><nav aria-label="Mobile navigation"><strong>Products</strong><Link href={products.gps}>Career GPS</Link><Link href={products.network}>Networker</Link><Link href="#services">Services</Link><Link href="#resources">Resources</Link><Link href="/about">About</Link></nav></details>
+        <details className={styles.mobileNav}><summary>Menu <span aria-hidden="true">☰</span></summary>
+          <nav aria-label="Mobile navigation">
+            <strong>Products</strong><Link href={products.gps}>Career GPS</Link><Link href={products.network}>Networker</Link>
+            <strong>Crafture</strong><Link href="#why">How it works</Link><Link href="#pricing">Pricing</Link><Link href="#resources">Resources</Link><Link href="/about">About</Link>
+          </nav>
+        </details>
       </div></header>
       <main id="homepage-main">
         <section className={styles.hero}><div className={styles.heroInner}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>CRAFTURE</p>
             <h1>Find what’s holding back <em>your U.S. job search.</em></h1>
             <p className={styles.lead}>Applying but not hearing back? Crafture helps you see where the search stalls and what to change first, from the roles you target to your résumé, LinkedIn profile, and outreach.</p>
             <div className={styles.actions}><Link className={styles.primary} href={products.gps}>Explore Career GPS</Link><Link className={styles.secondary} href="#products">See all products</Link></div>
