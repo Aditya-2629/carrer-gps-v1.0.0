@@ -41,3 +41,10 @@
 .docTitle{font-size:3.24cqw}
 .docBody p{font-size:3.72cqw}
 }
+@media(max-width:600px){
+.figureContent{aspect-ratio:440/478}
+.docHead strong{font-size:5.2cqw}
+.docHead small,.aside{font-size:3.65cqw}
+.docTitle{font-size:4.05cqw}
+.docBody p{font-size:4.65cqw;line-height:1.43}
+}
