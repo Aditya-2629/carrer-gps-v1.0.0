@@ -1,73 +1,71 @@
 'use client';
+
 import {useEffect,useRef,useState} from 'react';
 import {Player} from '@remotion/player';
 import {Easing,interpolate,useCurrentFrame} from 'remotion';
-import styles from './preview.module.css';
+import ui from './brand-motion.module.css';
 
-const FPS=30, FRAMES=136;
-const ease=Easing.bezier(.22,1,.36,1);
-const progress=(f,a,b)=>interpolate(f,[a,b],[0,1],{easing:ease,extrapolateLeft:'clamp',extrapolateRight:'clamp'});
+const FPS=30, FRAMES=261, SCENES=87;
+const steps = [
+  {title:'Read the role',label:'Job posting',name:'Data Analyst',heading:'What the role needs',copy:'Build weekly reports with SQL.',aside:'Look for a specific skill in the job description.',kind:'role'},
+  {title:'Show the match',label:'Résumé',name:'Relevant experience',heading:'Show where you used it',copy:'Used SQL to automate weekly sales reporting.',aside:'Put the skill in a real example, not just a skills list.',kind:'resume'},
+  {title:'Make contact',label:'Outreach draft',name:'Message to a hiring manager',heading:'Make the message specific',copy:'Hi Taylor, I saw your team is hiring a Data Analyst. I’ve used SQL to automate weekly sales reporting and would love to learn how your team works.',aside:'A draft to review. Nothing has been sent.',kind:'note'},
+];
 
-function Desk({frame,wide=true}){
-  const p=progress(frame,0,52), q=progress(frame,18,74), r=progress(frame,54,120);
-  const paint='#115e43', ink='#122921', soft='#edf8f0';
-  return <svg viewBox={wide?'0 0 960 380':'190 0 585 380'} width="100%" height="100%" aria-hidden="true">
-    <defs><filter id="paper-shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="13" stdDeviation="15" floodColor="#12422e" floodOpacity=".12"/></filter></defs>
-    <path d="M222 315H741" stroke="#dcece1"/>
-    <g opacity={.33+.67*p} transform={'translate('+(305-36*(1-p))+' '+(133+31*(1-p))+') rotate('+(-13+6*p)+' 118 90)'} filter="url(#paper-shadow)">
-      <rect width="235" height="171" rx="6" fill="#f6faf7" stroke="#bad5c6" strokeWidth="2"/>
-      <text x="21" y="43" fill={paint} fontSize="19" fontWeight="700" fontFamily="Arial">Job search</text>
-      <path d="M22 70h126m-126 18h103m-103 18h127m-127 20h88" stroke="#c2d4ca" strokeWidth="6" strokeLinecap="round"/>
-    </g>
-    <g opacity={.45+.55*q} transform={'translate('+(379-21*(1-q))+' '+(58+25*(1-q))+') rotate('+(8+8*(1-q))+' 112 133)'} filter="url(#paper-shadow)">
-      <rect width="228" height="245" rx="7" fill="#fff" stroke="#bed7c9" strokeWidth="2"/>
-      <circle cx="32" cy="34" r="14" fill={soft}/><path d="M26 34l4 4 8-9" fill="none" stroke={paint} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-      <text x="55" y="40" fill={ink} fontSize="19" fontWeight="700" fontFamily="Arial">My résumé</text>
-      <path d="M25 77h161m-161 20h123m-123 47h150m-150 20h133m-133 18h103" stroke="#d5e2da" strokeWidth="6" strokeLinecap="round"/>
-      <rect x="21" y="112" width={178*q} height="16" rx="3" fill="#d3f3ac"/>
-      <path d="M28 120h142" stroke="#75a382" strokeWidth="3" strokeLinecap="round" opacity={q}/>
-    </g>
-    <g opacity={r} transform={'translate('+(523+28*(1-r))+' '+(187+18*(1-r))+') rotate('+(-5+5*(1-r))+' 100 48)'} filter="url(#paper-shadow)">
-      <rect width="181" height="104" rx="7" fill="#d9f7b4"/>
-      <text x="17" y="35" fill={paint} fontSize="14" fontWeight="700" letterSpacing="1" fontFamily="Arial">NEXT MOVE</text>
-      <text x="17" y="66" fill={ink} fontSize="21" fontWeight="750" fontFamily="Arial">Show the work.</text>
-      <path d="M19 81h107" stroke="#7bb456" strokeWidth="2" strokeLinecap="round"/>
-    </g>
-    <g opacity={r} transform="translate(675 110)">
-      <path d="M0 20C0 7 7 0 20 0 7 0 0-7 0-20 0-7-7 0-20 0-7 0 0 7 0 20Z" fill="#efae51"/>
-      <circle cx="27" cy="25" r="4" fill="#128761"/>
-    </g>
+function Mark({kind}){
+  return <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+    {kind==='role' && <><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12h18m-11 0v2h4v-2"/></>}
+    {kind==='resume' && <><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 13h8m-8 4h6"/></>}
+    {kind==='note' && <><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></>}
   </svg>;
 }
-function Scene({wide}){return <Desk frame={useCurrentFrame()} wide={wide}/>;}
+
+function Workspace({frame}){
+  const index=Math.min(2,Math.floor(frame/SCENES)), step=steps[index], local=frame%SCENES;
+  const inView=interpolate(local,[0,12],[0,1],{easing:Easing.out(Easing.cubic),extrapolateRight:'clamp'});
+  const mark=interpolate(local,[13,33],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
+  const out=interpolate(local,[77,86],[1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
+  return <div className={ui.canvas}>
+    <div className={ui.window}>
+      <div className={ui.top}><span><i/> Job search workspace</span><small>Sample workflow</small></div>
+      <div className={ui.stages}>
+        {steps.map((s,i)=><span key={s.kind} data-current={i===index}><b>{i+1}</b>{s.title}</span>)}
+      </div>
+      <div className={ui.surface}>
+        <div className={ui.document} key={step.kind} style={{opacity:inView*out,transform:'translateY('+(7*(1-inView))+'px)'}}>
+          <div className={ui.docHead}><span className={ui.icon}><Mark kind={step.kind}/></span><div><small>{step.label}</small><strong>{step.name}</strong></div></div>
+          <div className={ui.docBody}><div className={ui.docTitle}>{step.heading}</div>
+            <p><span style={{backgroundSize:(mark*100)+'% 100%'}}>{step.copy}</span></p>
+          </div>
+          <div className={ui.aside}>{step.aside}</div>
+        </div>
+      </div>
+      <div className={ui.footer}><span>From job description to a clear next move.</span><span aria-hidden="true">{index+1} / 3</span></div>
+    </div>
+  </div>;
+}
+function Scene(){return <Workspace frame={useCurrentFrame()}/>;}
 
 export default function BrandMotion(){
-  const ref=useRef(null);
-  const [animate,setAnimate]=useState(false);
-  const [wide,setWide]=useState(true);
+  const box=useRef(null), player=useRef(null);
+  const [run,setRun]=useState(false);
   useEffect(()=>{
     const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
-    const small=window.matchMedia('(max-width: 640px)');
-    const size=()=>setWide(!small.matches);size();
-    const preference=()=>{if(reduce.matches)setAnimate(false)};
-    small.addEventListener('change',size);
-    reduce.addEventListener('change',preference);
-    const start=()=>setAnimate(true);
-    const observer=new IntersectionObserver(([entry])=>{
-      if(!entry.isIntersecting)return;
-      if(!reduce.matches&&!navigator.connection?.saveData){
-        if(document.querySelector('[data-crafture-intro]'))window.addEventListener('crafture:intro-end',start,{once:true});
-        else start();
-      }
-      observer.disconnect();
-    },{threshold:.25});
-    if(ref.current)observer.observe(ref.current);
-    return ()=>{small.removeEventListener('change',size);reduce.removeEventListener('change',preference);window.removeEventListener('crafture:intro-end',start);observer.disconnect()};
+    let onScreen=false;
+    const refresh=()=>setRun(onScreen&&!document.hidden&&!reduce.matches&&!navigator.connection?.saveData&&!document.querySelector('[data-crafture-intro]'));
+    const observer=new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting;refresh()},{threshold:.25});
+    if(box.current)observer.observe(box.current);
+    reduce.addEventListener('change',refresh);
+    window.addEventListener('crafture:intro-end',refresh);
+    document.addEventListener('visibilitychange',refresh);
+    return ()=>{observer.disconnect();reduce.removeEventListener('change',refresh);window.removeEventListener('crafture:intro-end',refresh);document.removeEventListener('visibilitychange',refresh)};
   },[]);
-  return <div ref={ref} className={styles.brandStage} aria-hidden="true">
-    {animate ? <Player component={Scene} inputProps={{wide}} durationInFrames={FRAMES} fps={FPS}
-      compositionWidth={wide?960:585} compositionHeight={380} style={{width:'100%',height:'100%'}}
-      autoPlay controls={false} clickToPlay={false} doubleClickToFullscreen={false} spaceKeyToPlayOrPause={false} initiallyMuted />
-      : <Desk frame={FRAMES-1} wide={wide}/>}
-  </div>;
+  useEffect(()=>{if(run)player.current?.play();else player.current?.pause()},[run]);
+  return <figure ref={box} className={ui.stage} aria-label="Sample job search workflow: read the role, add a relevant résumé example, then draft a personal message.">
+    <div aria-hidden="true" className={ui.figureContent}>
+      {run?<Player ref={player} component={Scene} durationInFrames={FRAMES} fps={FPS} compositionWidth={640} compositionHeight={432}
+        style={{width:'100%',height:'100%'}} autoPlay loop controls={false} clickToPlay={false} doubleClickToFullscreen={false} spaceKeyToPlayOrPause={false} initiallyMuted/>
+        :<div className={ui.poster}><Workspace frame={38}/></div>}
+    </div>
+  </figure>;
 }
