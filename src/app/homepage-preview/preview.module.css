@@ -147,3 +147,13 @@
 .hero .actions{justify-content:flex-start}
 .heroVisual{width:100%;margin:0;overflow:visible}
 @media(max-width:760px){.heroInner{grid-template-columns:minmax(0,1fr);gap:1.5rem}.hero h1{font-size:clamp(3rem,11.3vw,4.85rem)}.hero{padding:2.8rem 0 2.2rem}}
+
+/* Small feedback on controls that already have a purpose. */
+.site :is(a,button,summary):focus-visible{outline:3px solid #117b55;outline-offset:4px}
+.site :is(.primary,.secondary,.headerCta,.flagship,.networkCard){transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.site :is(.primary,.secondary,.headerCta):active{transform:translateY(1px)}
+.flagship:focus-visible,.networkCard:focus-visible{border-color:#66a683}
+.faq details{transition:background-color .18s ease,border-color .18s ease}
+.faq details[open]{background:#f3faf3;border-color:#c3dfcc}
+@media(hover:hover) and (pointer:fine){.flagship:hover,.networkCard:hover{transform:translateY(-2px);box-shadow:0 10px 20px #143d2210;border-color:#aad1b7}.faq details:hover{border-color:#adcfb9}}
+@media(prefers-reduced-motion:reduce){.site :is(.primary,.secondary,.headerCta,.flagship,.networkCard),.faq details{transition:none;transform:none}}

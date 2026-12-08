@@ -8,7 +8,7 @@
 .textLink{display:inline-flex;align-items:center;gap:.45rem;color:#145338;font-weight:750;text-decoration:underline;text-underline-offset:.22em;margin-top:.8rem;min-height:44px}
 .steps{list-style:none;padding:0;margin:2.55rem 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 .steps li{border-top:2px solid #96c494;background:#f6faf2;padding:1.35rem}
-.steps li>span{color:#1d6849;font:700 .82rem/1.2 monospace}
+.steps li span{color:#1d6849;font:700 .82rem/1.2 monospace}
 .steps h3{line-height:1.15;font-size:clamp(1.13rem,2vw,1.45rem);margin:.65rem 0;color:#152d21}
 .steps p{color:#43574c;margin:0;line-height:1.55}
 .audience{background:#f5f9f5}
