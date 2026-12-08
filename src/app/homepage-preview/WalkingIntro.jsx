@@ -34,8 +34,8 @@ export default function WalkingIntro(){
     window.dispatchEvent(new Event('crafture:intro-end'));
   },[active]);
   if(!active)return null;
-  return <div ref={curtain} className={styles.openingCurtain} data-crafture-intro data-leaving={leaving} aria-hidden="true">
-    <div className={styles.openingScene}>
+  return <div ref={curtain} className={styles.openingCurtain} data-crafture-intro data-leaving={leaving}>
+    <div className={styles.openingScene} aria-hidden="true">
       <div className={styles.openingGuide} data-walking={walking}>
         <img src="/assets/images/mascot-compass.webp" alt="" width="192" height="192" />
         <video className={styles.openingWalk} src="/assets/crafture-mascot-transparent.webm" muted autoPlay playsInline preload="auto" onPlaying={()=>setWalking(true)} onEnded={stop} onError={stop}/>
@@ -43,5 +43,6 @@ export default function WalkingIntro(){
       <img className={styles.openingWordmark} src="/assets/images/crafture-text-logo-display.webp" alt="" width="960" height="246" fetchPriority="high" />
       <svg viewBox="0 0 680 30" preserveAspectRatio="none" className={styles.openingTrack}><path d="M 0 21 Q 125 7 260 15 T 510 18 T 680 5" fill="none" stroke="currentColor" strokeWidth="2"/></svg>
     </div>
+    <button className={styles.skipIntro} type="button" onClick={stop}>Skip intro</button>
   </div>;
 }

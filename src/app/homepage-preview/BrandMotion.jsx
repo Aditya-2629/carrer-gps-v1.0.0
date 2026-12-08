@@ -7,8 +7,8 @@ import ui from './brand-motion.module.css';
 
 const FPS=30, FRAMES=306, SCENES=102;
 const steps = [
-  {title:'Read the job',label:'Job posting',name:'Data Analyst',heading:'What they need',copy:'Build weekly reports with SQL.',highlight:'weekly reports with SQL',aside:'Find one skill the job asks for.',kind:'role'},
-  {title:'Update resume',label:'Resume',name:'Work experience',heading:'Show how you used it',copy:'Used SQL to automate weekly sales reporting.',highlight:'SQL to automate weekly sales reporting',aside:'Use a project you’ve actually done.',kind:'resume'},
+  {title:'Read the job',label:'Job posting',name:'Data Analyst',heading:'What they need',copy:'Build weekly reports with SQL.',highlight:'weekly reports with SQL',aside:'Pick one specific skill the job asks for.',kind:'role'},
+  {title:'Update resume',label:'Resume',name:'Work experience',heading:'Show how you used it',copy:'Used SQL to automate weekly sales reporting.',highlight:'SQL to automate weekly sales reporting',aside:'Show the skill in a real project.',kind:'resume'},
   {title:'Write a note',label:'Outreach draft',name:'Note to a hiring manager',heading:'Connect your work to the role',copy:'Hi Taylor, I saw your Data Analyst opening. I’ve used SQL to automate weekly sales reporting. Could we talk about the role?',highlight:'used SQL to automate weekly sales reporting',aside:'Draft only. Nothing sent.',kind:'note'},
 ];
 
@@ -50,6 +50,8 @@ function Scene(){return <Workspace frame={useCurrentFrame()}/>;}
 export default function BrandMotion(){
   const box=useRef(null), player=useRef(null);
   const [run,setRun]=useState(false);
+  const [enabled,setEnabled]=useState(false);
+  const [paused,setPaused]=useState(false);
   const [compact,setCompact]=useState(false);
   useEffect(()=>{
     const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -57,20 +59,28 @@ export default function BrandMotion(){
     const size=()=>setCompact(phone.matches);size();
     phone.addEventListener('change',size);
     let onScreen=false;
-    const refresh=()=>setRun(onScreen&&!document.hidden&&!reduce.matches&&!navigator.connection?.saveData&&!document.querySelector('[data-crafture-intro]'));
-    const observer=new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting;refresh()},{threshold:.25});
+    const refresh=()=>{
+      const allow=!reduce.matches&&!navigator.connection?.saveData&&!document.querySelector('[data-crafture-intro]');
+      setEnabled(allow);
+      setRun(onScreen&&!document.hidden&&allow);
+    };
+    refresh();
+    const observer=new IntersectionObserver(([entry])=>{onScreen=entry.intersectionRatio>=.15;refresh()},{threshold:.15});
     if(box.current)observer.observe(box.current);
     reduce.addEventListener('change',refresh);
     window.addEventListener('crafture:intro-end',refresh);
     document.addEventListener('visibilitychange',refresh);
     return ()=>{observer.disconnect();phone.removeEventListener('change',size);reduce.removeEventListener('change',refresh);window.removeEventListener('crafture:intro-end',refresh);document.removeEventListener('visibilitychange',refresh)};
   },[]);
-  useEffect(()=>{if(run)player.current?.play();else player.current?.pause()},[run]);
+  useEffect(()=>{if(run&&!paused)player.current?.play();else player.current?.pause()},[run,paused,enabled]);
   return <figure ref={box} className={ui.stage} aria-label="Sample job search workflow: read the role, add a relevant resume example, then draft a personal message.">
     <div aria-hidden="true" className={ui.figureContent}>
-      {run?<Player ref={player} component={Scene} durationInFrames={FRAMES} fps={FPS} compositionWidth={compact?440:640} compositionHeight={432}
-        style={{width:'100%',height:'100%'}} autoPlay loop controls={false} clickToPlay={false} doubleClickToFullscreen={false} spaceKeyToPlayOrPause={false} initiallyMuted/>
+      {enabled?<Player ref={player} component={Scene} durationInFrames={FRAMES} fps={FPS} compositionWidth={compact?440:640} compositionHeight={432}
+        style={{width:'100%',height:'100%'}} loop controls={false} clickToPlay={false} doubleClickToFullscreen={false} spaceKeyToPlayOrPause={false} initiallyMuted/>
         :<div className={ui.poster}><Workspace frame={38}/></div>}
     </div>
+    {enabled&&<button className={ui.playback} type="button" onClick={()=>setPaused(!paused)}>
+      {paused?'Play workspace example':'Pause workspace example'}
+    </button>}
   </figure>;
 }

@@ -1,5 +1,6 @@
-.stage{margin:0;display:block;width:100%;aspect-ratio:640/432;background:#fff;overflow:hidden}
-.figureContent{width:100%;height:100%;pointer-events:none;container-type:inline-size}
+.stage{margin:0;display:block;width:100%;background:#fff}
+.playback{min-height:44px;background:transparent;border:0;border-radius:.35rem;color:#185239;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;padding-inline:.6rem}
+.figureContent{width:100%;aspect-ratio:640/432;pointer-events:none;container-type:inline-size;overflow:hidden}
 .poster{width:100%;height:100%;position:relative}
 .canvas{width:100%;height:100%;display:grid;place-items:center;background:#fff;color:#162c24;font-family:Arial,sans-serif;container-type:inline-size}
 .window{box-sizing:border-box;width:94.5%;height:91%;overflow:hidden;border:1px solid #dce8df;border-radius:2.5cqw;background:#fff;box-shadow:0 1.5cqw 3.5cqw #213d2b13;display:grid;grid-template-rows:11% 13% 1fr 10%;font-size:2.8cqw}
@@ -25,7 +26,7 @@
 .aside{margin-top:auto;color:#526b5d;font-size:2.05cqw}
 .footer{border-bottom:0;border-top:1px solid #edf1ee}
 @media(max-width:600px){
-.stage{aspect-ratio:440/432}
+.figureContent{aspect-ratio:440/432}
 .window{width:96%;height:94%;grid-template-rows:12% 13% 1fr 10%;border-radius:3.25cqw}
 .top,.footer{font-size:3.15cqw}
 .top small{font-size:2.85cqw}

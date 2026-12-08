@@ -4,13 +4,13 @@ const groups = [
   {
     label:'Applications',
     title:'No interviews yet',
-    symptoms:['No replies to applications','Resume goes unnoticed','Recruiters stop replying','Few LinkedIn profile views'],
+    symptoms:['Applications don’t lead to interviews','Resume goes unnoticed','Recruiters stop replying','Few LinkedIn profile views'],
     icon:'inbox',
   },
   {
     label:'Interviews',
     title:'No offers yet',
-    symptoms:['Rejected without feedback','Interviews go nowhere','The job calls for skills you don’t have'],
+    symptoms:['Rejected without feedback','Interviews don’t lead to offers','Your skills don’t match the roles you’re targeting'],
     icon:'chat',
   },
   {
@@ -29,36 +29,18 @@ function Symbol({name}) {
   </svg>;
 }
 
-function ApplicationsIllustration(){
-  return <div aria-hidden="true" className={styles.art}>
-    <svg viewBox="0 0 435 190" width="435" height="190" fill="none">
-      <path d="M23 164H412" stroke="#e1eacb" strokeDasharray="4 6"/>
-      <g transform="translate(105 27) rotate(-11 70 60)">
-        <rect width="139" height="121" rx="10" fill="#f2f7e5" stroke="#a2b584" strokeWidth="1.5"/>
-        <path d="M18 30H92M18 46H114M18 62H106M18 78H77" stroke="#a2b584" strokeWidth="5" strokeLinecap="round"/>
-      </g>
-      <g className={styles.envelope}>
-        <path d="M172 62l70-35a12 12 0 0 1 11 0l71 35v85a10 10 0 0 1-10 10H182a10 10 0 0 1-10-10V62Z" fill="#dafaac" stroke="#315443" strokeWidth="2"/>
-        <path d="m175 66 72 51 74-51M175 150l50-44m96 44-51-44" stroke="#315443" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-      </g>
-      <circle cx="330" cy="60" r="18" fill="#f6c271" stroke="#315443" strokeWidth="1.5"/>
-      <path d="M330 51v10l6 4" stroke="#315443" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
-  </div>;
-}
-
 export default function PainBento(){
   return <section id="comparison" className={styles.section} aria-labelledby="job-search-problems">
     <div className={styles.wrap}>
       <header className={styles.intro}>
         <h2 id="job-search-problems">Where are you getting stuck?</h2>
+        <p>You might be trying to land a first interview, figure out why interviews stall, or decide which roles to pursue.</p>
       </header>
       <div className={styles.grid}>
         {groups.map(group=><article key={group.icon} className={styles.tile} data-kind={group.icon}>
           <div className={styles.label}><span><Symbol name={group.icon}/></span>{group.label}</div>
           <h3>{group.title}</h3>
           <ul>{group.symptoms.map(symptom=><li key={symptom}>{symptom}</li>)}</ul>
-          {group.icon==='inbox' && <ApplicationsIllustration/>}
         </article>)}
       </div>
     </div>
