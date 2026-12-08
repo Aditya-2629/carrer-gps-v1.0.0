@@ -9,6 +9,7 @@ import NavInteractions from './NavInteractions';
 import CraftureStory from './CraftureStory';
 import ResumeComparison from './ResumeComparison';
 import ProductDemo from './ProductDemo';
+import FaqHover from './FaqHover';
 
 export const metadata = {
   title: 'Crafture | Career Tools for the U.S. Job Search',
@@ -117,14 +118,14 @@ export default function CraftureHomepagePreview() {
         <section id="faq" className={faq.section} aria-labelledby="faq-heading">
           <div className={faq.wrap}>
             <h2 id="faq-heading">Common questions</h2>
-            <div className={faq.list}>
+            <FaqHover className={faq.list}>
               {questions.map(([question, answer]) => (
                 <details key={question}>
                   <summary>{question}<span className={faq.sign} aria-hidden="true" /></summary>
                   <p>{answer}</p>
                 </details>
               ))}
-            </div>
+            </FaqHover>
           </div>
         </section>
 
