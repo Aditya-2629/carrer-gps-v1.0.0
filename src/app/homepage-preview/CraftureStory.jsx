@@ -62,10 +62,8 @@ export default function CraftureStory() {
           <ul className={story.audienceList} role="list">
             {audiences.map(([title, guidance]) => (
               <li key={title} className={story.audienceCard}>
-                <details className={story.audienceDisclosure}>
-                  <summary><h3>{title}</h3><span aria-hidden="true" /></summary>
-                  <p className={story.guidance}><strong>First step:</strong> {guidance}</p>
-                </details>
+                <h3 className={story.audienceHeading}>{title}</h3>
+                <p className={story.guidance}><strong>First step:</strong> {guidance}</p>
               </li>
             ))}
           </ul>
