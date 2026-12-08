@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import CaseFileMotion from './CaseFileMotion';
 import ui from './resume-comparison.module.css';
 
@@ -38,10 +37,6 @@ export default function ResumeComparison() {
             <p>Move the project higher on your resume before you apply again. Describe the work accurately and use the details you can stand behind.</p>
           </li>
         </CaseFileMotion>
-        <div className={ui.footer}>
-          <p id="pricing">Start with a Career GPS preview. After a call with Crafture, we’ll email you the full report and a tailored, ATS-friendly resume, both free.</p>
-          <Link className={ui.primary} href="/product/career-gps">Explore Career GPS <span aria-hidden="true">→</span></Link>
-        </div>
       </div>
     </section>
   );

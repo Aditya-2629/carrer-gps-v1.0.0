@@ -4,22 +4,22 @@ import story from './crafture-story.module.css';
 
 const approach = [
   {
-    label: 'Role requirements',
-    title: <>Prepare weekly reports in <mark>SQL</mark></>,
-    evidence: 'A Data Analyst posting asks for this work.',
-    guidance: 'Compare the role with work you’ve done and note where replies stop.',
+    label: 'Your experience',
+    title: <>You’ve <mark>checked stock counts</mark> in a warehouse</>,
+    evidence: 'Use work you can point to as your starting point.',
+    guidance: 'Pick a role, compare its responsibilities with your experience, and note where replies stop.',
   },
   {
-    label: 'Resume evidence',
-    title: <>“<mark>Helped with sales reports</mark>”</>,
-    evidence: 'The work is there. The bullet leaves out how you used SQL.',
-    guidance: 'Check whether roles, resume evidence, or outreach could explain where your search stalls.',
+    label: 'Compare the work',
+    title: <>Two jobs say <mark>Operations Coordinator</mark></>,
+    evidence: 'One tracks stock discrepancies. The other schedules field crews.',
+    guidance: 'A familiar title can hide a different job. Compare the work each posting actually asks for.',
   },
   {
-    label: 'First fix',
-    title: <>“<mark>Used SQL</mark> to automate weekly sales reports”</>,
-    evidence: 'Name the work and the skill in the same bullet.',
-    guidance: 'If the work fits, show it more clearly. If the role or message is the gap, start there.',
+    label: 'Choose your next move',
+    title: <>Start with the <mark>inventory-focused role</mark></>,
+    evidence: 'Your stock-count experience gives you something specific to show.',
+    guidance: 'If the work fits but your experience is hard to spot, surface it. If replies stall in outreach, try a more specific message.',
   },
 ];
 
@@ -54,14 +54,30 @@ const audiences = [
 export default function CraftureStory() {
   return (
     <>
+      <section className={story.audience} aria-labelledby="crafture-audience">
+        <div className={story.wrap}>
+          <header className={story.lead}>
+            <h2 id="crafture-audience">Who it’s for</h2>
+            <p>Crafture is for people looking for work in the U.S. Start with the experience you have today, whether you’re applying for your first professional role or changing direction after years in the workforce.</p>
+          </header>
+          <ul className={story.audienceList} role="list">
+            {audiences.map(([title, guidance]) => (
+              <li key={title} className={story.audienceCard}>
+                <h3>{title}</h3>
+                <p className={story.guidance}>{guidance}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
       <section id="why" className={story.section} aria-labelledby="crafture-approach">
         <div className={story.wrap}>
           <header className={story.lead}>
             <p className={story.label}>WHY CRAFTURE</p>
-            <h2 id="crafture-approach">Find the gap before you rewrite your resume.</h2>
-            <p>When applications go quiet, check whether the roles fit your experience and whether your resume makes that experience easy to find. Crafture helps you decide what to fix first.</p>
+            <h2 id="crafture-approach">Start with work that fits your experience.</h2>
+            <p>When applications go quiet, check whether the roles fit your experience and where you stop hearing back. Crafture helps you decide where to focus first, from the roles you target to how you show your skills and reach out.</p>
           </header>
-          <StorySequence label="Resume comparison example">
+          <StorySequence label="Role selection example">
             {approach.map(({ label, title, evidence, guidance }) => (
               <article key={label} className={story.beat}>
                 <p className={story.beatLabel}>{label}</p>
@@ -92,22 +108,6 @@ export default function CraftureStory() {
               </article>
             ))}
           </StorySequence>
-        </div>
-      </section>
-      <section className={story.audience} aria-labelledby="crafture-audience">
-        <div className={story.wrap}>
-          <header className={story.lead}>
-            <h2 id="crafture-audience">Who it’s for</h2>
-            <p>Crafture is for people looking for work in the U.S. Start with the experience you have today, whether you’re applying for your first professional role or changing direction after years in the workforce.</p>
-          </header>
-          <ul className={story.audienceList} role="list">
-            {audiences.map(([title, guidance]) => (
-              <li key={title} className={story.audienceCard}>
-                <h3>{title}</h3>
-                <p className={story.guidance}>{guidance}</p>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
     </>

@@ -7,7 +7,6 @@ import BrandMotion from './BrandMotion';
 import PainBento from './PainBento';
 import NavInteractions from './NavInteractions';
 import CraftureStory from './CraftureStory';
-import ResumeComparison from './ResumeComparison';
 import ProductDemo from './ProductDemo';
 import FaqHover from './FaqHover';
 
@@ -61,7 +60,7 @@ export default function CraftureHomepagePreview() {
           <Link href="#pricing">Free report</Link>
           <Link href="/about">About</Link>
         </nav>
-        <Link className={styles.headerCta} href={products.gps}>Explore Career GPS</Link>
+        <Link className={styles.headerCta} href="#products">Explore the tools</Link>
         <details className={styles.mobileNav}><summary>Menu <span aria-hidden="true">☰</span></summary>
           <nav aria-label="Mobile navigation">
             <strong>Products</strong><Link href={products.gps}>Career GPS</Link><Link href={products.network}>Networker</Link>
@@ -72,32 +71,31 @@ export default function CraftureHomepagePreview() {
       <main id="homepage-main">
         <section className={styles.hero}><div className={styles.heroInner}>
           <div className={styles.heroCopy}>
-            <h1>Find what to fix in <em>your U.S. job search.</em></h1>
-            <p className={styles.lead}>Crafture helps you see where your search is getting stuck and what to change before you apply again. Start with the roles you’re targeting, your resume, your LinkedIn profile, or how you reach out to recruiters.</p>
-            <div className={styles.actions}><Link className={styles.primary} href={products.gps}>Explore Career GPS</Link><Link className={styles.secondary} href="#products">See all products</Link></div>
+            <h1>A clearer plan for <em>your U.S. job search.</em></h1>
+            <p className={styles.lead}>Crafture helps you find roles that fit your experience, decide what to improve first, and reach out with a plan.</p>
+            <div className={styles.actions}><Link className={styles.primary} href="#products">Explore the tools</Link><Link className={styles.secondary} href="#why">How it works</Link></div>
           </div>
           <div className={styles.heroVisual}>
             <BrandMotion />
           </div>
         </div></section>
 
-        <PainBento />
-
-        <ResumeComparison />
         <CraftureStory />
+
+        <PainBento />
 
         <section id="products" className={styles.productsSection} aria-labelledby="products-heading">
           <div className={styles.wrap}>
             <div className={styles.sectionHead}>
               <h2 id="products-heading">Pick a tool for your job search.</h2>
-              <p>See what’s slowing down your search or start a more personal conversation with someone connected to the role.</p>
+              <p>Figure out what to fix first with Career GPS, or decide who to contact and what to say with Networker.</p>
             </div>
             <div className={styles.productPair}>
               <article className={styles.gpsFeature}>
                 <div className={styles.productCopy}>
                   <Image className={styles.productLogo} src="/assets/images/crafture-gps-logo.jpg" alt="" width={52} height={52} />
                   <h3>Career GPS</h3>
-                  <p>See how your resume and LinkedIn profile line up with the jobs you want. Career GPS helps you spot where your search is stalling and gives you a plan for what to fix first.</p>
+                  <p>Figure out what to fix first. See how your resume and LinkedIn profile line up with the roles you want, then get a plan for where to start.</p>
                   <Link href={products.gps} className={styles.cardAction}>Explore Career GPS</Link>
                 </div>
                 <ProductDemo product="gps" />
@@ -106,12 +104,22 @@ export default function CraftureHomepagePreview() {
                 <div className={styles.productCopy}>
                   <Image className={styles.productLogo} src="/assets/images/crafture-network-logo.jpg" alt="" width={44} height={44} />
                   <h3>Networker</h3>
-                  <p>Organize contacts and draft LinkedIn messages that connect your experience to the role. Review and send each message yourself.</p>
+                  <p>Know who to contact and what to say. Organize contacts and draft LinkedIn messages that connect your experience to the role. Review and send each message yourself.</p>
                   <Link href={products.network} className={styles.cardAction}>Explore Networker</Link>
                 </div>
                 <ProductDemo product="network" />
               </article>
             </div>
+          </div>
+        </section>
+
+        <section id="pricing" className={styles.reportOffer} aria-labelledby="free-report-heading">
+          <div className={styles.wrap}>
+            <div>
+              <h2 id="free-report-heading">Get your free Career GPS report</h2>
+              <p>Start with a Career GPS preview. After a call with Crafture, we’ll email you the full report and a tailored, ATS-friendly resume, both free.</p>
+            </div>
+            <Link className={styles.primary} href={products.gps}>Explore Career GPS <span aria-hidden="true">→</span></Link>
           </div>
         </section>
 
@@ -129,7 +137,7 @@ export default function CraftureHomepagePreview() {
           </div>
         </section>
 
-        <section className={styles.final}><div className={styles.wrap}><h2>Find your next step with Crafture.</h2><div className={styles.actions}><Link className={styles.primary} href={products.gps}>Explore Career GPS</Link><Link className={styles.secondary} href="#products">See all products</Link></div></div></section>
+        <section className={styles.final}><div className={styles.wrap}><h2>Find your next step with Crafture.</h2><div className={styles.actions}><Link className={styles.primary} href="#products">Explore the tools</Link><Link className={styles.secondary} href="#pricing">See the free report offer</Link></div></div></section>
       </main>
       <footer className={styles.footer}><div className={styles.wrap}>
         <div className={styles.footerGrid}><div><Brand /><p>Tools for the U.S. job search.</p></div><div><strong>Products</strong><Link href={products.gps}>Career GPS</Link><Link href={products.network}>Networker</Link></div><div><strong>Company</strong><Link href="/about">About Crafture</Link><Link href="#faq">FAQ</Link><Link href="#why">Why Crafture</Link></div></div>

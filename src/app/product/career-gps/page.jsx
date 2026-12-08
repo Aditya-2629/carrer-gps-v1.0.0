@@ -1,4 +1,5 @@
 import CraftureProductPreview from '../../../components/CraftureProductPreview';
+import ResumeComparison from './ResumeComparison';
 export const metadata = {
   title: 'Career GPS | U.S. Job Search Assessment | Crafture',
   description: 'See where your job search is stalling and what to improve first with Career GPS.',
@@ -15,5 +16,7 @@ export default function CareerGpsPage() {
       ['LinkedIn', 'Get suggestions for your headline and About section based on the types of roles you want.'],
     ]}
     closing="Start with a preview. After you speak with the Crafture team, we’ll email your full free report and a tailored, ATS-friendly resume."
-  />;
+  >
+    <ResumeComparison />
+  </CraftureProductPreview>;
 }
