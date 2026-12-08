@@ -3,20 +3,20 @@ import styles from './pain-bento.module.css';
 const groups = [
   {
     label:'Applications',
-    title:'Applying but not hearing back?',
-    symptoms:['You apply but don’t get interviews.','Your resume isn’t getting noticed.','Recruiters stop replying.','Your LinkedIn profile isn’t getting seen.'],
+    title:'No interviews yet',
+    symptoms:['No replies to applications','Resume goes unnoticed','Recruiters stop replying','Few LinkedIn profile views'],
     icon:'inbox',
   },
   {
     label:'Interviews',
-    title:'Getting interviews, but no offers?',
-    symptoms:['Rejections come without feedback.','Interviews don’t turn into offers.','Your skills don’t match the roles you’re targeting.'],
+    title:'No offers yet',
+    symptoms:['Rejected without feedback','Interviews go nowhere','The job calls for skills you don’t have'],
     icon:'chat',
   },
   {
     label:'Career direction',
-    title:'Not sure what to do next?',
-    symptoms:['You aren’t sure which direction to take.','You’re learning skills without a clear goal.','You keep applying to roles that aren’t a good fit.'],
+    title:'Not sure where to start',
+    symptoms:['Not sure which roles to pursue','Learning skills without a goal','Applying to jobs that don’t fit'],
     icon:'compass',
   },
 ];
@@ -51,9 +51,7 @@ export default function PainBento(){
   return <section id="comparison" className={styles.section} aria-labelledby="job-search-problems">
     <div className={styles.wrap}>
       <header className={styles.intro}>
-        <p>COMMON JOB SEARCH PROBLEMS</p>
-        <h2 id="job-search-problems">Where is your job search getting stuck?</h2>
-        <div>It can happen before the first interview, after it, or before you even know which roles to apply for.</div>
+        <h2 id="job-search-problems">Where are you getting stuck?</h2>
       </header>
       <div className={styles.grid}>
         {groups.map(group=><article key={group.icon} className={styles.tile} data-kind={group.icon}>

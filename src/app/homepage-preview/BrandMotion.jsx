@@ -7,9 +7,9 @@ import ui from './brand-motion.module.css';
 
 const FPS=30, FRAMES=306, SCENES=102;
 const steps = [
-  {title:'Read the role',label:'Job posting',name:'Data Analyst',heading:'What the role needs',copy:'Build weekly reports with SQL.',highlight:'weekly reports with SQL',aside:'Look for a specific skill in the job description.',kind:'role'},
-  {title:'Show the match',label:'Resume',name:'Relevant experience',heading:'Show where you used it',copy:'Used SQL to automate weekly sales reporting.',highlight:'SQL to automate weekly sales reporting',aside:'Put the skill in a real example, not just a skills list.',kind:'resume'},
-  {title:'Make contact',label:'Outreach draft',name:'Message to a hiring manager',heading:'Make the message specific',copy:'Hi Taylor, I saw you’re hiring a Data Analyst. I’ve used SQL to automate weekly sales reporting and would love to learn more about the role.',highlight:'used SQL to automate weekly sales reporting',aside:'A draft to review. Nothing has been sent.',kind:'note'},
+  {title:'Read the job',label:'Job posting',name:'Data Analyst',heading:'What they need',copy:'Build weekly reports with SQL.',highlight:'weekly reports with SQL',aside:'Find one skill the job asks for.',kind:'role'},
+  {title:'Update resume',label:'Resume',name:'Work experience',heading:'Show how you used it',copy:'Used SQL to automate weekly sales reporting.',highlight:'SQL to automate weekly sales reporting',aside:'Use a project you’ve actually done.',kind:'resume'},
+  {title:'Write a note',label:'Outreach draft',name:'Note to a hiring manager',heading:'Connect your work to the role',copy:'Hi Taylor, I saw your Data Analyst opening. I’ve used SQL to automate weekly sales reporting. Could we talk about the role?',highlight:'used SQL to automate weekly sales reporting',aside:'Draft only. Nothing sent.',kind:'note'},
 ];
 
 function Mark({kind}){
@@ -28,7 +28,7 @@ function Workspace({frame}){
   const [before,after]=step.copy.split(step.highlight);
   return <div className={ui.canvas}>
     <div className={ui.window}>
-      <div className={ui.top}><span><i/> Job search workspace</span><small>Sample workflow</small></div>
+      <div className={ui.top}><span><i/> Job search workspace</span><small>Example</small></div>
       <div className={ui.stages}>
         {steps.map((s,i)=><span key={s.kind} data-current={i===index}><b>{i+1}</b>{s.title}</span>)}
       </div>
@@ -41,7 +41,7 @@ function Workspace({frame}){
           <div className={ui.aside}>{step.aside}</div>
         </div>
       </div>
-      <div className={ui.footer}><span>From job description to a clear next move.</span><span aria-hidden="true">{index+1} / 3</span></div>
+      <div className={ui.footer}><span>Job posting → resume → message</span><span aria-hidden="true">{index+1} / 3</span></div>
     </div>
   </div>;
 }

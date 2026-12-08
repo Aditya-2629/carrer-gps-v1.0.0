@@ -29,9 +29,8 @@
 .step {
   min-width: 0;
   display: grid;
-  grid-template-rows: subgrid;
-  grid-row: span 3;
-  row-gap: .8rem;
+  grid-template-rows: auto 1fr auto;
+  gap: .8rem;
   padding: clamp(1rem, 2vw, 1.45rem);
   --ink: #245440;
   --marker: #e0f0df;
@@ -55,7 +54,7 @@
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
-.step > p { margin: 0; color: #435a4c; line-height: 1.5; text-wrap: pretty; }
+.step > p { grid-row: 3; margin: 0; color: #435a4c; line-height: 1.5; text-wrap: pretty; }
 .footer { margin-top: 1.2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.25rem; flex-wrap: wrap; }
 .footer p { max-width: 37rem; scroll-margin-top: 7rem; }
 .primary {
