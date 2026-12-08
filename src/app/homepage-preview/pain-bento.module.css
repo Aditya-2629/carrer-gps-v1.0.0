@@ -16,7 +16,7 @@
 }
 .tile { min-width: 0; padding: clamp(1rem, 2vw, 1.55rem); color: #142c21; }
 .tile + .tile { border-inline-start: 1px solid #dfe9dd; }
-.tile[data-kind="inbox"] { background: #edf6e2; border-start-start-radius: .85rem; border-end-start-radius: .85rem; }
+.tile[data-selected="true"] { background: #edf6e2; box-shadow: inset 0 .2rem #398358; }
 .label { display: flex; gap: .58rem; align-items: center; font-size: .86rem; font-weight: 750; color: #1a654a; }
 .label span { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border: 1px solid #d2e3d7; border-radius: .48rem; background: #fff; }
 .label svg { width: 1.4rem; height: 1.4rem; }
@@ -27,5 +27,24 @@
 @media (max-width: 740px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
   .tile + .tile { border-inline-start: 0; border-top: 1px solid #dfe9dd; }
-  .tile[data-kind="inbox"] { border-radius: .85rem .85rem 0 0; }
+  .tile[data-selected="true"] { box-shadow: inset .2rem 0 #398358; }
+}
+
+.grid { overflow:hidden; }
+.tile { display:flex;flex-direction:column;transition:background-color .16s ease,box-shadow .16s ease; }
+.tile ul { flex:1; }
+.pick { align-self:flex-start;min-height:44px;margin-top:.5rem;border:0;border-radius:.25rem;padding:0 .3rem;background:transparent;color:#1a654a;font:inherit;font-size:.88rem;font-weight:750;cursor:pointer; }
+.pick span { display:inline-block;margin-inline-start:.2em;transition:transform .16s ease; }
+.pick:hover span,.pick:focus-visible span { transform:translateX(.2rem); }
+.pick:hover { text-decoration:underline; }
+.pick:focus-visible { outline:2px solid #24734e;outline-offset:2px; }
+.check { margin-top:.7rem;padding:.9rem 1rem;border:1px solid #dfe9dd;border-radius:.65rem;background:#f2f8f1;color:#17392a;scroll-margin:.75rem; }
+.check strong { color:#1a654a;font-size:.88rem; }
+.check p { margin:.25rem 0 0;line-height:1.5;max-width:56rem; }
+.checkBody { animation:first-check-in .21s ease-out both; }
+@keyframes first-check-in { from { opacity:.65;transform:translateY(3px); } to { opacity:1;transform:translateY(0); } }
+@media (prefers-reduced-motion:reduce) {
+  .tile,.pick span { transition:none; }
+  .pick:hover span,.pick:focus-visible span { transform:none; }
+  .checkBody { animation:none; }
 }
