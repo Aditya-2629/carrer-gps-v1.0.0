@@ -102,3 +102,30 @@
 .motionV2 button{flex:none;min-height:44px;cursor:pointer;padding:.4rem .6rem;border:1px solid #95dfbd;border-radius:.45rem;background:#133a2d;color:#effff6;font:inherit;font-weight:700}
 .motionV2 button:focus-visible{outline:2px solid #cfff7d;outline-offset:2px}
 @media(max-width:720px){.motionV2 figcaption{font-size:.82rem}}
+
+/* Brand-led opener: one editorial canvas, not a split product demo. */
+.hero{background:#fff;padding:clamp(3.3rem,7vw,6.2rem) 0 1.5rem}
+.heroInner{display:flex;flex-direction:column;gap:.4rem;align-items:stretch;width:min(calc(100% - 2rem),78rem)}
+.heroCopy{text-align:center;max-width:68rem;margin-inline:auto}
+.hero .eyebrow{margin-inline:auto}
+.hero h1{max-width:13ch;margin:1rem auto 1.2rem;font-size:clamp(3rem,7.8vw,7.1rem);line-height:.97;letter-spacing:-.065em}
+.hero h1 em{letter-spacing:-.015em;line-height:1.03}
+.hero .lead{max-width:43rem;margin-inline:auto}
+.hero .actions{justify-content:center}
+.heroVisual{width:min(100%,61rem);margin-inline:auto;position:relative;min-height:0;background:#fff;border:0;border-radius:0;box-shadow:none;padding:0;overflow:hidden}
+.brandStage{width:100%;aspect-ratio:960/380;background:#fff;pointer-events:none}
+.painGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,3vw,2.6rem);margin-top:2.4rem}
+.painGrid article{border-top:2px solid #1a815c;padding:1.2rem .2rem 0}
+.painGrid h3{margin:0 0 .8rem;font-size:1.22rem}
+.painGrid ul{padding-inline-start:1.1rem;color:var(--muted);line-height:1.5}
+.painGrid li+li{margin-top:.58rem}
+@media(max-width:640px){.brandStage{aspect-ratio:585/380}.hero h1{font-size:clamp(2.9rem,12vw,4.25rem)}.heroVisual{margin-top:.55rem}.painGrid{grid-template-columns:1fr;gap:1.35rem}.painGrid article{padding-top:.9rem}}
+.heroVisual .intro{inset:auto 0 0 0;min-height:0;height:32%;background:#fff9;animation:craftureIntroExit 3.9s linear both}
+.heroVisual .introWordmark{display:block;width:min(35%,15rem);height:auto}
+.heroVisual .intro video{width:min(60%,30rem);max-height:100%}
+.marqueeTrack{width:100%;animation:none}
+.marqueeWindow{mask-image:none}
+.marqueeGroup{width:100%;padding-inline:0;display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(.65rem,2vw,1.75rem)}
+.marqueeTrack[data-visible='true'] .marqueeGroup{animation:craftureLogoReveal 1.15s cubic-bezier(.22,1,.36,1) both}
+@keyframes craftureLogoReveal{from{transform:translateX(2.5rem);opacity:.25}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.marqueeTrack[data-visible='true'] .marqueeGroup{animation:none}}

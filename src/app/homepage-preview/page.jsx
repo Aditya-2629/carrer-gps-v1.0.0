@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import styles from './preview.module.css';
 import WalkingIntro from './WalkingIntro';
-import HeroFilm from './HeroFilm';
+import BrandMotion from './BrandMotion';
 import { DraftCompanyStrip, ProductMotion } from './PreviewMotion';
 
 export const metadata = {
@@ -67,29 +67,25 @@ export default function CraftureHomepagePreview() {
       <main id="homepage-main">
         <section className={styles.hero}><div className={styles.heroInner}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>CAREER TOOLS FOR THE U.S. JOB SEARCH</p>
-            <h1>Know what to fix <em>before you apply again.</em></h1>
-            <p className={styles.lead}>Crafture builds tools for U.S. job seekers. Find where your search is getting stuck, strengthen your résumé and LinkedIn profile, and organize your outreach.</p>
+            <p className={styles.eyebrow}>CRAFTURE</p>
+            <h1>Tools for your <em>U.S. job search.</em></h1>
+            <p className={styles.lead}>Find out why you’re not hearing back, improve your résumé and LinkedIn profile, and stay on top of recruiter outreach.</p>
             <div className={styles.actions}><Link className={styles.primary} href={products.gps}>Explore Career GPS</Link><Link className={styles.secondary} href="#products">See all products</Link></div>
           </div>
           <div className={styles.heroVisual}>
-            <HeroFilm />
+            <BrandMotion />
             <WalkingIntro />
           </div>
         </div></section>
         <DraftCompanyStrip />
 
         <section className={styles.section} id="comparison"><div className={styles.wrap}>
-          <div className={styles.sectionHead}><p className={styles.eyebrow}>A BETTER WAY TO SEARCH</p><h2>Get past the application guessing game.</h2><p>Start with where your progress stalls, then pick one thing to improve.</p></div>
-          <fieldset className={styles.compare}><legend className={styles.visuallyHidden}>Choose a comparison view</legend>
-            <input id="preview-before" name="preview-compare" type="radio" defaultChecked /><label htmlFor="preview-before">Before</label>
-            <input id="preview-after" name="preview-compare" type="radio" /><label htmlFor="preview-after">With Crafture</label>
-            <div className={styles.comparePanels}>
-              <article className={styles.before}><p className={styles.miniLabel}>BEFORE</p><h3>More applications. Same questions.</h3><ul><li>Apply without knowing where the search stalls.</li><li>List skills without showing how you used them.</li><li>Start each outreach message from scratch.</li></ul></article>
-              <article className={styles.after}><p className={styles.miniLabel}>WITH CRAFTURE</p><h3>One clear next step.</h3><ul><li>Identify which stage is worth looking at first.</li><li>Add evidence from work you actually did.</li><li>Organize and personalize your outreach.</li></ul></article>
-            </div>
-          </fieldset>
-          <p className={styles.note}>Illustrative comparison. Outcomes vary by person and role.</p>
+          <div className={styles.sectionHead}><p className={styles.eyebrow}>THE JOB SEARCH CAN GET STUCK</p><h2>Where are you getting stuck?</h2><p>Recognizing the problem helps you decide what to work on first.</p></div>
+          <div className={styles.painGrid}>
+            <article><h3>Applications go quiet</h3><ul><li>You apply but don’t get interviews.</li><li>Your résumé isn’t getting noticed.</li><li>Recruiters stop replying.</li><li>Your LinkedIn profile isn’t getting seen.</li></ul></article>
+            <article><h3>You get close, then stall</h3><ul><li>Rejections arrive without feedback.</li><li>Interviews don’t turn into offers.</li><li>Your skills don’t match the roles you’re targeting.</li></ul></article>
+            <article><h3>The next step isn’t clear</h3><ul><li>You aren’t sure which career direction to take.</li><li>You’re learning skills without a clear goal.</li><li>You keep applying to roles that aren’t a good fit.</li></ul></article>
+          </div>
         </div></section>
 
         <section id="why" className={styles.sectionMuted}><div className={styles.split}>

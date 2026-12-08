@@ -6,7 +6,6 @@ import styles from './preview.module.css';
 const logos = ['Google','Amazon','Meta','Netflix','Microsoft','Airbnb','Spotify','Tesla','Bloomberg','Adobe'];
 
 export function DraftCompanyStrip() {
-  const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
   const sectionRef = useRef(null);
   useEffect(() => {
@@ -18,15 +17,12 @@ export function DraftCompanyStrip() {
   return <section className={styles.logoSection} aria-label="Company logo artwork in this draft" ref={sectionRef}>
     <div className={styles.logoHeader}>
       <p className={styles.eyebrow}>COMPANY LOGO STRIP</p>
-      <button type="button" className={styles.logoPause} aria-pressed={paused} onClick={() => setPaused(p => !p)}>
-        {paused ? 'Play logos' : 'Pause logos'}
-      </button>
     </div>
     <div className={styles.marqueeWindow}>
-      <div className={styles.marqueeTrack} data-paused={paused || !visible}>
-        {[0,1].map(group => <ul className={styles.marqueeGroup} key={group} data-copy={group === 1} aria-hidden={group === 1 || undefined}>
-          {logos.map(logo => <li key={logo}><img src={'/assets/images/logos/'+logo.toLowerCase()+'.svg'} alt={group ? '' : logo} width="100" height="31" /></li>)}
-        </ul>)}
+      <div className={styles.marqueeTrack} data-visible={visible}>
+        <ul className={styles.marqueeGroup}>
+          {logos.map(logo => <li key={logo}><img src={'/assets/images/logos/'+logo.toLowerCase()+'.svg'} alt={logo} width="100" height="31" /></li>)}
+        </ul>
       </div>
     </div>
   </section>;
