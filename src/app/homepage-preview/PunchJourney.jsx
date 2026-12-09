@@ -1,13 +1,13 @@
 import Icon from './PunchIcon';
 import s from './punch.module.css';
 const tiles=[
-  {kind:'target',before:'Three open job tabs',beforeLabel:'Unsorted roles',after:'Data Analyst',afterLabel:'Shortlisted · SQL reporting'},
-  {kind:'resume',before:'“Worked on weekly reports.”',beforeLabel:'Generic resume bullet',after:'Automated weekly SQL reports',afterLabel:'Relevant experience'},
-  {kind:'clock',before:'Spreadsheet entry',beforeLabel:'No follow-up date',after:'Follow up Friday',afterLabel:'Recruiter intro · Draft'},
+  {kind:'target',before:'More applications',beforeLabel:'No stage diagnosis',after:'Screens → technical rounds',afterLabel:'Bottleneck found'},
+  {kind:'resume',before:'SQL in the skills list',beforeLabel:'No evidence in work',after:'Weekly SQL reporting project',afterLabel:'Evidence found'},
+  {kind:'spark',before:'“Worked on weekly reports.”',beforeLabel:'Generic resume bullet',after:'Automated weekly SQL reports',afterLabel:'STAR rewrite'},
 ];
 export default function JourneyStage({movement=[1,1,1]}){
   return <div className={s.journey} data-demo="journey">
-    <header className={s.journeyBar}><span>One application, three decisions</span><span>Example workflow</span></header>
+    <header className={s.journeyBar}><span>From diagnosis to a better application</span><span>Example workflow</span></header>
     <div className={s.journeyGrid}>
       <h3 className={s.journeyBeforeTitle}>Traditional job search</h3><span aria-hidden="true"/><h3 className={s.journeyAfterTitle}>With Crafture</h3>
       {tiles.flatMap(({kind,before,beforeLabel,after,afterLabel},i)=>{

@@ -10,9 +10,9 @@ import s from './punch.module.css';
 const icons=['resume','find','target','up','connect','prep','clock','grid'];
 const nav=[['How It Works','#how-it-works'],['Products','#products'],['Reviews','#reviews'],['FAQ','#faq']];
 const steps=[
- ['Choose a role you can make a case for.','Review the job’s requirements and highlight the experience you can show.','Data Analyst · Key requirement · SQL reporting'],
- ['Show the work behind your skills.','Turn a vague resume bullet into a specific example of what you did and who it helped.','Before: “Worked on weekly reports.” After: “Automated weekly SQL reports so product managers could spot customer drop-offs.”'],
- ['Give the application a next step.','Use that same example in a short recruiter intro and set a date to follow up. If an interview is scheduled, use the job description to choose which examples to practice.','“Hi Alex, I’m interested in the Data Analyst role. I’ve automated weekly SQL reports for product teams and would love to learn how your team handles reporting.” · Draft · Follow up Friday'],
+ ['Find the stage where progress stops.','Career GPS uses your 90-day numbers to show where applications, recruiter screens, and interviews stop converting.','In this example, 25 recruiter screens didn’t turn into a technical round.'],
+ ['Check your skills against your work.','Compare your resume and LinkedIn with the skills U.S. jobs ask for. Find what’s listed without a supporting example.','Data Analyst example: SQL is listed, but the resume doesn’t show the weekly reporting project.'],
+ ['Rewrite one bullet around real evidence.','Use STAR to show the work and who it helped. Keep market keywords only if the experience supports them.','Before: “Worked on weekly reports.” After: “Automated weekly SQL reports so product managers could spot customer drop-offs.”'],
 ];
 const painLinks=['/product/career-gps','/product/career-gps','/product/career-gps','/product/networker','/product/networker','#faq','/product/networker','#how-it-works'];
 function Brand(){return <Link href="#top" className={s.brand} aria-label="Crafture home"><Image src="/assets/images/crafture-logo.png" alt="Crafture" width={136} height={43} priority /></Link>;}
@@ -50,9 +50,9 @@ export default function PunchHome(){
       </div></section>
 
       <section className={s.workflow} id="how-it-works" aria-labelledby="workflow-title"><div className={s.wrap}>
-        <div className={s.sectionHead}><p className={s.eyebrow}>02 / How it works</p><h2 id="workflow-title">See what changes in a single application.</h2><p>Start with a role you can make a case for. Use the same evidence in your resume, recruiter intro and interview prep.</p></div>
+        <div className={s.sectionHead}><p className={s.eyebrow}>02 / How it works</p><h2 id="workflow-title">See what changes when you know where you’re stuck.</h2><p>See the stage where progress stops, then make the next application stronger with experience you can show.</p></div>
         <div className={s.comparison} aria-label="Traditional job search compared with Crafture">{brief.comparison.map(({name,before,after},i)=><article key={name} className={s.compareRow}><h3><span>{String(i+1).padStart(2,'0')}</span>{name}</h3><div className={s.before}><span>Traditional job search</span><p>{before}</p></div><div className={s.after}><span>With Crafture</span><p>{after}</p></div></article>)}</div>
-        <div className={s.walk}><div><p className={s.eyebrow}>Walkthrough / Data Analyst</p><ol>
+        <div className={s.walk}><div><p className={s.eyebrow}>Walkthrough / Career GPS</p><ol>
           {steps.map(([name,tip,example])=><li key={name}><h3>{name}</h3><p>{tip}</p><details><summary>See the example text</summary><p>{example}</p></details></li>)}
         </ol></div><PunchMotion kind="journey"/></div>
       </div></section>

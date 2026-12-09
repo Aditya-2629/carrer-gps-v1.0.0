@@ -4,14 +4,15 @@ import dynamic from 'next/dynamic';
 import s from './punch.module.css';
 import Icon from './PunchIcon';
 import JourneyStage from './PunchJourney';
+import GpsReportScene from './GpsReportScene';
 const MotionPlayer = dynamic(() => import('./PunchPlayer'), { ssr:false });
 
 export const demo = {
-  hero: { title:'Job search workspace', tag:'Example workflow', frames:180, labels:['Target role','Priority fix','Next action'], values:['Software Engineer','Show the API work you did','Shortlist a backend role'] },
-  journey: { title:'One application, three decisions', tag:'Example workflow', frames:450, labels:['Choose a role','Show the work','Give it a next step'], values:['Data Analyst · SQL reporting','Automated weekly SQL reports so product managers could spot customer drop-offs.','Recruiter intro · Draft · Follow up Friday'] },
-  gps: { title:'Career GPS report', tag:'Example preview', frames:150, labels:['Inputs','Sample report','This week’s priority'], values:['Software Engineer · Resume + LinkedIn','Resume clarity · LinkedIn positioning','Show the API you built and why it mattered'] },
-  pain: { title:'Find where the search got stuck', tag:'Example workflow', frames:180, labels:['Role fit','Evidence','Follow-through'], values:['Compare the requirements','Find the experience you can show','Pick the next action'] },
-  proof: { title:'From job description to plan', tag:'Example report', frames:195, labels:['Job requirement','What the report finds','This week’s action'], values:['Inventory reconciliation','Stock-count experience is hard to spot','Add a concrete inventory example'] },
+  hero: { title:'Job search workspace', tag:'Example workflow', frames:180, labels:['90-day activity','Where it stalls','First move'], values:['6,000 applications · 25 screens · 0 technical rounds','Screening to technical rounds','Practice a focused 60-second intro'] },
+  journey: { title:'From diagnosis to a better application', tag:'Example workflow', frames:450, labels:['Find the bottleneck','Check the proof','Rewrite the bullet'], values:['Recruiter screens are not turning into technical rounds','Show where you used each skill','Automated weekly SQL reports so product managers could spot customer drop-offs.'] },
+  gps: { title:'Career GPS report', tag:'Example assessment', frames:216, labels:['Overview & Action Plan','Resume Lab','LinkedIn Studio'], values:['90-day funnel and priorities','Skill evidence and STAR rewrites','Headline and About suggestions'] },
+  pain: { title:'Find where the search got stuck', tag:'Example workflow', frames:180, labels:['Inputs','Diagnose','Prioritize'], values:['Resume, LinkedIn and 90-day activity','Find the stage that stops progressing','Get your first action and a 7-day plan'] },
+  proof: { title:'From job description to plan', tag:'Example report', frames:195, labels:['Software Engineer role','Compare against hiring demand','This week’s action'], values:['API troubleshooting','The resume lists debugging without a real example','Explain one issue you diagnosed and fixed'] },
   network: { title:'Outreach campaign', tag:'Example preview', frames:150, labels:['Audience · Product Manager role','Channels','Next action'], values:['Hiring managers and HR teams','LinkedIn and email outreach','Launch campaign'] }
 };
 
@@ -66,7 +67,7 @@ export default function PunchMotion({ kind }) {
   const w=mobile?380:570, h=kind==='journey'?(mobile?350:390):(mobile?305:330);
   return <div ref={host} className={s.motion} style={{'--stage-ratio':w+'/'+h}} data-motion={kind}>
     <div className={s.stage}>
-      {kind==='journey'?<JourneyStage/>:<MotionSurface kind={kind} focus={focus} />}
+      {kind==='journey'?<JourneyStage/>:kind==='gps'?<GpsReportScene/>:<MotionSurface kind={kind} focus={focus} />}
       {showPlayer&&<div className={s.animated} aria-hidden="true"><MotionPlayer key={run+'-'+w} kind={kind} frames={demo[kind].frames} width={w} height={h} /></div>}
       {!reduced&&<button type="button" className={s.stageTarget} onClick={activate} aria-label={`Play ${demo[kind].title} animation`} />}
     </div>

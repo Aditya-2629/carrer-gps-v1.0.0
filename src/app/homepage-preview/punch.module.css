@@ -259,3 +259,24 @@
 .product>p,.product[data-product=network]>p{color:#354f40}
 .pain :focus-visible,.products :focus-visible{outline-color:#17633a}
 
+.gpsReport{height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr);container-type:inline-size;background:#f4f8ef;color:#192d23;font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif}
+.gpsBar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#1b3226;color:#f4fcee;font-weight:820;border-bottom:1px solid #3d5a48;padding:2.5cqw 3cqw;font-size:clamp(.72rem,2.65cqw,1rem)}
+.gpsBar span:last-child{color:#cbe89d;font-size:clamp(.59rem,2cqw,.78rem);white-space:nowrap}
+.gpsTabs{display:grid;grid-template-columns:1.45fr .83fr 1fr;gap:.7cqw;background:#edf4e8;padding:1.5cqw 2.4cqw;border-bottom:1px solid #cbdcca}
+.gpsTabs span{display:flex;align-items:center;justify-content:center;text-align:center;padding:.75cqw .45cqw;color:#435b4a;font-size:clamp(.55rem,2.09cqw,.79rem);line-height:1.15;font-weight:750;border-radius:5px}
+.gpsTabs span[data-current=true]{background:#d5ecc2;color:#153c26}
+.gpsPane{display:grid;align-content:center;gap:1.45cqw;padding:1.65cqw 2.85cqw 2.5cqw;min-height:0}
+.gpsFunnel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1cqw}
+.gpsFunnel>div{display:grid;gap:.45cqw;border:1px solid #c9dcc5;border-radius:7px;background:#fff;padding:1.3cqw 1.55cqw}
+.gpsFunnel strong{font-size:clamp(1rem,4.9cqw,1.8rem);line-height:1.08}
+.gpsFunnel small,.gpsInsight small,.gpsDiff small{font-size:clamp(.58rem,2.13cqw,.79rem);line-height:1.15;font-weight:750;color:#426350;display:block}
+.gpsFunnel>div[data-blocked=true],.gpsInsight[data-blocked=true]{background:#fff0ec;border-color:#e9bcb1;color:#7b291e}
+.gpsFunnel>div[data-blocked=true] small,.gpsInsight[data-blocked=true] small{color:#7b291e}
+.gpsInsight{display:flex;align-items:center;gap:1.5cqw;padding:1.35cqw 1.55cqw;border-radius:7px;border:1px solid #c8ddc3;background:#fff;min-width:0;line-height:1.17}
+.gpsInsight svg{flex:none;width:3.2cqw;height:3.2cqw}
+.gpsInsight strong,.gpsDiff p{font-size:clamp(.68rem,2.65cqw,.96rem);line-height:1.24;display:block}
+.gpsInsight strong{margin-top:.42cqw}
+.gpsDiff{display:grid;gap:1cqw}
+.gpsDiff p{padding:1.1cqw 1.45cqw;background:#e6f3db;border-radius:5px}
+.gpsDiff p:first-child{background:#f0eee8}
+.gpsHint{font-size:clamp(.58rem,2.07cqw,.77rem);font-weight:650;line-height:1.24;color:#3c5a46}

@@ -3,6 +3,7 @@ import { Player } from '@remotion/player';
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from 'remotion';
 import { MotionSurface } from './PunchMotion';
 import JourneyStage from './PunchJourney';
+import GpsReportScene from './GpsReportScene';
 const starts={hero:[0,45,105],pain:[0,48,100],proof:[0,50,105],journey:[90,180,300],gps:[0,45,90],network:[0,45,105]};
 function Film({kind,frames}){
   const frame=useCurrentFrame(), points=starts[kind];
@@ -12,6 +13,12 @@ function Film({kind,frames}){
     const p=interpolate(frame,[points[i],points[i]+20],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.out(Easing.cubic)});
     return {transform:'translate3d('+((1-p)*18)+'px,0,0)',opacity:.38+p*.62};
   };
+  if(kind==='gps'){
+    const part=frame<70?0:frame<142?1:2;
+    const start=[0,70,142][part];
+    const enter=interpolate(frame,[start,start+14],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.out(Easing.cubic)});
+    return <AbsoluteFill><GpsReportScene part={part} enter={enter}/></AbsoluteFill>;
+  }
   if(kind==='journey'){
     const movement=points.map((start,i)=>interpolate(frame,[start,start+[45,60,45][i]],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.inOut(Easing.cubic)}));
     return <AbsoluteFill><JourneyStage movement={movement}/></AbsoluteFill>;

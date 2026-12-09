@@ -43,26 +43,26 @@ export const brief = {
   ],
   "comparison": [
     {
-      "name": "Which job do I apply to?",
-      "before": "Browse tabs and apply because the title looks right.",
-      "after": "Shortlist a Data Analyst role because it asks for SQL reporting experience you can show."
+      "name": "Where am I stuck?",
+      "before": "Count applications and guess what’s holding you back.",
+      "after": "Use the 90-day funnel to see which stage is stalling. In this example, screens aren’t turning into technical rounds."
     },
     {
-      "name": "What do I send?",
-      "before": "Send the same “Worked on weekly reports” bullet.",
-      "after": "Use Career GPS to see what to improve, then show the SQL reporting work and who it helped."
+      "name": "Which skills need proof?",
+      "before": "List SQL without showing where you used it.",
+      "after": "For a Data Analyst role, surface the real weekly SQL reporting project."
     },
     {
-      "name": "What happens after I apply?",
-      "before": "Leave the application in a spreadsheet and look up the recruiter again later.",
-      "after": "Use Crafture Network to draft a role-specific intro and set the next follow-up date."
+      "name": "What should I change?",
+      "before": "Keep the generic “Worked on weekly reports” bullet.",
+      "after": "Use a STAR rewrite to show what you automated and how it helped the product team."
     }
   ],
   "products": [
     {
       "name": "Career GPS",
       "lead": "Find what to fix first.",
-      "copy": "Review your resume and LinkedIn against 90+ live U.S. job descriptions. Get a report with gaps to address and a seven-day plan for what to fix first.",
+      "copy": "Use your resume, LinkedIn, and 90-day numbers to find where your search stalls. See which skills need evidence and what to fix first with Resume Lab and your action plan.",
       "preview": "A sample report with “Resume clarity,” “LinkedIn positioning” and “This week’s priorities.”",
       "link": "/product/career-gps"
     },
