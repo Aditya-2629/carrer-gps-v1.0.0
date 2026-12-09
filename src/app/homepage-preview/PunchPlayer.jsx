@@ -4,9 +4,15 @@ import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from 'remotion';
 import { MotionSurface } from './PunchMotion';
 import JourneyStage from './PunchJourney';
 import GpsReportScene from './GpsReportScene';
+import CompareAtAGlance from './CompareAtAGlance';
 const starts={hero:[0,45,105],pain:[0,48,100],proof:[0,50,105],journey:[90,180,300],gps:[0,45,90],network:[0,45,105]};
 function Film({kind,frames}){
-  const frame=useCurrentFrame(), points=starts[kind];
+  const frame=useCurrentFrame();
+  if(kind==='compare'){
+    const motion=[12,74,136].map(start=>interpolate(frame,[start,start+16,start+36,start+56],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.inOut(Easing.cubic)}));
+    return <AbsoluteFill><CompareAtAGlance motion={motion}/></AbsoluteFill>;
+  }
+  const points=starts[kind];
   const progress=interpolate(frame,[0,points[2]+20],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.out(Easing.quad)});
   const active=frame>frames-32?-1:frame>=points[2]?2:frame>=points[1]?1:frame>=points[0]?0:-1;
   const visualStyle=i=>{

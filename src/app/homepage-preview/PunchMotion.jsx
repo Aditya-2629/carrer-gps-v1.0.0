@@ -5,9 +5,11 @@ import s from './punch.module.css';
 import Icon from './PunchIcon';
 import JourneyStage from './PunchJourney';
 import GpsReportScene from './GpsReportScene';
+import CompareAtAGlance from './CompareAtAGlance';
 const MotionPlayer = dynamic(() => import('./PunchPlayer'), { ssr:false });
 
 export const demo = {
+  compare: {title:'Career GPS comparison',frames:218},
   hero: { title:'Job search workspace', tag:'Example workflow', frames:180, labels:['90-day activity','Where it stalls','First move'], values:['6,000 applications · 25 screens · 0 technical rounds','Screening to technical rounds','Practice a focused 60-second intro'] },
   journey: { title:'From diagnosis to a better application', tag:'Example workflow', frames:450, labels:['Find the bottleneck','Check the proof','Rewrite the bullet'], values:['Recruiter screens are not turning into technical rounds','Show where you used each skill','Automated weekly SQL reports so product managers could spot customer drop-offs.'] },
   gps: { title:'Career GPS report', tag:'Example assessment', frames:216, labels:['Overview & Action Plan','Resume Lab','LinkedIn Studio'], values:['90-day funnel and priorities','Skill evidence and STAR rewrites','Headline and About suggestions'] },
@@ -64,10 +66,10 @@ export default function PunchMotion({ kind }) {
     setRun(v=>v+1);
   };
   const showPlayer=run>0&&inView&&!reduced&&focus===-1;
-  const w=mobile?380:570, h=kind==='journey'?(mobile?350:390):(mobile?305:330);
+  const w=kind==='compare'?(mobile?380:1040):(mobile?380:570), h=kind==='compare'?(mobile?378:250):kind==='journey'?(mobile?350:390):(mobile?305:330);
   return <div ref={host} className={s.motion} style={{'--stage-ratio':w+'/'+h}} data-motion={kind}>
     <div className={s.stage}>
-      {kind==='journey'?<JourneyStage/>:kind==='gps'?<GpsReportScene/>:<MotionSurface kind={kind} focus={focus} />}
+      {kind==='compare'?<CompareAtAGlance/>:kind==='journey'?<JourneyStage/>:kind==='gps'?<GpsReportScene/>:<MotionSurface kind={kind} focus={focus} />}
       {showPlayer&&<div className={s.animated} aria-hidden="true"><MotionPlayer key={run+'-'+w} kind={kind} frames={demo[kind].frames} width={w} height={h} /></div>}
       {!reduced&&<button type="button" className={s.stageTarget} onClick={activate} aria-label={`Play ${demo[kind].title} animation`} />}
     </div>

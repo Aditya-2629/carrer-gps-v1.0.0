@@ -51,7 +51,7 @@ export default function PunchHome(){
 
       <section className={s.workflow} id="how-it-works" aria-labelledby="workflow-title"><div className={s.wrap}>
         <div className={s.sectionHead}><p className={s.eyebrow}>02 / How it works</p><h2 id="workflow-title">See what changes when you know where you’re stuck.</h2><p>See the stage where progress stops, then make the next application stronger with experience you can show.</p></div>
-        <div className={s.comparison} aria-label="Traditional job search compared with Crafture">{brief.comparison.map(({name,before,after},i)=><article key={name} className={s.compareRow}><h3><span>{String(i+1).padStart(2,'0')}</span>{name}</h3><div className={s.before}><span>Traditional job search</span><p>{before}</p></div><div className={s.after}><span>With Crafture</span><p>{after}</p></div></article>)}</div>
+        <PunchMotion kind="compare" />
         <div className={s.walk}><div><p className={s.eyebrow}>Walkthrough / Career GPS</p><ol>
           {steps.map(([name,tip,example])=><li key={name}><h3>{name}</h3><p>{tip}</p><details><summary>See the example text</summary><p>{example}</p></details></li>)}
         </ol></div><PunchMotion kind="journey"/></div>
