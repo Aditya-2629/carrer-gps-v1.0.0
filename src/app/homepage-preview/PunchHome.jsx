@@ -2,6 +2,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import IntroShell from './IntroShell';
 import PunchMotion from './PunchMotion';
+import CraftureStory from './CraftureStory';
+import story from './crafture-story.module.css';
 import PunchReviewCarousel from './PunchReviewCarousel';
 import PunchSocials from './PunchSocials';
 import social from './social-footer.module.css';
@@ -32,10 +34,10 @@ export default function PunchHome(){
       <section className={s.hero} id="hero" aria-labelledby="hero-title"><div className={s.wrap}>
         <div className={s.heroGrid}><div className={s.heroCopy}>
           <p className={s.eyebrow}><span aria-hidden="true"/> U.S. Job Search Platform</p>
-          <h1 id="hero-title">Run your U.S. job search <em>in one place.</em></h1>
-          <p className={s.lead}>Find roles that fit your experience, see what to improve in your resume and LinkedIn, and manage recruiter outreach and follow-ups.</p>
+          <h1 id="hero-title">A clearer U.S. job search. <em>From role to outreach.</em></h1>
+          <p className={s.lead}>Find roles worth applying to, see what to fix, and reach the right hiring teams. Built from real U.S. recruiting experience.</p>
           <div className={s.actions}><Link className={s.primary} href="#products">Explore Products <Icon type="up"/></Link><Link className={s.secondary} href="#how-it-works">See How It Works <Icon type="down"/></Link></div>
-        </div><div className={s.heroVisual}><PunchMotion kind="hero"/></div></div>
+        </div><div className={s.heroVisual}><CraftureStory/></div></div>
         <div className={s.proof} aria-label="Crafture experience">
           <div><strong>8+</strong><span>years in U.S. recruiting and staffing</span></div>
           <div><strong>3,000+</strong><span>candidates placed across domains</span></div>
@@ -73,7 +75,7 @@ export default function PunchHome(){
       <section className={s.why} aria-labelledby="why-title"><div className={s.wrap}>
         <div className={s.sectionHead}><p className={s.eyebrow}>04 / Why Crafture</p><h2 id="why-title">Built around how U.S. recruiters hire.</h2></div>
         <div className={s.whyGrid}>{brief.why.map(({name,lead,copy},i)=><article key={name}><span className={s.whyIcon} aria-hidden="true">{<Icon type={['resume','right','spark'][i]}/>}</span><h3>{lead}</h3><p>{copy}</p></article>)}</div>
-        <div className={s.signal}><div><p className={s.eyebrow}>Example report</p><h3>What a report recommendation looks like.</h3></div><PunchMotion kind="proof"/></div>
+        <div className={s.signal}><div><p className={s.eyebrow}>Example report</p><h3>What a report recommendation looks like.</h3></div><figure className={story.reportVisual} aria-label="Sample Career GPS report"><figcaption><Icon type="resume"/> Career GPS · Sample report</figcaption><div><small>JOB REQUIREMENT</small><b>API troubleshooting</b></div><div><small>RESUME FINDING</small><b>Debugging listed without an example</b></div><div><small>THIS WEEK’S ACTION</small><b>Show one issue you diagnosed and fixed.</b></div></figure></div>
         <PunchReviewCarousel/>
       </div></section>
 

@@ -1,116 +1,87 @@
-import Link from 'next/link';
-import StorySequence from './StorySequence';
-import story from './crafture-story.module.css';
-import presentation from './preview.module.css';
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import Icon from './PunchIcon';
+import s from './crafture-story.module.css';
 
-const approach = [
-  {
-    label: 'Your experience',
-    title: <>You’ve <mark>checked stock counts</mark> in a warehouse</>,
-    evidence: 'Use work you can point to as your starting point.',
-    guidance: 'Pick a role, compare its responsibilities with your experience, and note where replies stop.',
-  },
-  {
-    label: 'Compare the work',
-    title: <>Two jobs say <mark>Operations Coordinator</mark></>,
-    evidence: 'One tracks stock discrepancies. The other schedules field crews.',
-    guidance: 'A familiar title can hide a different job. Compare the work each posting actually asks for.',
-  },
-  {
-    label: 'Choose your next move',
-    title: <>Start with the <mark>inventory-focused role</mark></>,
-    evidence: 'Your stock-count experience gives you something specific to show.',
-    guidance: 'If the work fits but your experience is hard to spot, surface it. If replies stall in outreach, try a more specific message.',
-  },
+const scenes=[
+ {name:'Find your next move',short:'Pick a role',from:0},
+ {name:'Make the application stronger',short:'Improve your application',from:4.5},
+ {name:'Reach the right people',short:'Reach hiring teams',from:10},
+ {name:'Two tools, one clearer plan',short:'Explore the tools',from:15},
 ];
+const avatar=(n)=> <i className={s.avatar} data-portrait={n} aria-hidden="true"/>;
+function Scenes({index}){
+ if(index===0)return <div className={s.scene}>
+  <div className={s.card}><small>EXAMPLE TARGET ROLE</small><strong>Data Analyst</strong><p>U.S. · SQL · Analytics</p></div>
+  <div className={s.card+' '+s.accent}><Icon type="target"/><strong>Start with a role you can back up.</strong><p>Compare what it asks for with what you’ve done.</p></div>
+ </div>;
+ if(index===1)return <div className={s.scene}>
+  <div className={s.card}><small>CAREER GPS · SAMPLE FINDING</small><strong>Recruiter screens → technical rounds</strong><p>This is where the search stalled.</p></div>
+  <div className={s.card+' '+s.accent}><small>WHAT TO FIX NEXT</small><strong>Show where you used SQL.</strong><p>Add a bullet about a real reporting project.</p></div>
+ </div>;
+ if(index===2)return <div className={s.scene}>
+  <div className={s.card}><small>CRAFTURE NETWORK · SAMPLE CAMPAIGN</small><div className={s.people}>{avatar(1)}{avatar(2)}{avatar(3)}<strong>Hiring managers &amp; HR</strong></div><p>LinkedIn + email outreach</p></div>
+  <div className={s.card+' '+s.accent}><small>DRAFT INTRO</small><strong className={s.typed}>I built SQL reports for product teams.</strong><p>Use the same real example in your outreach.</p></div>
+ </div>;
+ return <div className={s.scene+' '+s.products}>
+  <div className={s.card}><Icon type="target"/><small>CAREER GPS</small><strong>Know what to fix.</strong><p>Resume, LinkedIn and your job-search plan.</p></div>
+  <div className={s.card+' '+s.accent}><Icon type="connect"/><small>CRAFTURE NETWORK</small><strong>Know who to reach.</strong><p>LinkedIn and email campaigns for hiring teams.</p></div>
+ </div>;
+}
 
-const application = [
-  {
-    label: 'Job posting',
-    title: 'Choose a role that fits',
-    evidence: <>Support Specialist · <mark>Triage incoming support tickets</mark>.</>,
-    guidance: 'Compare responsibilities with projects you’ve done. Similar titles can mean different work, so narrow your search if the responsibilities don’t fit.',
-  },
-  {
-    label: 'Resume and LinkedIn',
-    title: 'Show the same work in both places',
-    evidence: <>“<mark>Triaged customer support tickets</mark> and routed urgent issues.”</>,
-    guidance: 'Feature the relevant project or responsibility near the top of both, so a recruiter can see the connection quickly.',
-  },
-  {
-    label: 'Recruiter outreach',
-    title: 'Give the message a reason',
-    evidence: <>“Hi Jordan, I saw your Support Specialist opening. I’ve <mark>triaged support tickets</mark> and would love to learn how your team handles urgent requests.”</>,
-    guidance: 'Name the role or team, explain why you’re reaching out, and mention one relevant thing you’ve done.',
-  },
-];
-
-const audiences = [
-  ['First professional role in the U.S.', 'Use coursework, projects, or internships to show what you can do.'],
-  ['Changing roles or specialties', 'Identify the work and skills you can bring into a new role.'],
-  ['Returning to work after a break', 'Bring the experience most relevant to your next role into view.'],
-  ['Factoring in work authorization', 'Focus your search on roles that fit your work authorization needs.'],
-];
-
-export default function CraftureStory() {
-  return (
-    <>
-      <section className={story.audience} aria-labelledby="crafture-audience">
-        <div className={story.wrap}>
-          <header className={story.lead}>
-            <h2 id="crafture-audience">Who it’s for</h2>
-            <p>Crafture is for people looking for work in the U.S. Start with the experience you have today, whether you’re applying for your first professional role or changing direction after years in the workforce.</p>
-          </header>
-          <ul className={story.audienceList} role="list">
-            {audiences.map(([title, guidance]) => (
-              <li key={title} className={story.audienceCard}>
-                <h3>{title}</h3>
-                <p className={story.guidance}>{guidance}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-      <section id="why" className={story.section} aria-labelledby="crafture-approach">
-        <div className={story.wrap}>
-          <header className={story.lead}>
-            <p className={story.label}>WHY CRAFTURE</p>
-            <h2 id="crafture-approach">Start with work that fits <span className={presentation.displayAccent}>your experience.</span></h2>
-            <p>When applications go quiet, check whether the roles fit your experience and where you stop hearing back. Crafture helps you decide where to focus first, from the roles you target to how you show your skills and reach out.</p>
-          </header>
-          <StorySequence label="Role selection example">
-            {approach.map(({ label, title, evidence, guidance }) => (
-              <article key={label} className={story.beat}>
-                <p className={story.beatLabel}>{label}</p>
-                <div className={story.sample}>
-                  <h3>{title}</h3>
-                  <p>{evidence}</p>
-                </div>
-                <p className={story.guidance}>{guidance}</p>
-              </article>
-            ))}
-          </StorySequence>
-          <div className={story.trust}>
-            <p>Crafture was built by people who’ve worked with job seekers and hiring teams.</p>
-            <Link className={story.textLink} href="/about">About Crafture <span aria-hidden="true">→</span></Link>
-          </div>
-        </div>
-      </section>
-      <section className={story.practical} aria-labelledby="crafture-practical">
-        <div className={story.wrap}>
-          <h2 id="crafture-practical">Make your next application more specific.</h2>
-          <StorySequence label="Application walkthrough" interval={4200}>
-            {application.map(({ label, title, evidence, guidance }) => (
-              <article key={label} className={story.beat}>
-                <p className={story.beatLabel}>{label}</p>
-                <h3>{title}</h3>
-                <blockquote className={story.sample}>{evidence}</blockquote>
-                <p className={story.guidance}>{guidance}</p>
-              </article>
-            ))}
-          </StorySequence>
-        </div>
-      </section>
-    </>
-  );
+export default function CraftureStory(){
+  const box=useRef(null);
+  const [reduced,setReduced]=useState(true);
+  const [visible,setVisible]=useState(false);
+  const [paused,setPaused]=useState(false);
+  const [scene,setScene]=useState(0);
+  const elapsed=useRef(0);
+  const currentScene=useRef(0);
+  useEffect(()=>{
+    const query=matchMedia('(prefers-reduced-motion: reduce)');
+    const sync=()=>setReduced(query.matches);sync();
+    query.addEventListener('change',sync);
+    const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting),{threshold:.25});
+    if(box.current)observer.observe(box.current);
+    return()=>{query.removeEventListener('change',sync);observer.disconnect();};
+  },[]);
+  useEffect(()=>{
+    if(reduced||!visible||paused)return;
+    let frame,previous=performance.now();
+    const tick=(now)=>{
+      if(!document.hidden&&!document.querySelector('[data-crafture-intro]')){
+        elapsed.current=(elapsed.current+Math.min(Math.max(now-previous,0),80))%20000;
+        const step=elapsed.current/1000;
+        const index=step>=15?3:step>=10?2:step>=4.5?1:0;
+        if(currentScene.current!==index){currentScene.current=index;setScene(index);}
+        box.current?.style.setProperty('--story-progress',(elapsed.current/20000).toFixed(4));
+      }
+      previous=now;frame=requestAnimationFrame(tick);
+    };
+    frame=requestAnimationFrame(tick);
+    return()=>cancelAnimationFrame(frame);
+  },[reduced,visible,paused]);
+  const pointer=(event)=>{
+    if(reduced||event.pointerType!=='mouse')return;
+    const rect=event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty('--spot-x',((event.clientX-rect.left)/rect.width*100).toFixed(1)+'%');
+    event.currentTarget.style.setProperty('--spot-y',((event.clientY-rect.top)/rect.height*100).toFixed(1)+'%');
+  };
+  return <div ref={box} className={s.frame} data-crafture-story={reduced?'static':scene} aria-label="Crafture workspace example" onPointerMove={pointer}>
+   <div className={s.chrome}><span className={s.dots} aria-hidden="true"><i/><i/><i/></span><b>Crafture Workspace</b><span className={s.sample}>Sample</span></div>
+   {!reduced&&<div className={s.canvas} aria-hidden="true">
+    <div className={s.kicker}>{avatar(0)}<span>One U.S. job search</span><span>{String(scene+1).padStart(2,'0')} / 04</span></div>
+    <div key={scene} className={paused?s.still:s.phase} data-beat={scene}>
+      <strong className={s.caption}>{scenes[scene].name}</strong>
+      <Scenes index={scene}/>
+      <svg className={s.cursor} viewBox="0 0 28 32" width="28" height="32"><path d="M3 2l21 16-10 1-4 9z" fill="#c5f766" stroke="#153924" strokeWidth="2" strokeLinejoin="round"/></svg>
+    </div>
+   </div>}
+   <ol className={reduced?s.static:s.semantic}>
+    <li><b>Find the right role.</b> Compare the requirements with your experience.</li>
+    <li><b>Improve your application.</b> Career GPS shows where your search stalls and what to fix.</li>
+    <li><b>Reach hiring teams.</b> Create LinkedIn and email campaigns with Crafture Network.</li>
+   </ol>
+   {!reduced&&<div className={s.bottom}><span>{scenes[scene].short}</span><div aria-hidden="true"><i/></div><button type="button" onClick={()=>setPaused(v=>!v)} aria-label={paused?'Resume demo motion':'Pause demo motion'} title={paused?'Resume demo motion':'Pause demo motion'} className={paused?s.pauseActive:s.pauseControl}>{paused?'Resume':'Pause'}</button></div>}
+  </div>;
 }
