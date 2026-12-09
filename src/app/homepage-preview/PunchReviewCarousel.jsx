@@ -46,17 +46,17 @@ export default function PunchReviewCarousel(){
     onFocusCapture={()=>setFocus(true)}
     onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocus(false);}}>
     <div className={s.reviewHead}>
-      <div><p className={s.eyebrow}>Google reviews</p><h3 id="reviews-title">What job seekers say about Crafture.</h3></div>
+      <div><p className={s.eyebrow}>Google reviews</p><h3 id="reviews-title">What job seekers say about Crafture.</h3><p className={s.reviewImageNote}>Illustrated avatars, not reviewer photos.</p></div>
       <div className={s.reviewArrows}>
         <button type="button" aria-label="Previous reviews" onClick={()=>go(current.current-1)}><Icon type="right"/></button>
         <button type="button" aria-label="Next reviews" onClick={()=>go(current.current+1)}><Icon type="right"/></button>
       </div>
     </div>
     <div className={s.reviewTrack} ref={track} onScroll={syncScroll} onPointerDown={()=>{quietUntil.current=Date.now()+8500;}}>
-      {brief.reviews.map(({quote,name,initials,stars})=><figure className={s.reviewCard} key={name}>
+      {brief.reviews.map(({quote,name,initials,stars},i)=><figure className={s.reviewCard} key={name}>
         <div className={s.reviewStars} aria-label={stars+' out of 5 stars'}>{Array.from({length:stars},(_,i)=><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" key={i}><path fill="currentColor" d="m10 1.6 2.45 4.97 5.49.8-3.97 3.87.94 5.47L10 14.13l-4.91 2.58.94-5.47-3.97-3.87 5.49-.8z"/></svg>)}</div>
         <blockquote>{quote}</blockquote>
-        <figcaption><span className={s.reviewAuthor}><span aria-hidden="true">{initials}</span>{name}</span></figcaption>
+        <figcaption><span className={s.reviewAuthor}><span className={s.reviewAvatar} aria-hidden="true" style={{backgroundPosition:(i%3)*50+"% "+Math.floor(i/3)*100+"%"}}>{initials}</span>{name}</span></figcaption>
       </figure>)}
     </div>
     <div className={s.reviewDots} aria-label="Carousel positions">

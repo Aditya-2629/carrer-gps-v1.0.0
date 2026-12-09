@@ -238,3 +238,22 @@
 .reviewDots button::before{content:'';width:7px;height:7px;border-radius:50%;background:#93a78e}
 .reviewDots button[aria-current=true]::before{width:16px;border-radius:4px;background:#255c38}
 @media(max-width:720px){.reviewTrack{grid-auto-columns:100%;gap:9px}.reviewArrows button{width:36px;height:36px}}
+
+.reviewAuthor .reviewAvatar{width:38px;height:38px;min-width:38px;flex:0 0 38px;font-size:0;border-radius:50%;padding:0;background-image:url('/assets/images/review-illustrations.webp');background-size:300% 200%;background-repeat:no-repeat;border:1px solid #cad9bc}
+
+/* Light landing sections; keep the in-product screens dark for contrast. */
+.pain{background:#eaf2e2;color:var(--ink);border-block:1px solid #d8e4d0}
+.pain .eyebrow,.products .eyebrow{color:#356543}
+.pain .sectionHead>p:last-child{color:#405447}
+.painCard{background:#fcfdf7;border-color:#cbdcc8;box-shadow:0 1px 0 #bed4bb50}
+.painCard:hover{background:#f6f9ee;border-color:#8fae91}
+.painMark span:last-child{color:#53705b}
+.painCard p{color:#405649}
+.signal[data-tone=dark]{background:#dcead8;border-color:#c1d5bc}
+.products{background:#f6f8ee;color:var(--ink);border-block:1px solid #dce5d8}
+.product{background:#edf4e7;border-color:#c5d6c1}
+.product[data-product=network]{background:#e6f4ed;border-color:#b9d7c8}
+.product>p,.product[data-product=network]>p{color:#354f40}
+.pain :focus-visible,.products :focus-visible{outline-color:#17633a}
+
+.reviewHead .reviewImageNote{font-size:.78rem;color:#506354;margin-top:.4rem;line-height:1.35}
