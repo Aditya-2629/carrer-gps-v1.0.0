@@ -7,7 +7,7 @@ import BrandMotion from './BrandMotion';
 import SearchComparison from './SearchComparison';
 import PainBento from './PainBento';
 import NavInteractions from './NavInteractions';
-import CraftureStory from './CraftureStory';
+import CraftureStory, { JobSearchGuide } from './CraftureStory';
 import ProductDemo from './ProductDemo';
 import CommunityReviews from './CommunityReviews';
 import FaqHover from './FaqHover';
@@ -83,7 +83,7 @@ export default function CraftureHome() {
                 <div className={styles.productCopy}>
                   <Image className={styles.productLogo} src="/assets/images/crafture-gps-logo.jpg" alt="" width={52} height={52} />
                   <h3>Career GPS</h3>
-                  <p>Figure out what to fix first. See how your resume and LinkedIn profile line up with the roles you want, then get a plan for where to start.</p>
+                  <p>See what your résumé and LinkedIn are missing for the roles you want.</p>
                   <Link href={products.gps} className={styles.cardAction}>Explore Career GPS</Link>
                 </div>
                 <ProductDemo product="gps" />
@@ -92,7 +92,7 @@ export default function CraftureHome() {
                 <div className={styles.productCopy}>
                   <Image className={styles.productLogo} src="/assets/images/crafture-network-logo.jpg" alt="" width={44} height={44} />
                   <h3>Networker</h3>
-                  <p>Build a LinkedIn outreach campaign for hiring managers and HR teams. Choose your contacts, add your message, and launch the campaign to send it.</p>
+                  <p>Send LinkedIn outreach to the hiring managers and HR contacts you choose.</p>
                   <Link id="networker" href={products.network} className={styles.cardAction}>Explore Networker</Link>
                 </div>
                 <ProductDemo product="network" />
@@ -102,7 +102,6 @@ export default function CraftureHome() {
         </section>
 
         <CraftureStory />
-        <PainBento />
 
         <section id="pricing" className={styles.reportOffer} aria-labelledby="free-report-heading">
           <div className={styles.wrap}>
@@ -132,6 +131,8 @@ export default function CraftureHome() {
             </FaqHover>
           </div>
         </section>
+
+        <JobSearchGuide><PainBento /></JobSearchGuide>
 
         <section className={styles.final}><div className={styles.wrap}><h2>Find your next step with Crafture.</h2><div className={styles.actions}><Link className={styles.primary} href="#products">Explore the tools</Link><Link className={styles.secondary} href="#pricing">See the free report offer</Link></div></div></section>
       </main>

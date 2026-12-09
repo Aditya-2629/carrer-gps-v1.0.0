@@ -28,21 +28,47 @@ const demos = {
   },
 };
 
-function DemoPanel({ demo, index, opacity = 1, offset = 0 }) {
-  const step = demo.steps[index];
+function EvidenceVisual({ demo, index, progress }){
+  if(demo.name==='Career GPS'){
+    if(index===0) return <div className={styles.columns}>
+      <div><small>ROLE ASKS FOR</small><strong>SQL reporting</strong><span className={styles.badge}>Data Analyst</span></div>
+      <div style={{borderColor:progress>.5?'#ba8d7f':undefined}}><small>RÉSUMÉ SHOWS</small><strong>SQL listed</strong><span className={styles.warn}>Project hard to find</span></div>
+    </div>;
+    if(index===1) return <div className={styles.stack}>
+      <small>RECOMMENDED FIX</small>
+      <div className={styles.lift} style={{transform:'translateY('+(16*(1-progress))+'px)'}}>↑ Move your SQL project up</div>
+      <div className={styles.shortLine}/><div className={styles.shortLine}/>
+    </div>;
+    return <div className={styles.stack}>
+      <small>RÉSUMÉ BULLET</small>
+      <span className={styles.oldBullet}>Helped with sales reports.</span>
+      <strong className={styles.newBullet} style={{opacity:.5+.5*progress}}>Used SQL to automate weekly sales reporting.</strong>
+    </div>;
+  }
+  if(index===0) return <div className={styles.stack}>
+    <small>CAMPAIGN NAME</small><strong className={styles.field}>Inventory Analyst outreach</strong><span className={styles.badge}>LinkedIn campaign</span>
+  </div>;
+  if(index===1) return <div className={styles.stack}>
+    <small>SELECTED CONTACTS</small>
+    <div className={styles.contact} style={{transform:'translateX('+(8*(1-progress))+'px)'}}><span>✓</span> Hiring managers</div>
+    <div className={styles.contact} style={{opacity:.6+.4*progress}}><span>✓</span> HR contacts</div>
+  </div>;
+  return <div className={styles.stack}>
+    <small>SAMPLE OUTREACH</small>
+    <strong className={styles.lift} style={{transform:'translateX('+(12*(1-progress))+'px)'}}>↗ Campaign launched</strong>
+    <span className={styles.badge}>To selected contacts</span>
+  </div>;
+}
+
+function DemoPanel({demo,index,progress=1}){
+  const step=demo.steps[index];
   return (
     <div className={styles.canvas} data-stage={step.tab}>
-      <div className={styles.toolbar}>
-        <span>{demo.label}</span><span>{index + 1} / {demo.steps.length}</span>
-      </div>
+      <div className={styles.toolbar}><span>{demo.label}</span><span>{index+1} / {demo.steps.length}</span></div>
       <div className={styles.tabs}>
-        {demo.steps.map(({ tab }, i) => <span key={tab} data-current={index === i}>{tab}</span>)}
+        {demo.steps.map(({tab},i)=><span key={tab} data-current={index===i}>{tab}</span>)}
       </div>
-      <div className={styles.evidence} style={{ opacity, translate: '0 ' + offset + 'px' }}>
-        <strong>{step.title}</strong>
-        {step.before && <p className={styles.before}>{step.before}</p>}
-        <p>{step.copy}</p>
-      </div>
+      <div className={styles.evidence}><EvidenceVisual demo={demo} index={index} progress={progress}/></div>
     </div>
   );
 }
@@ -52,11 +78,11 @@ function DemoScene({ demo }) {
   const { fps } = useVideoConfig();
   const stepFrames = demo.seconds * fps;
   const index = Math.floor(frame / stepFrames);
-  const progress = interpolate(frame % stepFrames, [0, 10], [0, 1], {
+  const progress = interpolate(frame % stepFrames, [4, 31], [0, 1], {
     extrapolateRight: 'clamp',
   });
 
-  return <DemoPanel demo={demo} index={index} opacity={.55 + .45 * progress} offset={7 * (1 - progress)} />;
+  return <DemoPanel demo={demo} index={index} progress={progress} />;
 }
 
 export default function ProductDemo({ product }) {
@@ -131,7 +157,7 @@ export default function ProductDemo({ product }) {
             }}>{tab}</button>
         ))}
       </div>}
-      {showPlayer && (
+      {(
         <figcaption className={styles.transcript}>
           {demo.steps.map(({ title, before, copy }) => <p key={title}>{title}. {before && before + ' '}{copy}</p>)}
         </figcaption>

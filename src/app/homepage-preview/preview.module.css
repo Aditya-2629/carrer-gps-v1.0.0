@@ -264,3 +264,11 @@
   .productPair{grid-template-columns:1fr;gap:.6rem}
   .gpsFeature,.networkFeature{border-radius:.75rem}
 }
+
+/* Typography pass: keep display contrast, let sentences breathe. */
+.site{line-height:1.63}
+.site :is(h2,h3){letter-spacing:-.037em}
+.networkFeature .productCopy p,.gpsFeature .productCopy p{font-size:1rem;line-height:1.58;max-width:44ch;color:#334b40}
+.site .hero .lead{color:#334b40;line-height:1.56}
+.site :is(.cardAction,.textLink){text-underline-offset:.22em}
+@media(max-width:700px){.site h2{font-size:clamp(1.7rem,8vw,2.55rem);line-height:1.09}.site .productCopy h3{font-size:1.45rem}.site .hero .lead{font-size:1rem}}

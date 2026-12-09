@@ -66,17 +66,15 @@ export default function CraftureStory() {
         <div className={story.wrap}>
           <header className={story.lead}>
             <h2 id="crafture-audience">Who it’s for</h2>
-            <p>Start with the experience you have, wherever you are in your U.S. job search.</p>
           </header>
           <AudienceReveal>
-            {audiences.map(([title, guidance],index) => (
+            {audiences.map(([title],index) => (
               <li key={title} className={story.audienceCard}>
                 <h3 className={story.audienceHeading}>{title}</h3>
                 <div className={story.audienceBody}>
                   <div className={story.audienceArt}><AudienceArt variant={index}/></div>
                   <div>
                     <p className={story.audiencePrompt}>{['Show a project','Land your first U.S. role','Show what you’ve done at work'][index]}</p>
-                    <p className={story.guidance}>{guidance}</p>
                   </div>
                 </div>
               </li>
@@ -84,7 +82,30 @@ export default function CraftureStory() {
           </AudienceReveal>
         </div>
       </section>
-      <section id="why" className={story.section} aria-labelledby="crafture-approach">
+      <section id="why" className={story.credibility} aria-labelledby="why-crafture">
+        <div className={story.wrap}>
+          <p className={story.focusEyebrow}>WHY CRAFTURE</p>
+          <h2 id="why-crafture">Built around the way people look for work.</h2>
+          <p>Crafture was built by people who’ve worked with job seekers and hiring teams.</p>
+          <Link className={story.textLink} href="/about">About Crafture <span aria-hidden="true">→</span></Link>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function JobSearchGuide({children}){
+  return (
+    <section id="job-search-guide" className={story.guide} aria-labelledby="guide-title">
+      <div className={story.wrap}>
+        <p className={story.focusEyebrow}>GO DEEPER</p>
+        <h2 id="guide-title">Job search guide</h2>
+        <details className={story.detailPanel}>
+          <summary>Read tips and examples <span aria-hidden="true">+</span></summary>
+          <ul className={story.audienceNotes} role="list" aria-label="Tips by career stage">
+            {audiences.map(([title,guidance])=><li key={title}><strong>{title}:</strong> {guidance}</li>)}
+          </ul>
+      <section className={story.section} aria-labelledby="crafture-approach">
         <div className={story.wrap}>
           <header className={story.lead}>
             <p className={story.label}>WHY CRAFTURE</p>
@@ -102,12 +123,9 @@ export default function CraftureStory() {
               {approach.map(({label,title,evidence,guidance})=><li key={label}><strong>{title}</strong><p>{evidence} {guidance}</p></li>)}
             </ol>
           </details>
-          <div className={story.trust}>
-            <p>Crafture was built by people who’ve worked with job seekers and hiring teams.</p>
-            <Link className={story.textLink} href="/about">About Crafture <span aria-hidden="true">→</span></Link>
-          </div>
         </div>
       </section>
+
       <section className={story.practical} aria-labelledby="crafture-practical">
         <div className={story.wrap}>
           <h2 id="crafture-practical">Make your next application more specific.</h2>
@@ -126,6 +144,9 @@ export default function CraftureStory() {
           </details>
         </div>
       </section>
-    </>
+          {children}
+        </details>
+      </div>
+    </section>
   );
 }
