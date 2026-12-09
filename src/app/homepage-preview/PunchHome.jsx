@@ -10,6 +10,7 @@ import PunchSocials from './PunchSocials';
 import social from './social-footer.module.css';
 import { PunchMobileMenu, PrepLink } from './PunchInteractions';
 import Icon from './PunchIcon';
+import ProofCountUp from './ProofCountUp';
 import { brief } from './punch-copy';
 import s from './punch.module.css';
 
@@ -39,11 +40,7 @@ export default function PunchHome(){
           <p className={s.lead}>Find roles worth applying to, see what to fix, and reach the right hiring teams. Built from real U.S. recruiting experience.</p>
           <div className={s.actions}><Link className={s.primary} href="#products">Explore Products <Icon type="up"/></Link><Link className={s.secondary} href="#how-it-works">See How It Works <Icon type="down"/></Link></div>
         </div><div className={s.heroVisual}><CraftureStory/></div></div>
-        <div className={s.proof} aria-label="Crafture experience">
-          <div><strong>8+</strong><span>years in U.S. recruiting and staffing</span></div>
-          <div><strong>3,000+</strong><span>candidates placed across domains</span></div>
-          <div><strong>90+</strong><span>live U.S. job descriptions analyzed by Career GPS</span></div>
-        </div>
+        <ProofCountUp />
       </div></section>
 
       <section className={s.pain} aria-labelledby="pain-title"><div className={s.wrap}>

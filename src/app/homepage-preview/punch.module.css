@@ -447,3 +447,9 @@
  .header .brand{padding-inline:1px}
  .header .mobileNav summary{padding-inline:.55rem;background:#f0f6ed}
 }
+
+/* Overlay the moving number on a final-width, tabular numeral reserve. */
+.proof .proofNumber{position:relative;display:inline-grid;font-variant-numeric:tabular-nums}
+.proof .proofNumber>span{grid-area:1/1;font:inherit;color:inherit;max-width:none}
+.proof .proofNumber .proofReserve{visibility:hidden}
+.proof .proofNumber .proofReadable{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
