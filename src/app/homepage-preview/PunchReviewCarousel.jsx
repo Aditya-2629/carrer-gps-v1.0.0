@@ -53,10 +53,10 @@ export default function PunchReviewCarousel(){
       </div>
     </div>
     <div className={s.reviewTrack} ref={track} onScroll={syncScroll} onPointerDown={()=>{quietUntil.current=Date.now()+8500;}}>
-      {brief.reviews.map(({quote,name,url,initials,stars})=><figure className={s.reviewCard} key={name}>
+      {brief.reviews.map(({quote,name,initials,stars})=><figure className={s.reviewCard} key={name}>
         <div className={s.reviewStars} aria-label={stars+' out of 5 stars'}>{Array.from({length:stars},(_,i)=><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" key={i}><path fill="currentColor" d="m10 1.6 2.45 4.97 5.49.8-3.97 3.87.94 5.47L10 14.13l-4.91 2.58.94-5.47-3.97-3.87 5.49-.8z"/></svg>)}</div>
         <blockquote>{quote}</blockquote>
-        <figcaption><span className={s.reviewAuthor}><span aria-hidden="true">{initials}</span>{name}</span><a href={url}>View on Google <Icon type="up"/></a></figcaption>
+        <figcaption><span className={s.reviewAuthor}><span aria-hidden="true">{initials}</span>{name}</span></figcaption>
       </figure>)}
     </div>
     <div className={s.reviewDots} aria-label="Carousel positions">
