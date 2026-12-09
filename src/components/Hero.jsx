@@ -140,13 +140,14 @@ export default function Hero() {
         {/* Real Job Seeker Social Proof Card with Authentic Avatar Cluster */}
         <div className="job-seeker-proof-card" aria-label="Candidate testimonial">
           <div className="job-seeker-avatar-cluster">
-            <img 
-              src="/assets/images/hero-icons.webp" 
-              alt="Diverse successful job seekers placed at Amazon, Wise, and top companies" 
+            <img
+              src="/Avatar Banner.png"
+              alt="Job seekers hired at Amazon, Wise, and top US companies"
               className="job-seeker-avatars-img"
               width="192"
               height="48"
-              loading="eager"
+              loading="lazy"
+              decoding="async"
             />
           </div>
           <div className="job-seeker-quote-box">
