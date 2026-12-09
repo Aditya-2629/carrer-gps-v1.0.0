@@ -6,3 +6,5 @@
 @media(max-width:525px){.frame{width:calc(100% - 34px)}.logo{width:30px;height:30px}.brand{font-size:.89rem}.navDemo{display:none}.primary,.secondary{font-size:.79rem;padding-inline:11px}.strip,.rows{grid-template-columns:1fr;gap:6px}.settingsGrid{gap:6px}.settingsGrid article{padding:11px}}
 @media(max-width:340px){.tabs button small{padding-right:2px}.settingsGrid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.scene,.cursor,.cursor::before{animation:none}.cursor{display:none}}
+
+.site button.primary:disabled{cursor:not-allowed;opacity:.63;background:#e3edd5;border-color:#c5d4ba;color:#3b5044;font-family:inherit}.end .lead{font-size:.96rem}
