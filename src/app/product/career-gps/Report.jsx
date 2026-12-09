@@ -15,7 +15,7 @@ export default function Report({detailed=false}) {
   const [holding,setHolding] = useState(false), [focusInside,setFocusInside] = useState(false);
   const [pageVisible,setPageVisible] = useState(true);
   const [loopScene,setLoopScene] = useState({active:0,cursor:-1,click:false});
-  const allowMotion = visible && pageVisible && !reduced && !paused && !holding && !focusInside;
+  const allowMotion = visible && pageVisible && !reduced && !paused && (detailed || !holding) && !focusInside;
   const canPlay = !detailed && allowMotion;
   const onLoopScene = useCallback(scene=>{setLoopScene(scene);setActive(scene.active);},[]);
   useEffect(() => {
@@ -45,7 +45,7 @@ export default function Report({detailed=false}) {
     if (typeof next !== 'number') return;
     e.preventDefault();select(next);tabs.current[next]?.focus();
   }
-  return <section className={detailed?s.report+" "+s.fullReport:s.report} id={detailed?"full-example":"report"} ref={frame} aria-label="Interactive sample Career GPS report" onMouseEnter={()=>{setBeat(0);setHolding(true);}} onMouseLeave={()=>setHolding(false)} onFocus={()=>{setBeat(0);setFocusInside(true);}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocusInside(false);}}>
+  return <section className={detailed?s.report+" "+s.fullReport:s.report} id={detailed?"full-example":"report"} ref={frame} aria-label="Interactive sample Career GPS report" onMouseEnter={()=>{setBeat(0);setHolding(true);}} onMouseLeave={()=>setHolding(false)} onFocus={e=>{if(detailed&&e.target===e.currentTarget)return;setBeat(0);setFocusInside(true);}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocusInside(false);}}>
     {detailed && visible && !reduced && !paused && <ReportTimeline playing={allowMotion} onScene={onLoopScene} />}
     <div className={s.reportBar}><span><b aria-hidden="true">↗</b> Career GPS <small>Report</small></span><strong>SAMPLE</strong></div>
     <div className={s.tabs} role="tablist" aria-label="Report views" onKeyDown={move}>
