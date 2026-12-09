@@ -16,7 +16,7 @@ export const metadata = {
 export default function CareerGpsPage() {
   return <div className={s.page}>
     <header className={s.shell}><nav className={s.nav} aria-label="Career GPS navigation">
-      <Link className={s.brand} href="#gps-title" aria-label="Career GPS, top of page"><Image src={careerLogo} alt="Career GPS" className={s.productLogo}/></Link>
+      <Link className={s.brand} href="#gps-title" aria-label="Career GPS, top of page"><Image src={careerLogo} alt="" className={s.productLogo}/><span className={s.brandName}>Career GPS</span></Link>
       <a className={s.navLink} href="#report">Sample report</a>
       <a className={s.navAction} href="#get-started">Get started <span aria-hidden="true">↗</span></a>
     </nav></header>
