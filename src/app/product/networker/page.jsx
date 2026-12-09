@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import logo from '../../../../public/assets/images/crafture-network-logo.jpg';
-import CampaignStory from './CampaignStory';
+import NetworkHeroFilm from './NetworkHeroFilm';
 import WorkflowMotion from './WorkflowMotion';
 import SettingsDemo from './SettingsDemo';
 import NetworkScenePanel from './NetworkScenePanel';
@@ -31,7 +31,7 @@ export default function NetworkerPage(){
   <main>
    <section className={s.frame+' '+s.hero} aria-labelledby="network-title">
     <div><p className={s.kicker}><i aria-hidden="true"/> CRAFTURE NETWORK / CHROME EXTENSION</p><h1 id="network-title">Make the right connection. <em>Follow through.</em></h1><p className={s.lead}>Reach hiring managers and recruiters with a personal note. Organize LinkedIn and Gmail outreach, follow-ups, and your schedule in one campaign.</p><div className={s.actions}><a href="#campaign" className={s.primary}>See a campaign ↘</a><a href="#controls" className={s.secondary}>Explore controls</a></div></div>
-    <CampaignStory/>
+    <NetworkHeroFilm/>
    </section>
    <section className={s.frame+' '+s.strip} aria-label="Included with Crafture Network"><div><b>LinkedIn + Gmail</b><p>Two channels, one flow.</p></div><div><b>Personalized templates</b><p>Reuse the structure, not the same message.</p></div><div><b>Scheduling controls</b><p>Decide when campaign actions are queued.</p></div></section>
    <section className={s.workflow}><div className={s.frame}><p className={s.kicker}>FROM LINKEDIN PROFILE TO CAMPAIGN</p><h2>Keep the conversation in context.</h2><WorkflowMotion/></div></section>
