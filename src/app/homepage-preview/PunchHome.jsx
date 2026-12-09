@@ -34,7 +34,7 @@ export default function PunchHome(){
           <div className={s.actions}><Link className={s.primary} href="#products">Explore Products <Icon type="up"/></Link><Link className={s.secondary} href="#how-it-works">See How It Works <Icon type="down"/></Link></div>
         </div><div className={s.heroVisual}><PunchMotion kind="hero"/></div></div>
         <div className={s.proof} aria-label="Crafture experience">
-          <div><strong>8+</strong><span>years in U.S. recruiting and staffing</span></div>
+          <div><strong>8+</strong><span>years in U.S. recruiting and staffing tools</span></div>
           <div><strong>3,000+</strong><span>candidates placed across domains</span></div>
           <div><strong>90+</strong><span>live U.S. job descriptions analyzed by Career GPS</span></div>
         </div>

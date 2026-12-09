@@ -280,3 +280,35 @@
 .gpsDiff p{padding:1.1cqw 1.45cqw;background:#e6f3db;border-radius:5px}
 .gpsDiff p:first-child{background:#f0eee8}
 .gpsHint{font-size:clamp(.58rem,2.07cqw,.77rem);font-weight:650;line-height:1.24;color:#3c5a46}
+
+/* Quiet map textures, above the section surface but behind all content. */
+.hero,.pain,.workflow,.products,.why,.close{position:relative;isolation:isolate}
+.hero::before,.pain::before,.workflow::before,.products::before,.why::before,.close::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:auto;--drift-x:5px;--drift-y:-7px}
+.hero::before,.products::before{
+  top:0;right:0;width:min(46%,600px);height:clamp(115px,26vw,410px);
+  background-image:radial-gradient(circle,#42694285 .8px,transparent 1.4px);background-size:16px 16px;
+  mask-image:radial-gradient(ellipse 76% 78% at 91% 23%,#000 4%,transparent 88%);opacity:.29
+}
+.hero::before{top:4%;right:3%}
+.pain::before,.why::before{
+  top:10px;right:0;width:min(37%,520px);height:clamp(100px,24vw,330px);
+  background-image:linear-gradient(to right,#6f906c79 1px,transparent 1px),linear-gradient(to bottom,#6f906c79 1px,transparent 1px);
+  background-size:26px 26px;mask-image:radial-gradient(ellipse 76% 78% at 94% 17%,#000,transparent 82%);opacity:.19
+}
+.why::before{top:auto;bottom:0;mask-image:radial-gradient(ellipse 82% 70% at 96% 82%,#000,transparent 86%)}
+.workflow::before,.close::before{
+  bottom:0;left:0;width:min(36%,520px);height:clamp(135px,30vw,450px);
+  background-image:repeating-radial-gradient(ellipse at 0% 100%,transparent 0 25px,#54824d88 26px 27px,transparent 28px 36px);
+  mask-image:radial-gradient(ellipse 74% 72% at 0% 100%,#000,transparent 90%);opacity:.23;
+  --drift-x:7px;--drift-y:4px
+}
+.close::before{left:auto;right:0;transform:scaleX(-1);opacity:.30}
+@media(prefers-reduced-motion:no-preference){
+  .hero::before,.pain::before,.workflow::before,.products::before,.why::before{animation:mapTextureDrift 18s ease-in-out infinite alternate}
+  .pain::before{animation-delay:-4s}.workflow::before{animation-delay:-7s}.products::before{animation-delay:-10s}.why::before{animation-delay:-13s}
+}
+@keyframes mapTextureDrift{from{translate:0 0}to{translate:var(--drift-x) var(--drift-y)}}
+@media(max-width:720px){
+  .hero::before,.pain::before,.workflow::before,.products::before,.why::before,.close::before{width:min(40%,175px);height:min(31vw,150px);opacity:.17}
+  .hero::before,.products::before{background-size:13px 13px}
+}
