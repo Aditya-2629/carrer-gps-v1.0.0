@@ -11,11 +11,12 @@ const GROWTH_BARS = [
   { x: 48, h: 72, delay: 0.36 },
 ];
 
-export default function IntroSplash({ replaySignal = 0, onSplashMount, onRevealStart, onComplete }) {
+export default function IntroSplash({ replaySignal = 0, showSkip = true, onSplashMount, onRevealStart, onComplete }) {
   const [visible, setVisible] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
   const exitedRef = useRef(false);
   const skipRef = useRef(null);
+  const dialogRef = useRef(null);
   const exitTimerRef = useRef(null);
   const callbacksRef = useRef({ onSplashMount, onRevealStart, onComplete });
 
@@ -69,7 +70,7 @@ export default function IntroSplash({ replaySignal = 0, onSplashMount, onRevealS
         if (exitedRef.current) return;
         if (e.key === 'Tab') {
           e.preventDefault();
-          skipRef.current?.focus();
+          (skipRef.current ?? dialogRef.current)?.focus();
         } else if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
           e.preventDefault();
           triggerExit();
@@ -93,7 +94,7 @@ export default function IntroSplash({ replaySignal = 0, onSplashMount, onRevealS
   }, [replaySignal, triggerExit]);
 
   useEffect(() => {
-    if (visible) skipRef.current?.focus({ preventScroll: true });
+    if (visible) (skipRef.current ?? dialogRef.current)?.focus({ preventScroll: true });
   }, [visible, replaySignal]);
 
   return (
@@ -102,6 +103,8 @@ export default function IntroSplash({ replaySignal = 0, onSplashMount, onRevealS
         <motion.div
           key={`crafture-intro-${replaySignal}`}
           className="intro-splash"
+          ref={dialogRef}
+          tabIndex={-1}
           initial={{ opacity: 1 }}
           animate={{ opacity: isExiting ? 0 : 1 }}
           exit={{ opacity: 0, transition: { duration: 0 } }}
@@ -269,7 +272,8 @@ export default function IntroSplash({ replaySignal = 0, onSplashMount, onRevealS
             </motion.div>
           </div>
 
-          <button
+          {showSkip && (
+            <button
               ref={skipRef}
               type="button"
               onClick={(e) => {
@@ -280,6 +284,7 @@ export default function IntroSplash({ replaySignal = 0, onSplashMount, onRevealS
             >
               Skip intro
             </button>
+          )}
         </motion.div>
       )}
     </AnimatePresence>

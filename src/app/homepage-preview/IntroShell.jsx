@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import IntroSplash from './IntroSplash';
 
-export default function IntroShell({ children }) {
+export default function IntroShell({ children, showSkip = true }) {
   const [phase, setPhase] = useState('idle');
   const returnFocus = useRef(null);
 
@@ -34,7 +34,7 @@ export default function IntroShell({ children }) {
   return (
     <>
       {introActive && <span data-crafture-intro hidden />}
-      <IntroSplash onSplashMount={handleMount} onRevealStart={handleReveal} onComplete={handleComplete} />
+      <IntroSplash showSkip={showSkip} onSplashMount={handleMount} onRevealStart={handleReveal} onComplete={handleComplete} />
       <motion.div
         data-crafture-home-content
         inert={introActive}

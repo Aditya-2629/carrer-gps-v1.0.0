@@ -1,5 +1,5 @@
 import dynamic from 'next/dynamic';
-import HomeClientShell from '../components/HomeClientShell';
+import IntroShell from './homepage-preview/IntroShell';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
 import CompanyMarquee from '../components/CompanyMarquee';
@@ -18,33 +18,35 @@ const FaqSection = dynamic(() => import('../components/FaqSection'));
 
 export default function HomePage() {
   return (
-    <HomeClientShell>
-      {/* Ambient Light Orbs Background */}
-      <div className="ambient-bg" aria-hidden="true">
-        <div className="orb orb-1"></div>
-        <div className="orb orb-2"></div>
-        <div className="orb orb-3"></div>
-        <div className="ambient-grid"></div>
+    <IntroShell showSkip={false}>
+      <div className="app-container">
+        {/* Ambient Light Orbs Background */}
+        <div className="ambient-bg" aria-hidden="true">
+          <div className="orb orb-1"></div>
+          <div className="orb orb-2"></div>
+          <div className="orb orb-3"></div>
+          <div className="ambient-grid"></div>
+        </div>
+
+        <Navbar />
+
+        <main id="homepage-main" role="main" tabIndex={-1}>
+          <Hero />
+          <CompanyMarquee />
+          <ProblemSection />
+          <BentoFeatures />
+          <WhyCraftureStrip />
+          <CraftureNetworkSection />
+          <ComparisonSlider />
+          <ProcessTimeline />
+          <PricingSection />
+          <CommunitySection />
+          <FaqSection />
+          <FinalCta />
+        </main>
+
+        <Footer />
       </div>
-
-      <Navbar />
-
-      <main role="main">
-        <Hero />
-        <CompanyMarquee />
-        <ProblemSection />
-        <BentoFeatures />
-        <WhyCraftureStrip />
-        <CraftureNetworkSection />
-        <ComparisonSlider />
-        <ProcessTimeline />
-        <PricingSection />
-        <CommunitySection />
-        <FaqSection />
-        <FinalCta />
-      </main>
-
-      <Footer />
-    </HomeClientShell>
+    </IntroShell>
   );
 }
