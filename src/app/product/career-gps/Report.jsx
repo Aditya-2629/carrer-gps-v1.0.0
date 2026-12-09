@@ -41,7 +41,7 @@ export default function Report({detailed=false}) {
     e.preventDefault();select(next);tabs.current[next]?.focus();
   }
   return <section className={detailed?s.report+" "+s.fullReport:s.report} id={detailed?"full-example":"report"} ref={frame} aria-label="Interactive sample Career GPS report" onMouseEnter={()=>{setBeat(0);setHolding(true);}} onMouseLeave={()=>setHolding(false)} onFocus={()=>{setBeat(0);setFocusInside(true);}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocusInside(false);}}>
-    <div className={s.reportBar}><span><b aria-hidden="true">↗</b> Career GPS <small>Report</small></span><div className={s.reportControls}><strong>SAMPLE</strong>{!reduced && <button type="button" aria-label={paused?'Resume sample story':'Pause sample story'} onClick={()=>{setBeat(0);if(paused)setFocusInside(false);setPaused(!paused);}}>{paused?'Play':'Pause'}</button>}</div></div>
+    <div className={s.reportBar}><span><b aria-hidden="true">↗</b> Career GPS <small>Report</small></span><strong>SAMPLE</strong></div>
     <div className={s.tabs} role="tablist" aria-label="Report views" onKeyDown={move}>
       {labels.map((t,i)=><button ref={el => {tabs.current[i]=el;}} key={t} id={id+'-t'+i} type="button" role="tab" tabIndex={active===i?0:-1} aria-selected={active===i} aria-controls={id+'-panel'} data-cue={cue===i} onClick={()=>select(i)}>{t}{cue===i&&<i className={s.clickCue} aria-hidden="true"><svg viewBox="0 0 24 25" width="20" height="20"><path d="m3 2 16 11-8 1-3 8Z" fill="#daf982" stroke="#18392a" strokeWidth="1.6" strokeLinejoin="round"/></svg></i>}</button>)}
     </div>
