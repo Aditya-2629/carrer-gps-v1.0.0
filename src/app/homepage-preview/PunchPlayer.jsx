@@ -19,5 +19,5 @@ function Film({kind,frames}){
   return <AbsoluteFill style={{padding:0}}><MotionSurface kind={kind} active={active} visualStyle={visualStyle} progress={progress} /></AbsoluteFill>;
 }
 export default function PunchPlayer({kind,frames,width,height}){
-  return <Player component={Film} inputProps={{kind,frames}} durationInFrames={frames} compositionWidth={width} compositionHeight={height} fps={30} playbackRate={1.2} autoPlay controls={false} clickToPlay={false} spaceKeyToPlayOrPause={false} showPosterWhenUnplayed={false} style={{width:'100%',height:'100%'}} />;
+  return <Player component={Film} inputProps={{kind,frames}} durationInFrames={frames} compositionWidth={width} compositionHeight={height} fps={30} playbackRate={1.2} autoPlay loop controls={false} clickToPlay={false} spaceKeyToPlayOrPause={false} showPosterWhenUnplayed={false} style={{width:'100%',height:'100%'}} />;
 }

@@ -37,6 +37,7 @@ export default function PunchMotion({ kind }) {
     return()=>{m.removeEventListener('change',sync);r.removeEventListener('change',sync);};
   },[]);
   const played=useRef(false);
+  const [inView,setInView]=useState(false);
   useEffect(()=>{
     if(reduced||!host.current||typeof IntersectionObserver==='undefined')return;
     const node=host.current;
@@ -51,7 +52,7 @@ export default function PunchMotion({ kind }) {
         setRun(1);
       },180);
     };
-    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;start();},{threshold:.45});
+    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;setInView(visible);start();},{threshold:.45});
     observer.observe(node);
     window.addEventListener('crafture:intro-end',start);
     return()=>{clearTimeout(timer);observer.disconnect();window.removeEventListener('crafture:intro-end',start);};
@@ -61,7 +62,7 @@ export default function PunchMotion({ kind }) {
     setFocus(-1);
     setRun(v=>v+1);
   };
-  const showPlayer=run>0&&!reduced&&focus===-1;
+  const showPlayer=run>0&&inView&&!reduced&&focus===-1;
   const w=mobile?380:570, h=kind==='journey'?(mobile?350:390):(mobile?305:330);
   return <div ref={host} className={s.motion} style={{'--stage-ratio':w+'/'+h}} data-motion={kind}>
     <div className={s.stage}>

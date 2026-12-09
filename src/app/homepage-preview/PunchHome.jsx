@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import IntroShell from './IntroShell';
 import PunchMotion from './PunchMotion';
+import PunchReviewCarousel from './PunchReviewCarousel';
 import Icon from './PunchIcon';
 import { brief } from './punch-copy';
 import s from './punch.module.css';
@@ -70,7 +71,7 @@ export default function PunchHome(){
         <div className={s.sectionHead}><p className={s.eyebrow}>04 / Why Crafture</p><h2 id="why-title">Built around how U.S. recruiters hire.</h2></div>
         <div className={s.whyGrid}>{brief.why.map(({name,lead,copy},i)=><article key={name}><span className={s.whyIcon} aria-hidden="true">{<Icon type={['resume','right','spark'][i]}/>}</span><h3>{lead}</h3><p>{copy}</p></article>)}</div>
         <div className={s.signal}><div><p className={s.eyebrow}>Example report</p><h3>Know what to fix this week.</h3></div><PunchMotion kind="proof"/></div>
-        <div className={s.reviews} id="reviews"><h3>What job seekers say about Crafture.</h3><div>{brief.reviews.map(([quote,name,url])=><figure key={name}><blockquote>“{quote}”</blockquote><figcaption>{name} <a href={url}>View on Google <Icon type="up"/></a></figcaption></figure>)}</div></div>
+        <PunchReviewCarousel/>
       </div></section>
 
       <section className={s.faq} id="faq" aria-labelledby="faq-title"><div className={s.wrap}>

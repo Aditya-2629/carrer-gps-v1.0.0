@@ -92,16 +92,41 @@ export const brief = {
     }
   ],
   "reviews": [
-    [
-      "They helped me understand what I was missing in my job search and gave me clear guidance to improve.",
-      "Rudrani V",
-      "https://www.google.com/maps/contrib/111656046378392026465/reviews?hl=en-IN"
-    ],
-    [
-      "The weekly detailed discussions make a big difference because I always know what I should focus on next in my job search.",
-      "Alekya",
-      "https://www.google.com/maps/contrib/105274928390625510121/reviews?hl=en-IN"
-    ]
+    {
+      "quote": "Very good service and excellent support. I really like the weekly discussions with the Crafture team. I’ve had a great experience with Crafture so far.",
+      "name": "Hari Duraidhayalu",
+      "url": "https://www.google.com/maps/contrib/118319777645624714709/reviews?hl=en-IN",
+      "initials": "HD",
+      "stars": 5
+    },
+    {
+      "quote": "I had a positive experience with Crafture. The support, communication, and career guidance were all really good. Definitely recommend their service!",
+      "name": "Manasa Gayathri Jagarlamudi",
+      "url": "https://www.google.com/maps/contrib/116678909707237294020/reviews?hl=en-IN",
+      "initials": "MJ",
+      "stars": 5
+    },
+    {
+      "quote": "Very good service and excellent support. They helped me understand what I was missing in my job search and gave me clear guidance to improve.",
+      "name": "Rudrani V",
+      "url": "https://www.google.com/maps/contrib/111656046378392026465/reviews?hl=en-IN",
+      "initials": "RV",
+      "stars": 5
+    },
+    {
+      "quote": "I’ve had a great experience with Crafture so far. The weekly detailed discussions make a big difference because I always know what I should focus on next in my job search.",
+      "name": "Alekya",
+      "url": "https://www.google.com/maps/contrib/105274928390625510121/reviews?hl=en-IN",
+      "initials": "A",
+      "stars": 5
+    },
+    {
+      "quote": "Really happy with Crafture’s service. They helped me improve my resume and guided me throughout my job search. Very supportive and professional team.",
+      "name": "Swapnil Jadhav",
+      "url": "https://www.google.com/maps/contrib/114371167551401716595/reviews?hl=en-IN",
+      "initials": "SJ",
+      "stars": 5
+    }
   ],
   "faqs": [
     [
@@ -122,4 +147,3 @@ export const brief = {
     ]
   ]
 };
-
