@@ -206,3 +206,11 @@
 .journeyPath>svg{position:absolute;right:-1.55cqw;top:50%;transform:translateY(-50%);width:3.3cqw;height:3.3cqw}
 .journeyPath>i{display:none;position:absolute;width:1.35cqw;height:1.35cqw;background:#d9fb9e;box-shadow:0 0 0 .75cqw #b5ef7540;top:50%;border-radius:50%;transform:translate(-50%,-50%)}
 .journeyPath>i[data-moving=true]{display:block}
+
+/* The comparison is readable at the first frame; motion connects the states. */
+.journeyGrid>h3{border-radius:5px;padding:1.25cqw 1.45cqw;align-self:center}
+.journeyBeforeTitle{background:#4b322b;color:#ffe0d8!important}
+.journeyAfterTitle{background:#d5f2b8;color:#203421!important}
+.journeyAfter{background:#d5f2b8;border-color:#a2d067;color:#203421}
+.journeyAfter .journeyIcon{color:#33512a;border-color:#89a479}
+.journeyAfter[data-ready=true]{box-shadow:inset 0 0 0 1px #789f4d}

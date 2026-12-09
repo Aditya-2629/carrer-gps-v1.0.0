@@ -88,7 +88,7 @@ export const brief = {
     {
       "name": "Recruiting expertise",
       "lead": "Built from real recruiting experience.",
-      "copy": "Crafture brings 8+ years in U.S. recruiting and staffing and experience placing 3,000+ candidates across domains."
+      "copy": "Our team has 8+ years of recruiting and staffing experience in the U.S. We’ve placed 3,000+ candidates across industries."
     }
   ],
   "reviews": [
