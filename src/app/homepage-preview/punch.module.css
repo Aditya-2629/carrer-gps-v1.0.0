@@ -312,3 +312,38 @@
   .hero::before,.pain::before,.workflow::before,.products::before,.why::before,.close::before{width:min(40%,175px);height:min(31vw,150px);opacity:.17}
   .hero::before,.products::before{background-size:13px 13px}
 }
+
+/* Network preview: same light report surface as the Career GPS example. */
+.workspace[data-demo=network]{background:#f4f8ef;color:#192d23}
+.workspace[data-demo=network] .screenTop{background:#1b3226;color:#f4fcee;border-color:#3d5a48}
+.workspace[data-demo=network] .screenTop>span:nth-child(2){font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:.018em;font-variant-ligatures:none;line-height:1.28}
+.workspace[data-demo=network] .example{background:#e0f1cb;color:#1a3822;border-color:#b7d2a0}
+.workspace[data-demo=network] .demoRow{background:#fff;color:#1c3929;border-color:#ccddcc}
+.workspace[data-demo=network] :is(.rowIndex,.rowLabel){color:#435f4b}
+.workspace[data-demo=network] .demoRow[data-active=true]{background:#d9edd0;color:#183a27;border-color:#91b785}
+.workspace[data-demo=network] .rowGlyph{color:#376e4f}
+
+/* Visible texture is concentrated in the open corner of each section header. */
+.hero::before,.products::before{
+  width:min(59%,760px);height:clamp(150px,29vw,415px);top:0;right:0;opacity:.55;
+  background-image:radial-gradient(circle,#547c4db3 1px,transparent 1.55px);
+  background-size:17px 17px;
+  mask-image:linear-gradient(to left,#000 5%,#000b 47%,transparent 95%),linear-gradient(to bottom,#000 16%,transparent 98%);mask-composite:intersect
+}
+.pain::before,.why::before{
+  top:0;bottom:auto;right:0;width:min(49%,680px);height:clamp(138px,23vw,320px);
+  opacity:.45;mask-image:linear-gradient(to left,#000 9%,transparent 90%),linear-gradient(to bottom,#000 14%,transparent 98%);mask-composite:intersect
+}
+.workflow::before,.close::before{
+  top:0;bottom:auto;left:auto;right:0;transform:none;width:min(50%,720px);height:clamp(145px,29vw,390px);opacity:.42;
+  background-image:repeating-radial-gradient(ellipse at 100% 0%,transparent 0 21px,#5b88559e 22px 23px,transparent 24px 31px);
+  mask-image:radial-gradient(ellipse 82% 84% at 100% 0%,#000 10%,transparent 90%)
+}
+.faq{position:relative;isolation:isolate}
+.faq::before{content:"";position:absolute;top:0;left:0;width:min(32%,300px);height:210px;pointer-events:none;z-index:-1;opacity:.4;background:radial-gradient(circle,#6e946b9c .9px,transparent 1.45px) 0 0/15px 15px;mask-image:radial-gradient(ellipse at 0 0,#000 5%,transparent 78%)}
+@media(prefers-reduced-motion:no-preference){.faq::before{--drift-x:5px;--drift-y:4px;animation:mapTextureDrift 18s ease-in-out -7s infinite alternate}}
+@media(max-width:720px){
+  .hero::before,.pain::before,.workflow::before,.products::before,.why::before,.close::before,.faq::before{width:min(47%,215px);height:min(39vw,185px);opacity:.35}
+  .hero::before,.products::before{opacity:.42;background-size:14px 14px}
+  .faq::before{left:auto;right:0;mask-image:radial-gradient(ellipse at 100% 0,#000 5%,transparent 78%)}
+}
