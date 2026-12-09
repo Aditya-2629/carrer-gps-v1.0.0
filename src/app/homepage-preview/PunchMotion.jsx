@@ -7,12 +7,12 @@ import JourneyStage from './PunchJourney';
 const MotionPlayer = dynamic(() => import('./PunchPlayer'), { ssr:false });
 
 export const demo = {
-  hero: { title:'Job search workspace', tag:'Example workflow', frames:180, labels:['Target role','Priority fix','Next action'], values:['Data Analyst','Show your SQL reporting work','Follow up Friday'] },
+  hero: { title:'Job search workspace', tag:'Example workflow', frames:180, labels:['Target role','Priority fix','Next action'], values:['Software Engineer','Show the API work you did','Shortlist a backend role'] },
   journey: { title:'One application, three decisions', tag:'Example workflow', frames:450, labels:['Choose a role','Show the work','Give it a next step'], values:['Data Analyst · SQL reporting','Automated weekly SQL reports so product managers could spot customer drop-offs.','Recruiter intro · Draft · Follow up Friday'] },
-  gps: { title:'Career GPS report', tag:'Example preview', frames:150, labels:['Inputs','Sample report','This week’s priority'], values:['Resume + LinkedIn','Resume clarity · LinkedIn positioning','Add a concrete SQL reporting example'] },
+  gps: { title:'Career GPS report', tag:'Example preview', frames:150, labels:['Inputs','Sample report','This week’s priority'], values:['Software Engineer · Resume + LinkedIn','Resume clarity · LinkedIn positioning','Show the API you built and why it mattered'] },
   pain: { title:'Find where the search got stuck', tag:'Example workflow', frames:180, labels:['Role fit','Evidence','Follow-through'], values:['Compare the requirements','Find the experience you can show','Pick the next action'] },
-  proof: { title:'From job description to plan', tag:'Example report', frames:195, labels:['Job requirement','What the report finds','This week’s action'], values:['SQL reporting','Relevant work is hard to spot','Add one concrete reporting example'] },
-  network: { title:'Outreach campaign', tag:'Example preview', frames:150, labels:['Target role','Recruiter message','Next action'], values:['Data Analyst · Recruiter contact','Personalized intro · Referral ask · Draft','Follow up Friday'] }
+  proof: { title:'From job description to plan', tag:'Example report', frames:195, labels:['Job requirement','What the report finds','This week’s action'], values:['Inventory reconciliation','Stock-count experience is hard to spot','Add a concrete inventory example'] },
+  network: { title:'Outreach campaign', tag:'Example preview', frames:150, labels:['Target role','Recruiter message','Next action'], values:['Product Manager · Recruiter contact','Personalized intro · Referral ask · Draft','Follow up Friday'] }
 };
 
 export function MotionSurface({ kind, visualStyle, active=-1, focus=-1, values, labels, phase, progress=1 }) {
