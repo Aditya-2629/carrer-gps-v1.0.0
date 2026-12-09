@@ -2,7 +2,7 @@ import Icon from './PunchIcon';
 import s from './punch.module.css';
 const tiles=[
   {kind:'target',before:'Three open job tabs',beforeLabel:'Unsorted roles',after:'Data Analyst',afterLabel:'Shortlisted · SQL reporting'},
-  {kind:'resume',before:'“Worked on weekly reports.”',beforeLabel:'Generic résumé bullet',after:'Automated weekly SQL reports',afterLabel:'Relevant experience'},
+  {kind:'resume',before:'“Worked on weekly reports.”',beforeLabel:'Generic resume bullet',after:'Automated weekly SQL reports',afterLabel:'Relevant experience'},
   {kind:'clock',before:'Spreadsheet entry',beforeLabel:'No follow-up date',after:'Follow up Friday',afterLabel:'Recruiter intro · Draft'},
 ];
 export default function JourneyStage({movement=[1,1,1]}){

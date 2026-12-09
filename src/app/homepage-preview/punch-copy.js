@@ -1,9 +1,9 @@
 export const brief = {
   "pain": [
     {
-      "k": "ATS-hostile résumé",
-      "h": "My résumé isn’t getting through",
-      "body": "Check whether hiring software can read your résumé and whether your bullets show the experience the role asks for."
+      "k": "ATS-hostile resume",
+      "h": "My resume isn’t getting through",
+      "body": "Check whether hiring software can read your resume and whether your bullets show the experience the role asks for."
     },
     {
       "k": "Weak LinkedIn SEO",
@@ -38,7 +38,7 @@ export const brief = {
     {
       "k": "Disconnected tools",
       "h": "My job search is scattered",
-      "body": "Keep target roles, résumé work and next steps in the same workflow."
+      "body": "Keep target roles, resume work and next steps in the same workflow."
     }
   ],
   "comparison": [
@@ -62,8 +62,8 @@ export const brief = {
     {
       "name": "Career GPS",
       "lead": "Find what to fix first.",
-      "copy": "Review your résumé and LinkedIn against 90+ live U.S. job descriptions. Get a report with gaps to address and a seven-day plan for what to fix first.",
-      "preview": "A sample report with “Résumé clarity,” “LinkedIn positioning” and “This week’s priorities.”",
+      "copy": "Review your resume and LinkedIn against 90+ live U.S. job descriptions. Get a report with gaps to address and a seven-day plan for what to fix first.",
+      "preview": "A sample report with “Resume clarity,” “LinkedIn positioning” and “This week’s priorities.”",
       "link": "/product/career-gps"
     },
     {
@@ -78,7 +78,7 @@ export const brief = {
     {
       "name": "Live job-market data",
       "lead": "Match your profile to real roles.",
-      "copy": "Career GPS compares your résumé and LinkedIn against 90+ live U.S. job descriptions to show where your evidence is strong and what to improve."
+      "copy": "Career GPS compares your resume and LinkedIn against 90+ live U.S. job descriptions to show where your evidence is strong and what to improve."
     },
     {
       "name": "Clear next steps",
@@ -135,7 +135,7 @@ export const brief = {
     ],
     [
       "What’s the difference between Career GPS and Crafture Network?",
-      "Career GPS helps you see what to improve in your résumé, LinkedIn and job search plan. Crafture Network focuses on recruiter introductions, referral requests and follow-ups."
+      "Career GPS helps you see what to improve in your resume, LinkedIn and job search plan. Crafture Network focuses on recruiter introductions, referral requests and follow-ups."
     ],
     [
       "Can I start with a free assessment?",
@@ -143,7 +143,7 @@ export const brief = {
     ],
     [
       "Where does human guidance fit?",
-      "Crafture’s coaching options cover areas such as job-search strategy, résumé feedback and interview prep. See the relevant product page for current options."
+      "Crafture’s coaching options cover areas such as job-search strategy, resume feedback and interview prep. See the relevant product page for current options."
     ]
   ]
 };

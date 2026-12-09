@@ -11,7 +11,7 @@ const icons=['resume','find','target','up','connect','prep','clock','grid'];
 const nav=[['How It Works','#how-it-works'],['Products','#products'],['Reviews','#reviews'],['FAQ','#faq']];
 const steps=[
  ['Choose a role you can make a case for.','Review the job’s requirements and highlight the experience you can show.','Data Analyst · Key requirement · SQL reporting'],
- ['Show the work behind your skills.','Turn a vague résumé bullet into a specific example of what you did and who it helped.','Before: “Worked on weekly reports.” After: “Automated weekly SQL reports so product managers could spot customer drop-offs.”'],
+ ['Show the work behind your skills.','Turn a vague resume bullet into a specific example of what you did and who it helped.','Before: “Worked on weekly reports.” After: “Automated weekly SQL reports so product managers could spot customer drop-offs.”'],
  ['Give the application a next step.','Use that same example in a short recruiter intro and set a date to follow up. If an interview is scheduled, use the job description to choose which examples to practice.','“Hi Alex, I’m interested in the Data Analyst role. I’ve automated weekly SQL reports for product teams and would love to learn how your team handles reporting.” · Draft · Follow up Friday'],
 ];
 const painLinks=['/product/career-gps','/product/career-gps','/product/career-gps','/product/networker','/product/networker','#faq','/product/networker','#how-it-works'];
@@ -30,7 +30,7 @@ export default function PunchHome(){
         <div className={s.heroGrid}><div className={s.heroCopy}>
           <p className={s.eyebrow}><span aria-hidden="true"/> U.S. Job Search Platform</p>
           <h1 id="hero-title">Run your U.S. job search <em>in one place.</em></h1>
-          <p className={s.lead}>Find roles that fit your experience, see what to improve in your résumé and LinkedIn, and manage recruiter outreach and follow-ups.</p>
+          <p className={s.lead}>Find roles that fit your experience, see what to improve in your resume and LinkedIn, and manage recruiter outreach and follow-ups.</p>
           <div className={s.actions}><Link className={s.primary} href="#products">Explore Products <Icon type="up"/></Link><Link className={s.secondary} href="#how-it-works">See How It Works <Icon type="down"/></Link></div>
         </div><div className={s.heroVisual}><PunchMotion kind="hero"/></div></div>
         <div className={s.proof} aria-label="Crafture experience">
@@ -50,7 +50,7 @@ export default function PunchHome(){
       </div></section>
 
       <section className={s.workflow} id="how-it-works" aria-labelledby="workflow-title"><div className={s.wrap}>
-        <div className={s.sectionHead}><p className={s.eyebrow}>02 / How it works</p><h2 id="workflow-title">See what changes in a single application.</h2><p>Start with a role you can make a case for. Use the same evidence in your résumé, recruiter intro and interview prep.</p></div>
+        <div className={s.sectionHead}><p className={s.eyebrow}>02 / How it works</p><h2 id="workflow-title">See what changes in a single application.</h2><p>Start with a role you can make a case for. Use the same evidence in your resume, recruiter intro and interview prep.</p></div>
         <div className={s.comparison} aria-label="Traditional job search compared with Crafture">{brief.comparison.map(({name,before,after},i)=><article key={name} className={s.compareRow}><h3><span>{String(i+1).padStart(2,'0')}</span>{name}</h3><div className={s.before}><span>Traditional job search</span><p>{before}</p></div><div className={s.after}><span>With Crafture</span><p>{after}</p></div></article>)}</div>
         <div className={s.walk}><div><p className={s.eyebrow}>Walkthrough / Data Analyst</p><ol>
           {steps.map(([name,tip,example])=><li key={name}><h3>{name}</h3><p>{tip}</p><details><summary>See the example text</summary><p>{example}</p></details></li>)}
