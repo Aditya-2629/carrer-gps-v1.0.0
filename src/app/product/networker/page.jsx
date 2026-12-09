@@ -3,6 +3,7 @@ import Image from 'next/image';
 import logo from '../../../../public/assets/images/crafture-network-logo.jpg';
 import CampaignStory from './CampaignStory';
 import WorkflowMotion from './WorkflowMotion';
+import SettingsDemo from './SettingsDemo';
 import s from './network.module.css';
 
 export const metadata = {
@@ -33,7 +34,7 @@ export default function NetworkerPage(){
    </section>
    <section className={s.frame+' '+s.strip} aria-label="Included with Crafture Network"><div><b>LinkedIn + Gmail</b><p>Two channels, one flow.</p></div><div><b>Personalized templates</b><p>Reuse the structure, not the same message.</p></div><div><b>Scheduling controls</b><p>Decide when campaign actions are queued.</p></div></section>
    <section className={s.workflow}><div className={s.frame}><p className={s.kicker}>FROM LINKEDIN PROFILE TO CAMPAIGN</p><h2>Keep the conversation in context.</h2><WorkflowMotion/></div></section>
-   <section className={s.frame+' '+s.settings} id="controls"><div><p className={s.kicker}>SETTINGS &amp; INTEGRATIONS</p><h2>Your schedule, your setup.</h2><p className={s.lead}>Choose when a campaign runs and which accounts it uses. Pause the campaign if your plans change.</p></div><div className={s.settingsGrid}>{settings.map(([mark,title,copy])=><article key={title}><span aria-hidden="true">{mark}</span><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
+   <section className={s.frame+' '+s.settings} id="controls"><div><p className={s.kicker}>SETTINGS &amp; INTEGRATIONS</p><h2>Your schedule, your setup.</h2><p className={s.lead}>Choose when a campaign runs and which accounts it uses. Pause the campaign if your plans change.</p><SettingsDemo/></div><div className={s.settingsGrid}>{settings.map(([mark,title,copy])=><article key={title}><span aria-hidden="true">{mark}</span><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
    <section className={s.frame+' '+s.privacy} aria-labelledby="network-data-title">
     <div><p className={s.kicker}>WHERE YOUR DATA LIVES</p><h2 id="network-data-title">Local by default.</h2><p className={s.lead}>Your campaign workspace lives in the browser extension. There’s no separate LinkedIn sign-in inside Crafture Network.</p></div>
     <ul className={s.dataRows}>
