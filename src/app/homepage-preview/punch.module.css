@@ -24,9 +24,9 @@
 .eyebrow{font-size:.73rem;font-weight:830;letter-spacing:.12em;text-transform:uppercase;line-height:1.4}
 .heroCopy .eyebrow{display:flex;align-items:center;gap:8px;color:#315e40}
 .heroCopy .eyebrow span{width:10px;height:10px;border-radius:50%;background:#719f35;box-shadow:0 0 0 4px #dfeac5}
-.hero h1{font-size:clamp(3rem,5.4vw,5.9rem);letter-spacing:-.085em;font-weight:880;line-height:.98;margin:.2em 0 .25em;text-wrap:balance}
-.heroWordGap{word-spacing:.15em}
-.hero h1 em{font-family:Georgia,serif;font-weight:500;letter-spacing:-.075em;white-space:normal;color:#226041}
+.hero h1{font-size:clamp(3rem,5.4vw,5.9rem);letter-spacing:-.045em;word-spacing:.07em;font-weight:880;line-height:.98;margin:.2em 0 .25em;text-wrap:balance}
+.heroWordGap{word-spacing:.11em}
+.hero h1 em{font-family:Georgia,serif;font-weight:500;letter-spacing:-.04em;white-space:normal;color:#226041}
 .hero .lead{font-size:clamp(1rem,1.45vw,1.18rem);max-width:500px;color:var(--muted);line-height:1.62}
 .actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:1.45rem}
 .primary{background:var(--lime);border:1px solid #a9db4f;color:#182717!important;box-shadow:0 4px 0 #87ae37}
@@ -44,7 +44,7 @@
 .proof span{font-size:.88rem;line-height:1.35;color:#3c5140;font-weight:650;max-width:165px}
 .pain,.workflow,.products,.why,.faq,.close{padding:clamp(56px,9vw,120px) 0}
 .sectionHead{max-width:850px;margin-bottom:clamp(22px,4vw,48px)}
-.sectionHead h2,.close h2{font-size:clamp(2.35rem,4.7vw,5rem);letter-spacing:-.074em;line-height:1.02;font-weight:855;max-width:18ch;margin:.23em 0 .2em;text-wrap:balance}
+.sectionHead h2,.close h2{font-size:clamp(2.35rem,4.7vw,5rem);letter-spacing:-.043em;word-spacing:.07em;line-height:1.02;font-weight:855;max-width:18ch;margin:.23em 0 .2em;text-wrap:balance}
 .sectionHead>p:last-child:not(:first-child),.close p{max-width:58ch;color:var(--muted);font-size:1.06rem}
 .pain{background:var(--dark);color:#fff;position:relative}
 .pain .eyebrow{color:#cbf68e}
@@ -153,7 +153,7 @@
 .mobileNav{display:block;flex:none}.mobileNav summary{border:1px solid #bbc7ba;border-radius:7px;padding:.42rem .53rem;cursor:pointer;font-size:.8rem;font-weight:750;list-style:none}.mobileNav summary::-webkit-details-marker{display:none}.mobileNav nav{position:absolute;right:0;top:calc(100% - 2px);z-index:10;min-width:170px;border:1px solid #c1cdbd;background:#fbfaf4;border-radius:8px;box-shadow:0 8px 20px #16272033;display:grid;padding:.5rem}.mobileNav nav a{padding:.46rem;text-decoration:none}
 .hero{padding-top:39px}.heroGrid{grid-template-columns:minmax(0,1fr);gap:24px;padding-bottom:17px}.hero h1{max-width:12ch;font-size:clamp(2.85rem,10.5vw,4.15rem);margin:.15em 0 .2em}.hero .lead{font-size:1rem;line-height:1.5}.heroVisual:before{inset:-7px -2px 20px 18px}.actions{margin-top:1rem;gap:8px}.primary,.secondary{font-size:.82rem;padding:.7rem .72rem}
 .proof>div{flex-direction:column;align-items:flex-start;gap:.28rem;padding:.65rem .4rem .75rem}.proof strong{font-size:clamp(1.22rem,5.25vw,1.8rem)}.proof span{font-size:.71rem;line-height:1.27}
-.sectionHead h2,.close h2{font-size:clamp(2.1rem,9.4vw,3.6rem);letter-spacing:-.064em}.sectionHead>p:last-child:not(:first-child){font-size:.94rem}
+.sectionHead h2,.close h2{font-size:clamp(2.1rem,9.4vw,3.6rem);letter-spacing:-.04em}.sectionHead>p:last-child:not(:first-child){font-size:.94rem}
 .painGrid{gap:7px}.painCard{padding:.7rem;gap:.37rem}.painCard p{font-size:.82rem;line-height:1.45}.painCard h3{font-size:.94rem}.painMark span:first-child{width:28px;height:28px;font-size:1rem}
 .compareRow{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.compareRow h3{grid-column:1/-1;padding:.3rem 0 0}.before,.after{padding:.55rem .62rem}.before p,.after p{font-size:.84rem}.compareRow:not(:last-child){margin-bottom:.35rem}
 .walk,.productGrid,.whyGrid,.reviews>div,.faq .wrap{grid-template-columns:minmax(0,1fr)}.walk{padding:12px;gap:14px}.product{padding:13px}.productTitle img{width:39px;height:39px}.product>p{font-size:.91rem}.footer .wrap{align-items:flex-start;flex-direction:column}.footer nav{gap:12px;flex-wrap:wrap}.footer nav a{font-size:.81rem}
