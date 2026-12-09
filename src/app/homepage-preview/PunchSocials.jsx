@@ -12,9 +12,9 @@ const marks = [
 
 export default function PunchSocials(){
  return <div className={s.social} aria-label="Crafture social channels">
-  <span className={s.label}>Find Crafture <small>Links coming soon</small></span>
+  <span className={s.label}>Find Crafture</span>
   <ul>{marks.map(([name,mark])=><li key={name}>
-   <button type="button" title={name+' link coming soon. Refresh this page.'} aria-label={name+' link coming soon. Refresh this page.'} onClick={()=>window.location.reload()}>
+   <button type="button" title={name+' icon. Refresh this page.'} aria-label={name+' icon. Refresh this page.'} onClick={()=>window.location.reload()}>
     <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">{mark}</svg>
    </button>
   </li>)}</ul>

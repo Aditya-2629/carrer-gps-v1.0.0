@@ -32,7 +32,7 @@ export default function PunchHome(){
     </div></header>
     <main id="homepage-main" tabIndex={-1}>
       <section className={s.hero} id="hero" aria-labelledby="hero-title"><div className={s.wrap}>
-        <div className={s.heroGrid}><div className={s.heroCopy}>
+        <div className={s.heroGrid+" "+story.heroGrid}><div className={s.heroCopy}>
           <p className={s.eyebrow}><span aria-hidden="true"/> U.S. Job Search Platform</p>
           <h1 id="hero-title">A clearer U.S. job search. <em>From role to outreach.</em></h1>
           <p className={s.lead}>Find roles worth applying to, see what to fix, and reach the right hiring teams. Built from real U.S. recruiting experience.</p>
