@@ -1,4 +1,5 @@
 import React from 'react';
+import IntroShell from './intro/IntroShell.jsx';
 import { ThemeProvider } from './context/ThemeContext.jsx';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
@@ -19,6 +20,7 @@ import Footer from './components/Footer.jsx';
 export default function App() {
   return (
     <ThemeProvider>
+      <IntroShell showSkip={false}>
       <div className="app-container">
         {/* Ambient Light Orbs Background */}
         <div className="ambient-bg" aria-hidden="true">
@@ -31,7 +33,7 @@ export default function App() {
         {/* Floating Capsule Header */}
         <Navbar />
 
-        <main role="main">
+        <main id="homepage-main" role="main" tabIndex={-1}>
           {/* Hero Section with Fluid Aurora Canvas & Recruiter Quote Card */}
           <Hero />
 
@@ -74,6 +76,7 @@ export default function App() {
 
         <Footer />
       </div>
+      </IntroShell>
     </ThemeProvider>
   );
 }

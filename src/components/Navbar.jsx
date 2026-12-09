@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import brandLogo from '../assets/images/crafture-logo.jpg';
 import ThemeToggle from './ThemeToggle.jsx';
 
 export default function Navbar() {
@@ -32,8 +31,7 @@ export default function Navbar() {
     <header className={`header ${isScrolled ? 'scrolled' : ''}`} role="banner" id="mainHeader">
       <div className="container nav-container">
         <a href="#hero" className="brand-logo" aria-label="Crafture Home" onClick={() => setIsDrawerOpen(false)}>
-          <img src={brandLogo} alt="Crafture Logo" className="brand-logo-img" width="36" height="36" />
-          <span className="brand-name">Crafture <span className="brand-accent">GPS</span></span>
+          <img src="/assets/images/crafture-logo.png" alt="Crafture Logo" className="brand-logo-img" width="136" height="40" />
         </a>
 
         {/* Desktop Navigation Links */}

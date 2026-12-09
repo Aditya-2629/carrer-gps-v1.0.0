@@ -1,0 +1,167 @@
+/* --- Opening Intro Splash (Crafture Logo + Walking Guy on Baseline) --- */
+.intro-splash {
+  --paper: #fafbf6;
+  --surface: #fff;
+  --ink: #142c23;
+  --green: #306b4e;
+  --line: #d0d9cf;
+  --tint: #eff3ea;
+  --mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+  overflow: hidden;
+  perspective: 1200px;
+  cursor: pointer;
+}
+.intro-aura {
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(48, 107, 78, 0.14) 0%, transparent 70%);
+  pointer-events: none;
+}
+.intro-horizon-grid {
+  position: absolute;
+  bottom: -12%;
+  left: -20%;
+  right: -20%;
+  height: 56%;
+  transform: rotateX(68deg);
+  transform-origin: bottom center;
+  background-image:
+    linear-gradient(to right, rgba(48, 107, 78, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(48, 107, 78, 0.14) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to top, black 10%, transparent 88%);
+  -webkit-mask-image: linear-gradient(to top, black 10%, transparent 88%);
+  pointer-events: none;
+}
+.intro-stage-frame {
+  position: absolute;
+  inset: clamp(18px, 4vw, 44px);
+  pointer-events: none;
+  z-index: 4;
+}
+.intro-cross {
+  position: absolute;
+  font: 400 18px/1 var(--mono);
+  color: var(--green);
+  opacity: 0.55;
+}
+.intro-cross.tl { top: 0; left: 0; }
+.intro-cross.tr { top: 0; right: 0; }
+.intro-cross.bl { bottom: 0; left: 0; }
+.intro-cross.br { bottom: 0; right: 0; }
+.intro-center-stage {
+  position: relative;
+  z-index: 10;
+  width: min(92vw, 760px);
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.intro-bars-svg {
+  position: absolute;
+  left: 2%;
+  top: 50%;
+  transform: translateY(-64%);
+  width: clamp(46px, 7vw, 76px);
+  height: auto;
+  z-index: 8;
+  pointer-events: none;
+}
+.intro-baseline-svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% + 34px);
+  width: 100%;
+  height: 110px;
+  z-index: 5;
+  pointer-events: none;
+}
+.intro-wordmark-layer {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  padding-inline: 24px;
+}
+.intro-wordmark-img {
+  width: min(76vw, 560px);
+  height: auto;
+  object-fit: contain;
+}
+.intro-mascot-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  padding-inline: 16px;
+}
+.intro-mascot-media {
+  width: min(86vw, 620px);
+  aspect-ratio: 3 / 1;
+  object-fit: contain;
+}
+.intro-caption-bar {
+  position: absolute;
+  bottom: -14px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  z-index: 15;
+}
+.intro-caption-bar span {
+  font: 600 0.76rem/1.2 var(--mono);
+  letter-spacing: 0.14em;
+  color: var(--green);
+}
+.intro-progress-line {
+  width: min(260px, 60vw);
+  height: 3px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+.intro-progress-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, #174c38, #58b947, #ff671b);
+}
+@media (max-width: 640px) {
+  .intro-bars-svg {
+    display: none;
+  }
+}
+.intro-skip-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 30;
+  padding: 9px 15px;
+  border-radius: 7px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.intro-skip-btn:hover {
+  border-color: var(--green);
+  background: var(--tint);
+}

@@ -1,5 +1,4 @@
 import React from 'react';
-import brandLogo from '../assets/images/crafture-logo.jpg';
 
 export default function Footer() {
   return (
@@ -7,8 +6,7 @@ export default function Footer() {
     <div className="container footer-container">
       
       <div className="footer-brand">
-        <img src={brandLogo} alt="Crafture Logo" className="footer-logo-img" width="28" height="28" />
-        <span className="footer-title">CRAFTURE <span className="brand-accent">GPS</span></span>
+        <img src="/assets/images/crafture-logo.png" alt="Crafture Logo" className="footer-logo-img" width="132" height="38" />
       </div>
 
       <nav aria-label="Footer Navigation" className="footer-nav">
