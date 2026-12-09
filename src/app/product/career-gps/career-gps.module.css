@@ -22,3 +22,14 @@
 @media(max-width:810px){.detailLayout{grid-template-columns:1fr}.detailLayout>.sectionTitle{padding-top:0}.fullReport .panel{min-height:0}}
 @media(max-width:600px){.signals,.comparison{grid-template-columns:1fr}.signals{gap:7px}.comparison{gap:9px}}
 @media(max-width:520px){.nav .productLogo{width:34px;height:34px}.nav .brandName{font-size:.91rem}.deepRoadmap li,.matchList>div{grid-template-columns:1fr;gap:2px}}
+
+.fullReport .clickCue{top:53%;left:63%;animation:report-pointer-travel .65s cubic-bezier(.2,.72,.28,1) both;z-index:5}
+.fullReport .clickCue::before{content:none}
+.fullReport [data-click=true] .clickCue::before{content:"";animation:report-click-ring .36s ease-out both}
+.fullReport [data-click=true] .clickCue svg{animation:report-pointer-press .33s ease-out both}
+.fullReport .panel{transition:transform .22s ease-out;transform-origin:center top}
+.fullReport .panel[data-report-push=true]{transform:scale(1.024)}
+@keyframes report-pointer-travel{from{transform:translate(29px,-19px);opacity:0}28%{opacity:1}to{transform:translate(0,0);opacity:1}}
+@keyframes report-click-ring{from{transform:scale(.45);opacity:1}to{transform:scale(1.6);opacity:0}}
+@keyframes report-pointer-press{0%{transform:scale(.88)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.fullReport .panel{transition:none;transform:none!important}}

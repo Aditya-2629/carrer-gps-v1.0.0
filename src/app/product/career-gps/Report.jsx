@@ -1,7 +1,9 @@
 'use client';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
 import s from './career-gps.module.css';
 
+const ReportTimeline=dynamic(()=>import('./ReportTimeline'),{ssr:false});
 const labels = ['Overview', 'Resume Lab', 'LinkedIn Studio'];
 const stages = [['Applications','6,000',100],['Recruiter screens','25',100],['Technical rounds','0',0]];
 
@@ -12,16 +14,18 @@ export default function Report({detailed=false}) {
   const [visible,setVisible] = useState(false), [reduced,setReduced] = useState(true);
   const [holding,setHolding] = useState(false), [focusInside,setFocusInside] = useState(false);
   const [pageVisible,setPageVisible] = useState(true);
-  const canPlay = !detailed && visible && pageVisible && !reduced && !paused && !holding && !focusInside;
+  const [loopScene,setLoopScene] = useState({active:0,cursor:-1,click:false});
+  const allowMotion = visible && pageVisible && !reduced && !paused && !holding && !focusInside;
+  const canPlay = !detailed && allowMotion;
+  const onLoopScene = useCallback(scene=>{setLoopScene(scene);setActive(scene.active);},[]);
   useEffect(() => {
-    if(detailed)return;
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const onMotion = () => setReduced(mq.matches);
     const onVisibility = () => setPageVisible(!document.hidden);
     onMotion();onVisibility();
     mq.addEventListener('change',onMotion);
     document.addEventListener('visibilitychange',onVisibility);
-    const observe = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting),{threshold:.35});
+    const observe = new IntersectionObserver(([entry]) => setVisible(detailed?entry.intersectionRatio>=.35:entry.isIntersecting),{threshold:.35});
     if(frame.current) observe.observe(frame.current);
     return () => {observe.disconnect();mq.removeEventListener('change',onMotion);document.removeEventListener('visibilitychange',onVisibility);};
   },[detailed]);
@@ -33,7 +37,8 @@ export default function Report({detailed=false}) {
     return () => {window.clearTimeout(click);window.clearTimeout(change);};
   },[active,canPlay]);
   function select(index) {setBeat(0);setPaused(true);setActive(index);}
-  const cue = canPlay && beat ? (active+1)%3 : -1;
+  const cue = detailed ? (allowMotion?loopScene.cursor:-1) : (canPlay && beat ? (active+1)%3 : -1);
+  const click = detailed && allowMotion && loopScene.click;
   function move(e) {
     const keys = {ArrowRight:(active+1)%3,ArrowLeft:(active+2)%3,Home:0,End:2};
     const next = keys[e.key];
@@ -41,11 +46,12 @@ export default function Report({detailed=false}) {
     e.preventDefault();select(next);tabs.current[next]?.focus();
   }
   return <section className={detailed?s.report+" "+s.fullReport:s.report} id={detailed?"full-example":"report"} ref={frame} aria-label="Interactive sample Career GPS report" onMouseEnter={()=>{setBeat(0);setHolding(true);}} onMouseLeave={()=>setHolding(false)} onFocus={()=>{setBeat(0);setFocusInside(true);}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocusInside(false);}}>
+    {detailed && visible && !reduced && !paused && <ReportTimeline playing={allowMotion} onScene={onLoopScene} />}
     <div className={s.reportBar}><span><b aria-hidden="true">↗</b> Career GPS <small>Report</small></span><strong>SAMPLE</strong></div>
     <div className={s.tabs} role="tablist" aria-label="Report views" onKeyDown={move}>
-      {labels.map((t,i)=><button ref={el => {tabs.current[i]=el;}} key={t} id={id+'-t'+i} type="button" role="tab" tabIndex={active===i?0:-1} aria-selected={active===i} aria-controls={id+'-panel'} data-cue={cue===i} onClick={()=>select(i)}>{t}{cue===i&&<i className={s.clickCue} aria-hidden="true"><svg viewBox="0 0 24 25" width="20" height="20"><path d="m3 2 16 11-8 1-3 8Z" fill="#daf982" stroke="#18392a" strokeWidth="1.6" strokeLinejoin="round"/></svg></i>}</button>)}
+      {labels.map((t,i)=><button ref={el => {tabs.current[i]=el;}} key={t} id={id+'-t'+i} type="button" role="tab" tabIndex={active===i?0:-1} aria-selected={active===i} aria-controls={id+'-panel'} data-cue={cue===i} data-click={click&&cue===i} onClick={()=>select(i)}>{t}{cue===i&&<i className={s.clickCue} aria-hidden="true"><svg viewBox="0 0 24 25" width="20" height="20"><path d="m3 2 16 11-8 1-3 8Z" fill="#daf982" stroke="#18392a" strokeWidth="1.6" strokeLinejoin="round"/></svg></i>}</button>)}
     </div>
-    <div className={s.panel} id={id+'-panel'} role="tabpanel" aria-labelledby={id+'-t'+active} tabIndex={0}>
+    <div className={s.panel} data-report-push={click} id={id+'-panel'} role="tabpanel" aria-labelledby={id+'-t'+active} tabIndex={0}>
       <div key={active} className={s.content} data-story-beat={active}>
         <div className={s.reportMeta}><span>Example candidate</span><span>Data Analyst · U.S.</span></div>
         {active===0 ? <>
