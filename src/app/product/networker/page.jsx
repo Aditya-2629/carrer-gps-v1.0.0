@@ -1,19 +1,40 @@
-import CraftureProductPreview from '../../../components/CraftureProductPreview';
+import Link from 'next/link';
+import Image from 'next/image';
+import logo from '../../../../public/assets/images/crafture-network-logo.jpg';
+import CampaignStory from './CampaignStory';
+import s from './network.module.css';
+
 export const metadata = {
-  title: 'Networker | LinkedIn Outreach Tools | Crafture',
-  description: 'Organize LinkedIn outreach and personalize messages with Networker by Crafture.',
-  robots: { index: false, follow: false },
-  alternates: { canonical: null },
+ title:'Crafture Network | LinkedIn & Email Outreach for Job Seekers',
+ description:'Build personal outreach for hiring managers and recruiters in a Chrome extension. Organize LinkedIn and Gmail steps, schedules, and follow-ups in one campaign.',
+ robots:{index:false,follow:false},
+ alternates:{canonical:null},
 };
-export default function NetworkerPage() {
-  return <CraftureProductPreview name="Networker" type="CRAFTURE / OUTREACH"
-    title="Make your LinkedIn outreach more personal."
-    description="Use a more organized approach to reaching out to hiring managers and starting professional conversations."
-    steps={[
-      ['Choose the people you want to reach', 'Start with a clear audience for your outreach.'],
-      ['Write a message that fits the person', 'Use relevant details and your real experience instead of a generic introduction.'],
-      ['Keep campaigns organized', 'Review how you’re approaching outreach in one place.'],
-    ]}
-    closing="The product demo and installation link will be added here once the access path has been verified."
-  />;
+const install=process.env.NEXT_PUBLIC_CRAFTURE_NETWORK_INSTALL_URL;
+const settings=[
+ ['◷','Set your schedule','Choose working days, hours, time zone and daily limits. Check what’s due in the queue.'],
+ ['✉','Connect Gmail','Choose a Gmail account for email steps alongside your LinkedIn outreach.'],
+ ['↗','Use Telegram','Connect the optional Telegram assistant for campaign updates and quick access on mobile.'],
+ ['✦','Connect an AI provider','Use the optional writing assistant for personal openers and reply drafts.'],
+ ['↧','Back up your work','Make a local backup or connect Google Drive for cloud backups.'],
+];
+export default function NetworkerPage(){
+ return <div className={s.site}>
+  <header className={s.frame}><nav className={s.nav} aria-label="Product navigation"><Link href="/homepage-preview#products" className={s.brand}><Image src={logo} className={s.logo} alt=""/>Crafture Network</Link><a className={s.navDemo} href="#campaign">Campaign demo</a><a className={s.primary} href="#get-network">Get Network ↗</a></nav></header>
+  <main>
+   <section className={s.frame+' '+s.hero} aria-labelledby="network-title">
+    <div><p className={s.kicker}><i aria-hidden="true"/> CRAFTURE NETWORK / CHROME EXTENSION</p><h1 id="network-title">Make the right connection. <em>Follow through.</em></h1><p className={s.lead}>Reach hiring managers and recruiters with a personal note. Organize LinkedIn and Gmail outreach, follow-ups, and your schedule in one campaign.</p><div className={s.actions}><a href="#campaign" className={s.primary}>See a campaign ↘</a><a href="#controls" className={s.secondary}>Explore controls</a></div></div>
+    <CampaignStory/>
+   </section>
+   <section className={s.frame+' '+s.strip} aria-label="Included with Crafture Network"><div><b>LinkedIn + Gmail</b><p>Two channels, one flow.</p></div><div><b>Personalized templates</b><p>Reuse the structure, not the same message.</p></div><div><b>Scheduling controls</b><p>Decide when campaign actions are queued.</p></div></section>
+   <section className={s.workflow}><div className={s.frame}><p className={s.kicker}>FROM CONTACT TO CAMPAIGN</p><h2>Keep the conversation in context.</h2><div className={s.rows}>
+    <article><span>01</span><h3>Build a focused list</h3><p>Save relevant hiring contacts to a campaign list or import a CSV you already have.</p></article>
+    <article><span>02</span><h3>Write for the person</h3><p>Use a personal detail and a short example of your work. Preview contact fields before using a template.</p></article>
+    <article><span>03</span><h3>Make follow-up part of the plan</h3><p>Put LinkedIn and Gmail steps in the sequence, add a wait between touches, and see what’s next in the queue.</p></article>
+   </div></div></section>
+   <section className={s.frame+' '+s.settings} id="controls"><div><p className={s.kicker}>SETTINGS &amp; INTEGRATIONS</p><h2>Your schedule, your setup.</h2><p className={s.lead}>Choose when a campaign runs and which accounts it uses. Pause the campaign if your plans change.</p></div><div className={s.settingsGrid}>{settings.map(([mark,title,copy])=><article key={title}><span aria-hidden="true">{mark}</span><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
+   <section className={s.end} id="get-network"><div className={s.frame+' '+s.endGrid}><div><p className={s.kicker}>GET THE EXTENSION</p><h2>Build your first outreach campaign.</h2>{install?<a href={install} className={s.primary}>Get the Chrome extension ↗</a>:<a href="#campaign" className={s.primary}>Explore the campaign demo ↗</a>}</div><div><details><summary>Is this a Chrome extension?</summary><p>Yes. Crafture Network runs as a Chrome extension. LinkedIn and Gmail steps use the accounts you connect or sign in to.</p></details><details><summary>Does this preview send anything?</summary><p>No. This page shows a sample campaign. It doesn’t connect to accounts, collect contacts or send messages.</p></details><details><summary>Can I run a campaign on just one channel?</summary><p>Yes. Set up LinkedIn-only or Gmail-only campaigns, or include both in a single sequence.</p></details></div></div></section>
+  </main>
+  <footer className={s.frame+' '+s.footer}><Link href="/homepage-preview#products">← Explore all Crafture products</Link><span>Crafture Network</span></footer>
+ </div>;
 }
