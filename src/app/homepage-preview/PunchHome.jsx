@@ -35,7 +35,7 @@ export default function PunchHome(){
       <section className={s.hero} id="hero" aria-labelledby="hero-title"><div className={s.wrap}>
         <div className={s.heroGrid+" "+story.heroGrid}><div className={s.heroCopy}>
           <p className={s.eyebrow}><span aria-hidden="true"/> U.S. Job Search Platform</p>
-          <h1 id="hero-title">A clearer U.S. job search. <em>From role to outreach.</em></h1>
+          <h1 id="hero-title">A <span className={s.heroWordGap}>clearer U.S.</span> job search. <em>From role to outreach.</em></h1>
           <p className={s.lead}>Find roles worth applying to, see what to fix, and reach the right hiring teams. Built from real U.S. recruiting experience.</p>
           <div className={s.actions}><Link className={s.primary} href="#products">Explore Products <Icon type="up"/></Link><Link className={s.secondary} href="#how-it-works">See How It Works <Icon type="down"/></Link></div>
         </div><div className={s.heroVisual}><CraftureStory/></div></div>
