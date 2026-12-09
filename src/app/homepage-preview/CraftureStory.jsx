@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import ApplicationMotion from './ApplicationMotion';
 import StorySequence from './StorySequence';
 import story from './crafture-story.module.css';
 import presentation from './preview.module.css';
@@ -29,25 +28,28 @@ const application = [
   {
     label: 'Job posting',
     title: 'Choose a role that fits',
+    evidence: <>Support Specialist · <mark>Triage incoming support tickets</mark>.</>,
     guidance: 'Compare responsibilities with projects you’ve done. Similar titles can mean different work, so narrow your search if the responsibilities don’t fit.',
   },
   {
     label: 'Resume and LinkedIn',
     title: 'Show the same work in both places',
+    evidence: <>“<mark>Triaged customer support tickets</mark> and routed urgent issues.”</>,
     guidance: 'Feature the relevant project or responsibility near the top of both, so a recruiter can see the connection quickly.',
   },
   {
     label: 'Recruiter outreach',
     title: 'Give the message a reason',
+    evidence: <>“Hi Jordan, I saw your Support Specialist opening. I’ve <mark>triaged support tickets</mark> and would love to learn how your team handles urgent requests.”</>,
     guidance: 'Name the role or team, explain why you’re reaching out, and mention one relevant thing you’ve done.',
   },
 ];
 
 const audiences = [
-  ['First professional role in the U.S.', 'Pick one project, internship, or class assignment that matches a responsibility in the job posting. Add it near the top of your resume.'],
-  ['Changing roles or specialties', 'Compare one target job posting with work you’ve already done. Lead with a task you’ve handled that the new role also asks for.'],
-  ['Returning to work after a break', 'Pick one project from before your break that’s relevant to your target role. Put it near the top of your resume so it’s easy to find.'],
-  ['Factoring in work authorization', 'Check each posting for work authorization or sponsorship language before tailoring your application. If it’s unclear, ask the recruiter.'],
+  ['First professional role in the U.S.', 'Use coursework, projects, or internships to show what you can do.'],
+  ['Changing roles or specialties', 'Identify the work and skills you can bring into a new role.'],
+  ['Returning to work after a break', 'Bring the experience most relevant to your next role into view.'],
+  ['Factoring in work authorization', 'Focus your search on roles that fit your work authorization needs.'],
 ];
 
 export default function CraftureStory() {
@@ -62,8 +64,8 @@ export default function CraftureStory() {
           <ul className={story.audienceList} role="list">
             {audiences.map(([title, guidance]) => (
               <li key={title} className={story.audienceCard}>
-                <h3 className={story.audienceHeading}>{title}</h3>
-                <p className={story.guidance}><strong>First step:</strong> {guidance}</p>
+                <h3>{title}</h3>
+                <p className={story.guidance}>{guidance}</p>
               </li>
             ))}
           </ul>
@@ -97,16 +99,16 @@ export default function CraftureStory() {
       <section className={story.practical} aria-labelledby="crafture-practical">
         <div className={story.wrap}>
           <h2 id="crafture-practical">Make your next application more specific.</h2>
-          <ApplicationMotion />
-          <ol className={story.applicationGuidance}>
-            {application.map(({ label, title, guidance }) => (
-              <li key={label} className={story.beat}>
+          <StorySequence label="Application walkthrough" interval={4200}>
+            {application.map(({ label, title, evidence, guidance }) => (
+              <article key={label} className={story.beat}>
                 <p className={story.beatLabel}>{label}</p>
                 <h3>{title}</h3>
+                <blockquote className={story.sample}>{evidence}</blockquote>
                 <p className={story.guidance}>{guidance}</p>
-              </li>
+              </article>
             ))}
-          </ol>
+          </StorySequence>
         </div>
       </section>
     </>

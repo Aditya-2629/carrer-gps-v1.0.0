@@ -18,12 +18,12 @@ const demos = {
   },
   network: {
     name: 'Networker',
-    label: 'Sample LinkedIn campaign',
-    seconds: 4,
+    label: 'Sample outreach',
+    seconds: 3.5,
     steps: [
-      { tab: 'Create', title: 'New campaign: Inventory Analyst outreach', copy: 'Start a LinkedIn campaign for the roles you’re targeting.' },
-      { tab: 'Audience', title: 'Add hiring managers and HR contacts', copy: 'Choose who should receive your outreach and add the message you want to send.' },
-      { tab: 'Launch', title: 'Campaign launched', copy: 'Networker sends the outreach through your campaign. Example message to Taylor: “I saw your inventory analyst opening and would love to connect.”' },
+      { tab: 'Pick', title: 'Taylor · Hiring manager', copy: 'Taylor’s team is hiring an inventory analyst.' },
+      { tab: 'Personalize', title: 'Connect your work to the opening', copy: 'Mention your weekly inventory checks and ask about the role.' },
+      { tab: 'Review', title: 'LinkedIn draft · Unsent', copy: 'Hi Taylor, I saw your inventory analyst opening. I’ve done weekly stock checks and would love to hear about the role.' },
     ],
   },
 };
@@ -66,6 +66,7 @@ export default function ProductDemo({ product }) {
   const [canAnimate, setCanAnimate] = useState(false);
   const [visible, setVisible] = useState(false);
   const [size, setSize] = useState(null);
+  const [paused, setPaused] = useState(false);
   const [ready, setReady] = useState(false);
   const [selected, setSelected] = useState(0);
 
@@ -105,9 +106,9 @@ export default function ProductDemo({ product }) {
 
   const showPlayer = canAnimate && ready && size?.width > 0 && size.height > 0;
   useEffect(() => {
-    if (showPlayer && visible) player.current?.play();
+    if (showPlayer && visible && !paused) player.current?.play();
     else player.current?.pause();
-  }, [showPlayer, visible]);
+  }, [showPlayer, visible, paused]);
 
   const fps = 30;
 
@@ -124,13 +125,17 @@ export default function ProductDemo({ product }) {
           </div>
         ) : <DemoPanel demo={demo} index={selected} />}
       </div>
-      {!showPlayer && <div className={styles.controls}>
-        {demo.steps.map(({ tab }, index) => (
+      <div className={styles.controls}>
+        {showPlayer ? (
+          <button type="button" onClick={() => setPaused(!paused)}>{paused ? 'Play example' : 'Pause example'}</button>
+        ) : (
+          demo.steps.map(({ tab }, index) => (
             <button key={tab} type="button" aria-pressed={selected === index} onClick={() => {
               setSelected(index);
             }}>{tab}</button>
-        ))}
-      </div>}
+          ))
+        )}
+      </div>
       {showPlayer && (
         <figcaption className={styles.transcript}>
           {demo.steps.map(({ title, before, copy }) => <p key={title}>{title}. {before && before + ' '}{copy}</p>)}

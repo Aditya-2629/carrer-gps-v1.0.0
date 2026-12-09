@@ -15,7 +15,6 @@ export default function CareerGpsPage() {
       ['Resume Lab', 'Find gaps between what your target roles ask for and the real experience your resume shows.'],
       ['LinkedIn', 'Get suggestions for your headline and About section based on the types of roles you want.'],
     ]}
-    action={{ label: 'Start the free Career GPS check', href: 'https://carrer-gps-asess.onrender.com/' }}
     closing="Start with a preview. After you speak with the Crafture team, we’ll email your full free report and a tailored, ATS-friendly resume."
   >
     <ResumeComparison />

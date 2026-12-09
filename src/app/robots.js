@@ -1,5 +1,5 @@
 export default function robots() {
-  const siteUrl = 'https://www.crafture.me';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://careergps.io';
 
   return {
     rules: {
