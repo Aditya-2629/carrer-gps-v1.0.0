@@ -1,0 +1,125 @@
+export const brief = {
+  "pain": [
+    {
+      "k": "ATS-hostile résumé",
+      "h": "My résumé isn’t getting through",
+      "body": "Check whether hiring software can read your résumé and whether your bullets show the experience the role asks for."
+    },
+    {
+      "k": "Weak LinkedIn SEO",
+      "h": "Recruiters aren’t finding me",
+      "body": "Make your target role and relevant skills easier to spot in your LinkedIn profile."
+    },
+    {
+      "k": "Wrong job targets",
+      "h": "I’m applying to the wrong roles",
+      "body": "Compare the job’s requirements with the experience you can show before you apply."
+    },
+    {
+      "k": "No recruiter outreach",
+      "h": "I apply without contacting recruiters",
+      "body": "Give a relevant recruiter a short introduction that connects your experience to the opening."
+    },
+    {
+      "k": "Poor networking",
+      "h": "I don’t know who to ask for a referral",
+      "body": "Start with someone who knows the team or the role and make your ask specific."
+    },
+    {
+      "k": "Weak interview prep",
+      "h": "I’m preparing too broadly",
+      "body": "Use the job description to pick which stories and technical skills to practice."
+    },
+    {
+      "k": "No follow-up system",
+      "h": "My follow-ups slip through",
+      "body": "Keep the next follow-up date beside each recruiter conversation."
+    },
+    {
+      "k": "Disconnected tools",
+      "h": "My job search is scattered",
+      "body": "Keep target roles, résumé work and next steps in the same workflow."
+    }
+  ],
+  "comparison": [
+    {
+      "name": "Which job do I apply to?",
+      "before": "Browse tabs and apply because the title looks right.",
+      "after": "Shortlist a Data Analyst role because it asks for SQL reporting experience you can show."
+    },
+    {
+      "name": "What do I send?",
+      "before": "Send the same “Worked on weekly reports” bullet.",
+      "after": "Use Career GPS to see what to improve, then show the SQL reporting work and who it helped."
+    },
+    {
+      "name": "What happens after I apply?",
+      "before": "Leave the application in a spreadsheet and look up the recruiter again later.",
+      "after": "Use Crafture Network to draft a role-specific intro and set the next follow-up date."
+    }
+  ],
+  "products": [
+    {
+      "name": "Career GPS",
+      "lead": "Find what to fix first.",
+      "copy": "Review your résumé and LinkedIn against 90+ live U.S. job descriptions. Get a report with gaps to address and a seven-day plan for what to fix first.",
+      "preview": "A sample report with “Résumé clarity,” “LinkedIn positioning” and “This week’s priorities.”",
+      "link": "/product/career-gps"
+    },
+    {
+      "name": "Crafture Network",
+      "lead": "Give recruiter conversations a next step.",
+      "copy": "Plan personalized introductions and referral requests, and keep track of when to follow up.",
+      "preview": "A sample campaign with “Intro draft,” “Referral ask” and “Follow up Friday.”",
+      "link": "/product/networker"
+    }
+  ],
+  "why": [
+    {
+      "name": "Live job-market data",
+      "lead": "Match your profile to real roles.",
+      "copy": "Career GPS compares your résumé and LinkedIn against 90+ live U.S. job descriptions to show where your evidence is strong and what to improve."
+    },
+    {
+      "name": "Clear next steps",
+      "lead": "Know what to fix this week.",
+      "copy": "Use a seven-day plan to tackle your first priorities and a 30/60/90-day roadmap for the rest of the search."
+    },
+    {
+      "name": "Recruiting expertise",
+      "lead": "Built from real recruiting experience.",
+      "copy": "Crafture brings 8+ years in U.S. recruiting and staffing and experience placing 3,000+ candidates across domains."
+    }
+  ],
+  "reviews": [
+    [
+      "They helped me understand what I was missing in my job search and gave me clear guidance to improve.",
+      "Rudrani V",
+      "https://www.google.com/maps/contrib/111656046378392026465/reviews?hl=en-IN"
+    ],
+    [
+      "The weekly detailed discussions make a big difference because I always know what I should focus on next in my job search.",
+      "Alekya",
+      "https://www.google.com/maps/contrib/105274928390625510121/reviews?hl=en-IN"
+    ]
+  ],
+  "faqs": [
+    [
+      "Who is Crafture for?",
+      "Crafture is for professionals pursuing U.S. roles in areas such as software engineering, data, product and business analysis."
+    ],
+    [
+      "What’s the difference between Career GPS and Crafture Network?",
+      "Career GPS helps you see what to improve in your résumé, LinkedIn and job search plan. Crafture Network focuses on recruiter introductions, referral requests and follow-ups."
+    ],
+    [
+      "Can I start with a free assessment?",
+      "Yes. The initial Career GPS assessment is free. Visit the Career GPS page to see what the assessment includes and start when you’re ready."
+    ],
+    [
+      "Where does human guidance fit?",
+      "Crafture’s coaching options cover areas such as job-search strategy, résumé feedback and interview prep. See the relevant product page for current options."
+    ]
+  ]
+};
+
