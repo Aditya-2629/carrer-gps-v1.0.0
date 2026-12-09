@@ -52,7 +52,7 @@ export default function PunchHome(){
       <section className={s.workflow} id="how-it-works" aria-labelledby="workflow-title"><div className={s.wrap}>
         <div className={s.sectionHead}><p className={s.eyebrow}>02 / How it works</p><h2 id="workflow-title">See what changes when you know where you’re stuck.</h2><p>See the stage where progress stops, then make the next application stronger with experience you can show.</p></div>
         <PunchMotion kind="compare" />
-        <div className={s.walk}><div><p className={s.eyebrow}>Walkthrough / Crafture</p><ol>
+        <div className={s.walk}><div><p className={s.eyebrow}>Walkthrough with Crafture</p><ol>
           {steps.map(([name,tip,example])=><li key={name}><h3>{name}</h3><p>{tip}</p><details><summary>See the example text</summary><p>{example}</p></details></li>)}
         </ol></div><PunchMotion kind="journey"/></div>
       </div></section>

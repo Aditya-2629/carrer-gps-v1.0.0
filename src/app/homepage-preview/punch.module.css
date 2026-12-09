@@ -292,8 +292,8 @@
 .hero::before{top:4%;right:3%}
 .pain::before,.why::before{
   top:10px;right:0;width:min(37%,520px);height:clamp(100px,24vw,330px);
-  background-image:linear-gradient(to right,#6f906c79 1px,transparent 1px),linear-gradient(to bottom,#6f906c79 1px,transparent 1px);
-  background-size:26px 26px;mask-image:radial-gradient(ellipse 76% 78% at 94% 17%,#000,transparent 82%);opacity:.19
+  background-image:radial-gradient(circle,#527b4fac 1px,transparent 1.6px);
+  background-size:17px 17px;mask-image:radial-gradient(ellipse 76% 78% at 94% 17%,#000,transparent 82%);opacity:.19
 }
 .why::before{top:auto;bottom:0;mask-image:radial-gradient(ellipse 82% 70% at 96% 82%,#000,transparent 86%)}
 .workflow::before,.close::before{
