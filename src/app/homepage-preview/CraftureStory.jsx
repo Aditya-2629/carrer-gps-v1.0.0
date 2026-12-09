@@ -59,12 +59,6 @@ const audiences = [
   ]
 ];
 
-const otherSituations = [
-  ['Changing roles or specialties', 'Compare one target job posting with work you’ve already done. Lead with a task you’ve handled that the new role also asks for.'],
-  ['Returning to work after a break', 'Pick one project from before your break that’s relevant to your target role. Put it near the top of your resume so it’s easy to find.'],
-  ['Factoring in work authorization', 'Check each posting for work authorization or sponsorship language before tailoring your application. If it’s unclear, ask the recruiter.'],
-];
-
 export default function CraftureStory() {
   return (
     <>
@@ -88,12 +82,6 @@ export default function CraftureStory() {
               </li>
             ))}
           </AudienceReveal>
-          <p className={story.notesLabel}>Also useful if you’re…</p>
-          <ul className={story.audienceNotes} role="list" aria-label="Other job search situations">
-            {otherSituations.map(([title,guidance])=>(
-              <li key={title}><strong>{title}:</strong> {guidance}</li>
-            ))}
-          </ul>
         </div>
       </section>
       <section id="why" className={story.section} aria-labelledby="crafture-approach">
