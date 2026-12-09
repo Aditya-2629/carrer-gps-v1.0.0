@@ -31,20 +31,22 @@ export default function CareerGpsPage() {
         </div>
         <Report />
       </section>
-      <section className={s.shell+' '+s.deliverables} aria-labelledby="inside-title">
-        <div className={s.sectionTitle}><p className={s.kicker}>WHAT YOU GET</p><h2 id="inside-title">A plan, not just a score.</h2><p>Three parts of the report, one clear next step.</p></div>
-        <div className={s.deliverableGrid}>
-          <article className={s.deliverable}><p className={s.kicker}>01 / OVERVIEW</p><h3>Know what to fix this week.</h3><p>See your top priority and a 30-, 60-, and 90-day roadmap.</p>
-            <div className={s.sampleCard}><span>THIS WEEK · EXAMPLE</span><b>Practice one strong project story</b><ol className={s.roadmap} aria-label="Example job-search roadmap"><li><b>30 days</b>Test your pitch</li><li><b>60 days</b>Build skill evidence</li><li><b>90 days</b>Review progress</li></ol></div>
-          </article>
-          <article className={s.deliverable}><p className={s.kicker}>02 / RESUME LAB</p><h3>Show proof, not just skills.</h3><p>See what’s missing and how a STAR rewrite makes your real work clearer.</p>
-            <div className={s.sampleCard}><span>BEFORE · EXAMPLE</span><p>Helped with weekly reporting.</p><span>AFTER · STAR REWRITE</span><p><mark>Reconciled order data with SQL</mark> and flagged discrepancies before the weekly operations review.</p></div>
-          </article>
-          <article className={s.deliverable}><p className={s.kicker}>03 / LINKEDIN STUDIO</p><h3>Make your target role clear.</h3><p>Get headline and About suggestions grounded in your experience.</p>
-            <div className={s.sampleCard}><span>HEADLINE · EXAMPLE</span><b>Data Analyst | SQL and Operations Reporting</b><span>ABOUT · OPENING</span><p>I use SQL to turn order data into weekly reports that help teams spot discrepancies.</p></div>
-          </article>
+      <section className={s.shell+' '+s.signals} aria-label="What Career GPS checks">
+        <article><span className={s.signalMark} aria-hidden="true">✓</span><div><b>100+ resume checks</b><p>From ATS readability to relevant skills and the evidence behind them.</p></div></article>
+        <article><span className={s.signalMark} aria-hidden="true">◎</span><div><b>Real U.S. job descriptions</b><p>Compare your experience with what employers ask for. Market scans can cover 90+ postings; coverage varies by role.</p></div></article>
+        <article><span className={s.signalMark} aria-hidden="true">in</span><div><b>A separate LinkedIn review</b><p>See how your headline, About section, and resume tell the same story.</p></div></article>
+      </section>
+      <section className={s.shell+' '+s.compare} aria-labelledby="compare-title">
+        <div className={s.sectionTitle}><p className={s.kicker}>WHAT CHANGES</p><h2 id="compare-title">Stop sending more of the same.</h2><p>One example: a candidate is getting recruiter calls but not reaching the technical round.</p></div>
+        <div className={s.comparison}>
+          <article className={s.before}><p className={s.kicker}>BEFORE</p><h3>More applications. Same unknown.</h3><ol className={s.compareSteps}><li><i aria-hidden="true">01</i><span>Send the same resume again.</span></li><li><i aria-hidden="true">02</i><span>List SQL without a project to back it up.</span></li><li><i aria-hidden="true">03</i><span>Take another screen without a clear example ready.</span></li></ol></article>
+          <article className={s.after}><p className={s.kicker}>WITH CAREER GPS</p><h3>One bottleneck. Three useful moves.</h3><ol className={s.compareSteps}><li><i aria-hidden="true">✓</i><span>Focus on the recruiter screen first.</span></li><li><i aria-hidden="true">✓</i><span>Show the real SQL project on your resume.</span></li><li><i aria-hidden="true">✓</i><span>Practice explaining that project in 60 seconds.</span></li></ol></article>
         </div>
       </section>
+      <section className={s.detailSection} aria-labelledby="inside-title"><div className={s.shell+' '+s.detailLayout}>
+        <div className={s.sectionTitle}><p className={s.kicker}>INSIDE THE REPORT</p><h2 id="inside-title">A plan, not just a score.</h2><p>Explore one sample report. See how a market signal turns into a resume change, a clearer LinkedIn profile, or a task you can do this week.</p></div>
+        <Report detailed />
+      </div></section>
       <section className={s.process} aria-labelledby="process-title"><div className={s.shell}>
         <div className={s.sectionTitle}><p className={s.kicker}>HOW TO GET IT</p><h2 id="process-title">From assessment to action.</h2></div>
         <ol className={s.steps}>
