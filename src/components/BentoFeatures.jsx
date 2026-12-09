@@ -24,6 +24,7 @@ export default function BentoFeatures() {
               <div className="bento-icon-wrap icon-emerald">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
               </div>
+              <img className="comparison-tool-logo" src="/assets/images/crafture-gps-logo.jpg" width="48" height="48" alt="Crafture Career GPS" loading="lazy" />
               <h3 className="bento-title">ATS Analyzer & Resume Optimization</h3>
               <p className="bento-desc">
                 Instant parsing simulator identifies format faults, keyword gaps, and semantic alignment against USA target jobs. Keeps your resume tailored continuously.
@@ -73,6 +74,7 @@ export default function BentoFeatures() {
               <div className="bento-icon-wrap icon-emerald">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
               </div>
+              <img className="comparison-tool-logo" src="/assets/images/crafture-network-logo.jpg" width="48" height="48" alt="Crafture Networker" loading="lazy" />
               <h3 className="bento-title">Job Search & Outreach</h3>
               <p className="bento-desc">
                 Background scraper scans corporate portals, maps hiring managers, and sends outbound templates 24/7.

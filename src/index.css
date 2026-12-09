@@ -4263,3 +4263,5 @@ img, svg {
   background: #ffffff;
   border-color: rgba(255, 255, 255, 0.25);
 }
+
+.comparison-tool-logo { display: block; width: 48px; height: 48px; object-fit: contain; border-radius: 10px; margin-bottom: 10px; }
