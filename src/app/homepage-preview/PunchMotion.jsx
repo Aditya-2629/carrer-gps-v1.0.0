@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import s from './punch.module.css';
 import Icon from './PunchIcon';
+import JourneyStage from './PunchJourney';
 const MotionPlayer = dynamic(() => import('./PunchPlayer'), { ssr:false });
 
 export const demo = {
@@ -29,37 +30,47 @@ export default function PunchMotion({ kind }) {
   const host=useRef(null);
   const [mobile,setMobile]=useState(false),[reduced,setReduced]=useState(true);
   const [run,setRun]=useState(0),[focus,setFocus]=useState(-1);
-  const [started,setStarted]=useState(false);
   useEffect(()=>{
     const m=matchMedia('(max-width: 720px)'), r=matchMedia('(prefers-reduced-motion: reduce)');
     const sync=()=>{setMobile(m.matches);setReduced(r.matches);if(r.matches)setRun(0);};
     sync();m.addEventListener('change',sync);r.addEventListener('change',sync);
     return()=>{m.removeEventListener('change',sync);r.removeEventListener('change',sync);};
   },[]);
+  const played=useRef(false);
   useEffect(()=>{
-    if(kind!=='hero'||reduced||mobile||!host.current||typeof IntersectionObserver==='undefined')return;
+    if(reduced||!host.current||typeof IntersectionObserver==='undefined')return;
     const node=host.current;
-    let visible=false, timer;
+    let visible=false,timer;
     const start=()=>{
       clearTimeout(timer);
-      if(!visible||document.querySelector('[data-crafture-intro]'))return;
-      timer=setTimeout(()=>{setStarted(true);setRun(r=>r||1);},180);
+      if(!visible||played.current||document.querySelector('[data-crafture-intro]'))return;
+      timer=setTimeout(()=>{
+        if(played.current)return;
+        played.current=true;
+        setFocus(-1);
+        setRun(1);
+      },180);
     };
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;start();},{threshold:.45});
     observer.observe(node);
     window.addEventListener('crafture:intro-end',start);
     return()=>{clearTimeout(timer);observer.disconnect();window.removeEventListener('crafture:intro-end',start);};
-  },[kind,mobile,reduced]);
+  },[reduced]);
+  const activate=()=>{
+    played.current=true;
+    setFocus(-1);
+    setRun(v=>v+1);
+  };
   const showPlayer=run>0&&!reduced&&focus===-1;
   const w=mobile?380:570, h=kind==='journey'?(mobile?350:390):(mobile?305:330);
   return <div ref={host} className={s.motion} style={{'--stage-ratio':w+'/'+h}} data-motion={kind}>
     <div className={s.stage}>
-      <MotionSurface kind={kind} focus={focus} />
+      {kind==='journey'?<JourneyStage/>:<MotionSurface kind={kind} focus={focus} />}
       {showPlayer&&<div className={s.animated} aria-hidden="true"><MotionPlayer key={run+'-'+w} kind={kind} frames={demo[kind].frames} width={w} height={h} /></div>}
+      {!reduced&&<button type="button" className={s.stageTarget} onClick={activate} aria-label={`Play ${demo[kind].title} animation`} />}
     </div>
-    <div className={s.motionBar}>
+    {kind==='hero'&&<div className={s.motionBar}>
       {kind==='hero'&&<div className={s.stateControls} aria-label="Inspect the example workflow">{demo.hero.labels.map((label,i)=><button key={label} type="button" aria-pressed={focus===i} onClick={()=>{setRun(0);setFocus(focus===i?-1:i);}}>{label}</button>)}</div>}
-      {!reduced&&!started&&<button className={s.play} type="button" onClick={()=>{setStarted(true);setFocus(-1);setRun(1);}}>Play example <Icon type="play"/></button>}
-    </div>
+    </div>}
   </div>;
 }
