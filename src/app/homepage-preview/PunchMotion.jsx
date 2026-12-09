@@ -29,6 +29,7 @@ export default function PunchMotion({ kind }) {
   const host=useRef(null);
   const [mobile,setMobile]=useState(false),[reduced,setReduced]=useState(true);
   const [run,setRun]=useState(0),[focus,setFocus]=useState(-1);
+  const [started,setStarted]=useState(false);
   useEffect(()=>{
     const m=matchMedia('(max-width: 720px)'), r=matchMedia('(prefers-reduced-motion: reduce)');
     const sync=()=>{setMobile(m.matches);setReduced(r.matches);if(r.matches)setRun(0);};
@@ -42,7 +43,7 @@ export default function PunchMotion({ kind }) {
     const start=()=>{
       clearTimeout(timer);
       if(!visible||document.querySelector('[data-crafture-intro]'))return;
-      timer=setTimeout(()=>setRun(r=>r||1),180);
+      timer=setTimeout(()=>{setStarted(true);setRun(r=>r||1);},180);
     };
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;start();},{threshold:.45});
     observer.observe(node);
@@ -58,7 +59,7 @@ export default function PunchMotion({ kind }) {
     </div>
     <div className={s.motionBar}>
       {kind==='hero'&&<div className={s.stateControls} aria-label="Inspect the example workflow">{demo.hero.labels.map((label,i)=><button key={label} type="button" aria-pressed={focus===i} onClick={()=>{setRun(0);setFocus(focus===i?-1:i);}}>{label}</button>)}</div>}
-      {!reduced&&<button className={s.play} type="button" onClick={()=>{setFocus(-1);setRun(v=>v+1);}}>{run?'Replay example':'Play example'} <Icon type="play"/></button>}
+      {!reduced&&!started&&<button className={s.play} type="button" onClick={()=>{setStarted(true);setFocus(-1);setRun(1);}}>Play example <Icon type="play"/></button>}
     </div>
   </div>;
 }
