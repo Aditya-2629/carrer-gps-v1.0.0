@@ -239,7 +239,10 @@
 .reviewDots button[aria-current=true]::before{width:16px;border-radius:4px;background:#255c38}
 @media(max-width:720px){.reviewTrack{grid-auto-columns:100%;gap:9px}.reviewArrows button{width:36px;height:36px}}
 
-.reviewAuthor .reviewAvatar{width:38px;height:38px;min-width:38px;flex:0 0 38px;font-size:0;border-radius:50%;padding:0;background-image:url('/assets/images/review-illustrations.webp');background-size:300% 200%;background-repeat:no-repeat;border:1px solid #cad9bc}
+.reviewAuthor .reviewAvatar{width:38px;height:38px;min-width:38px;flex:0 0 38px;font-size:.78rem;font-weight:850;letter-spacing:.035em;border-radius:50%;padding:0;color:#224b34;background:#e4f0d9;border:1px solid #c7d9b8}
+.reviewAvatar[data-initial="1"],.reviewAvatar[data-initial="4"]{background:#e5f1ed;border-color:#c5dacf;color:#205748}
+.reviewAvatar[data-initial="2"]{background:#f5ead7;border-color:#e2d1ae;color:#634725}
+.reviewAvatar[data-initial="3"]{background:#ebeed5;border-color:#d6ddb3;color:#44552b}
 
 /* Light landing sections; keep the in-product screens dark for contrast. */
 .pain{background:#eaf2e2;color:var(--ink);border-block:1px solid #d8e4d0}
@@ -256,4 +259,3 @@
 .product>p,.product[data-product=network]>p{color:#354f40}
 .pain :focus-visible,.products :focus-visible{outline-color:#17633a}
 
-.reviewHead .reviewImageNote{font-size:.78rem;color:#506354;margin-top:.4rem;line-height:1.35}
