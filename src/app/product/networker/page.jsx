@@ -11,7 +11,7 @@ export const metadata = {
  alternates:{canonical:null},
 };
 const whatsappNumber='918401749316';
-const requestText='Hey Aditya! I’d like to try Crafture Network. Could you share access to the Chrome extension?';
+const requestText='Hey Crafture team, I’d like to try Crafture Network. Could you share access to the Chrome extension?';
 const requestUrl=/^[1-9]\d{7,14}$/.test(whatsappNumber)
  ? 'https://wa.me/'+whatsappNumber+'?text='+encodeURIComponent(requestText)
  : null;
