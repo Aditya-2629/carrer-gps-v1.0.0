@@ -12,7 +12,7 @@ export const demo = {
   gps: { title:'Career GPS report', tag:'Example preview', frames:150, labels:['Inputs','Sample report','This week’s priority'], values:['Software Engineer · Resume + LinkedIn','Resume clarity · LinkedIn positioning','Show the API you built and why it mattered'] },
   pain: { title:'Find where the search got stuck', tag:'Example workflow', frames:180, labels:['Role fit','Evidence','Follow-through'], values:['Compare the requirements','Find the experience you can show','Pick the next action'] },
   proof: { title:'From job description to plan', tag:'Example report', frames:195, labels:['Job requirement','What the report finds','This week’s action'], values:['Inventory reconciliation','Stock-count experience is hard to spot','Add a concrete inventory example'] },
-  network: { title:'Outreach campaign', tag:'Example preview', frames:150, labels:['Target role','Recruiter message','Next action'], values:['Product Manager · Recruiter contact','Personalized intro · Referral ask · Draft','Launch campaign'] }
+  network: { title:'Outreach campaign', tag:'Example preview', frames:150, labels:['Audience · Product Manager role','Channels','Next action'], values:['Hiring managers and HR teams','LinkedIn and email outreach','Launch campaign'] }
 };
 
 export function MotionSurface({ kind, visualStyle, active=-1, focus=-1, values, labels, phase, progress=1 }) {

@@ -68,8 +68,8 @@ export const brief = {
     },
     {
       "name": "Crafture Network",
-      "lead": "Give recruiter conversations a next step.",
-      "copy": "Plan personalized introductions and referral requests, and keep track of when to follow up.",
+      "lead": "Reach hiring teams on LinkedIn and email.",
+      "copy": "Build outreach campaigns for hiring managers and HR teams. Pick your contacts, personalize your introduction, and launch your campaign.",
       "preview": "A sample campaign with “Intro draft,” “Referral ask” and “Follow up Friday.”",
       "link": "/product/networker"
     }
@@ -135,7 +135,7 @@ export const brief = {
     ],
     [
       "What’s the difference between Career GPS and Crafture Network?",
-      "Career GPS helps you see what to improve in your resume, LinkedIn and job search plan. Crafture Network focuses on recruiter introductions, referral requests and follow-ups."
+      "Career GPS helps you see what to improve in your resume, LinkedIn and job search plan. Crafture Network lets job seekers run LinkedIn and email outreach campaigns for hiring managers and HR teams."
     ],
     [
       "Can I start with a free assessment?",
