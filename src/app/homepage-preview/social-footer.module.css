@@ -1,0 +1,11 @@
+.social{flex:1 1 100%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #d8dfd0;padding-top:16px}
+.label{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;color:#183927;font-size:.8rem;font-weight:800}
+.label small{font-size:.74rem;font-weight:600;color:#546357}
+.social ul{display:flex;list-style:none;gap:6px;flex-wrap:wrap;padding:0;margin:0}
+.social button{width:44px;height:44px;display:grid;place-items:center;cursor:pointer;color:#244330;border:1px solid #cbd6c8;background:#fbfaf4;border-radius:50%;transition:background 150ms,color 150ms}
+.social button:hover,.social button:focus-visible{color:#14251d;background:#d8efbb}
+.social svg{width:17px;height:17px}
+@media(max-width:480px){.social{width:100%;align-items:flex-start;flex-direction:column}.social ul{gap:4px}}
+@media(prefers-reduced-motion:reduce){.social button{transition:none}}
+
+.layout{flex-wrap:wrap}

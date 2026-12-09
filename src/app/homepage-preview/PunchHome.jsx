@@ -3,6 +3,8 @@ import Image from 'next/image';
 import IntroShell from './IntroShell';
 import PunchMotion from './PunchMotion';
 import PunchReviewCarousel from './PunchReviewCarousel';
+import PunchSocials from './PunchSocials';
+import social from './social-footer.module.css';
 import { PunchMobileMenu, PrepLink } from './PunchInteractions';
 import Icon from './PunchIcon';
 import { brief } from './punch-copy';
@@ -84,6 +86,6 @@ export default function PunchHome(){
 
       <section className={s.close}><div className={s.wrap}><h2>Start with the part of your search that needs work.</h2><p>Find out what to fix with Career GPS, or explore Crafture Network for outreach and follow-ups.</p><Link href="#products" className={s.primary}>Explore Products <Icon type="up"/></Link></div></section>
     </main>
-    <footer className={s.footer}><div className={s.wrap}><Brand/><nav aria-label="Footer"><Link href="/product/career-gps">Career GPS</Link><Link href="/product/networker">Crafture Network</Link>{nav.filter(([label])=>label!=='Products').map(([x,h])=><Link key={h} href={h}>{x}</Link>)}</nav></div></footer>
+    <footer className={s.footer}><div className={s.wrap+" "+social.layout}><Brand/><nav aria-label="Footer"><Link href="/product/career-gps">Career GPS</Link><Link href="/product/networker">Crafture Network</Link>{nav.filter(([label])=>label!=='Products').map(([x,h])=><Link key={h} href={h}>{x}</Link>)}</nav><PunchSocials/></div></footer>
   </IntroShell></div>;
 }
