@@ -8,13 +8,13 @@ const facts=[
 ];
 
 export default function CompareAtAGlance({motion=[0,0,0]}){
- return <div className={s.glance} data-demo="compare" aria-label="Three Career GPS before-and-after examples">
+ return <div className={s.glance} data-demo="compare" aria-label="Three Crafture before-and-after examples">
    {facts.map(({icon,title,before,after,note},i)=><article key={title} className={s.glanceCard} data-glance-card={i}>
     <header><Icon type={icon}/><h3>{title}</h3></header>
     <div className={s.glancePair}>
       <div className={s.glanceBefore}><small>Before</small><strong>{before}</strong></div>
       <div className={s.glanceCue} aria-hidden="true"><span style={{transform:'translateX('+4*motion[i]+'px)',background:motion[i]>.3?'#c5efa1':undefined}}><Icon type="right"/></span></div>
-      <div className={s.glanceAfter} data-lit={motion[i]>.35}><small>With Career GPS</small><strong>{after}</strong></div>
+      <div className={s.glanceAfter} data-lit={motion[i]>.35}><small>With Crafture</small><strong>{after}</strong></div>
     </div>
     <p>{note}</p>
    </article>)}
