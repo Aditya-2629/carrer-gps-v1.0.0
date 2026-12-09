@@ -401,3 +401,48 @@
 }
 
 .navCta{min-height:44px}
+
+/* Light, hero-matched demo chrome. Art uses the original Crafture illustrations. */
+.motion .stage{background:#eef7e9;border-color:#a4c3a5}
+.motion[data-motion=compare] .stage{background:transparent}
+.workspace,.workspace[data-demo=network],.journey,.gpsReport{background:#eef7e9;color:#1b3929}
+.workspace .screenTop,.workspace[data-demo=network] .screenTop,.journeyBar,.gpsBar{background:#fbfff6;color:#224934;border-color:#c8dbc5}
+.workspace .screenDots i{background:#548e65}
+.workspace .example,.workspace[data-demo=network] .example{background:#e5f1db;color:#315e41;border-color:#c9ddbf}
+.workspace .demoRow,.workspace[data-demo=network] .demoRow{background:#fff;color:#1a3b2a;border-color:#c7d9c3}
+.workspace .demoRow[data-active=true],.workspace[data-demo=network] .demoRow[data-active=true]{background:#e6f8cf;color:#1b3927;border-color:#94bd78}
+.workspace :is(.rowLabel,.rowIndex,.rowGlyph),.workspace[data-demo=network] :is(.rowLabel,.rowIndex,.rowGlyph){color:#365b43}
+.workspaceBody[data-illustrated=true]{position:relative;padding-right:27.25cqw}
+.demoArt{position:absolute;right:3.4cqw;top:3cqw;bottom:3cqw;width:21.5cqw;border-radius:8px;border:1px solid #cbdcc5;background-image:url('/assets/images/crafture-hero-illustrations.webp');background-size:300% 100%;background-position:0 0;background-repeat:no-repeat;pointer-events:none}
+.demoArt[data-art=network]{background-position:100% 0}
+.workspaceBody[data-diagram=true][data-illustrated=true]{padding-left:8cqw}
+.journeyBar span:last-child,.gpsBar span:last-child{color:#365d44}
+.journeyBeforeTitle{background:#faede5;color:#704338!important}
+.journeyAfterTitle{background:#dcf0d1;color:#245339!important}
+.journeyBefore{background:#fff6f1;border-color:#e4cfc6;color:#51362f}
+.journeyBefore small,.journeyBefore .journeyIcon{color:#79473b;border-color:#d8b8aa}
+.journeyAfter{background:#f2faeb;border-color:#c3dbb8;color:#294832}
+.journeyAfter[data-ready=true]{background:#e4f6cf;border-color:#9dc788;color:#203f28}
+.journeyPath{background:#b7cfb4;color:#48774e}
+.journeyPath>span{background:#75ac5a}
+.journeyBar::before,.gpsBar::before{content:'';width:4.6cqw;height:3.6cqw;border-radius:3px;flex:none;background:#d5ebc7 url('/assets/images/crafture-hero-illustrations.webp') 50% 0 / 300% 100% no-repeat}
+.journeyBar span:first-of-type,.gpsBar span:first-of-type{margin-right:auto}
+.demoPeople{display:flex;align-items:center}
+.demoPeople i{display:block;flex:none;width:5cqw;height:5cqw;border-radius:50%;background:#cde9b9 url('/assets/images/crafture-story-portraits.webp') 100% 0/200% 200% no-repeat;border:1px solid #cfe0c8}
+.demoPeople i+i{margin-left:-1.7cqw;background-position:0 100%}
+
+/* Rounded navigation shell; the disclosure remains outside clipping. */
+.header{border-bottom:0;padding:10px 0;background:transparent}
+.header .navWrap{min-height:64px;padding:7px 9px 7px 12px;border:1px solid #d6e3d1;border-radius:999px;background:#fffffff0;box-shadow:0 4px 16px #16341c10;box-sizing:border-box}
+.header .brand{border-radius:999px;background:transparent;border-color:transparent}
+.header .desktopNav{padding:4px 9px;gap:clamp(8px,1.45vw,22px);border-radius:999px;background:#edf5e8}
+.header .desktopNav a{border-radius:999px;padding:.44rem .58rem}
+.header .desktopNav a:hover{background:#dfecd9}
+.header .navCta,.header .mobileNav summary{border-radius:999px}
+.header .mobileNav nav{top:calc(100% + 5px);right:6px}
+@media(max-width:720px){
+ .header{padding:7px 0}
+ .header .navWrap{min-height:57px;padding:4px 5px 4px 7px;border-radius:19px}
+ .header .brand{padding-inline:1px}
+ .header .mobileNav summary{padding-inline:.55rem;background:#f0f6ed}
+}

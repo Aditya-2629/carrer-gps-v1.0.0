@@ -104,3 +104,8 @@
 @media(max-width:480px){.camera[data-shot-layout=why]{grid-template-columns:.73fr 1.27fr}.shot[data-clicked=true] .camera[data-shot-layout=why]{transform:scale(1.062)}}
 
 .revealText small{display:block;margin-bottom:.18em}
+
+.reportVisual{grid-template-columns:minmax(0,1fr) minmax(68px,27%)}
+.reportVisual figcaption{grid-column:1 / -1}
+.reportVisual>div{grid-column:1}
+.reportVisual::after{content:'';grid-column:2;grid-row:2 / span 3;min-height:100%;border:1px solid #d4dfc7;border-radius:8px;background:#e3f1d8 url('/assets/images/crafture-hero-illustrations.webp') 50% 0 / 300% 100% no-repeat}

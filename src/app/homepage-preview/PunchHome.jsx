@@ -3,6 +3,7 @@ import Image from 'next/image';
 import IntroShell from './IntroShell';
 import PunchMotion from './PunchMotion';
 import CraftureStory from './CraftureStory';
+import { DirectedReport } from './DemoDirection';
 import story from './crafture-story.module.css';
 import PunchReviewCarousel from './PunchReviewCarousel';
 import PunchSocials from './PunchSocials';
@@ -75,7 +76,7 @@ export default function PunchHome(){
       <section className={s.why} aria-labelledby="why-title"><div className={s.wrap}>
         <div className={s.sectionHead}><p className={s.eyebrow}>04 / Why Crafture</p><h2 id="why-title">Built around how U.S. recruiters hire.</h2></div>
         <div className={s.whyGrid}>{brief.why.map(({name,lead,copy},i)=><article key={name}><span className={s.whyIcon} aria-hidden="true">{<Icon type={['resume','right','spark'][i]}/>}</span><h3>{lead}</h3><p>{copy}</p></article>)}</div>
-        <div className={s.signal}><div><p className={s.eyebrow}>Example report</p><h3>What a report recommendation looks like.</h3></div><figure className={story.reportVisual} aria-label="Sample Career GPS report"><figcaption><Icon type="resume"/> Career GPS · Sample report</figcaption><div><small>JOB REQUIREMENT</small><b>API troubleshooting</b></div><div><small>RESUME FINDING</small><b>Debugging listed without an example</b></div><div><small>THIS WEEK’S ACTION</small><b>Show one issue you diagnosed and fixed.</b></div></figure></div>
+        <div className={s.signal}><div><p className={s.eyebrow}>Example report</p><h3>What a report recommendation looks like.</h3></div><DirectedReport><figure className={story.reportVisual} aria-label="Sample Career GPS report"><figcaption><Icon type="resume"/> Career GPS · Sample report</figcaption><div data-motion-cue="0"><small>JOB REQUIREMENT</small><b>API troubleshooting</b></div><div data-motion-cue="1"><small>RESUME FINDING</small><b>Debugging listed without an example</b></div><div data-motion-cue="2"><small>THIS WEEK’S ACTION</small><b>Show one issue you diagnosed and fixed.</b></div></figure></DirectedReport></div>
         <PunchReviewCarousel/>
       </div></section>
 

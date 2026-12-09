@@ -6,7 +6,7 @@ const tabs=['Overview & Action Plan','Resume Lab','LinkedIn Studio'];
 export default function GpsReportScene({part=0,enter=1}){
   return <div className={s.gpsReport} data-demo="gps" data-report-stage={part}>
     <header className={s.gpsBar}><span>Career GPS report</span><span>Example assessment</span></header>
-    <div className={s.gpsTabs}>{tabs.map((t,i)=><span key={t} data-current={i===part}>{t}</span>)}</div>
+    <div className={s.gpsTabs}>{tabs.map((t,i)=><span key={t} data-motion-cue={i} data-current={i===part}>{t}</span>)}</div>
     <div className={s.gpsPane} style={{opacity:.68+enter*.32}}>
       {part===0?<><div className={s.gpsFunnel} aria-label="90-day example for a Healthcare Business Analyst">
         <div><strong>6,000</strong><small>Applications</small></div><div><strong>25</strong><small>Recruiter screens</small></div><div data-blocked="true"><strong>0</strong><small>Technical rounds</small></div>

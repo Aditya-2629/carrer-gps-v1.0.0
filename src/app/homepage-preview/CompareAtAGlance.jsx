@@ -14,7 +14,7 @@ export default function CompareAtAGlance({motion=[0,0,0]}){
     <div className={s.glancePair}>
       <div className={s.glanceBefore}><small>Before</small><strong>{before}</strong></div>
       <div className={s.glanceCue} aria-hidden="true"><span style={{transform:'translateX('+4*motion[i]+'px)',background:motion[i]>.3?'#c5efa1':undefined}}><Icon type="right"/></span></div>
-      <div className={s.glanceAfter} data-lit={motion[i]>.35}><small>With Crafture</small><strong>{after}</strong></div>
+      <div className={s.glanceAfter} data-motion-cue={i} data-lit={motion[i]>.35}><small>With Crafture</small><strong>{after}</strong></div>
     </div>
    </article>)}
  </div>;

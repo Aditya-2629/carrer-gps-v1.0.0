@@ -22,9 +22,10 @@ export function MotionSurface({ kind, visualStyle, active=-1, focus=-1, values, 
   const info=demo[kind], diagram=kind==='pain'||kind==='proof';
   return <div className={s.workspace} data-demo={kind} data-phase={phase}>
     <div className={s.screenTop}><span className={s.screenDots} aria-hidden="true"><i/><i/><i/></span><span>{phase ?? info.title}</span><span className={s.example}>{info.tag}</span></div>
-    <div className={s.workspaceBody} data-diagram={diagram}>
+    <div className={s.workspaceBody} data-diagram={diagram} data-illustrated={kind==='pain'||kind==='network'}>
       {diagram&&<div className={s.track} aria-hidden="true"><div style={{transform:'scaleY('+progress+')'}}/><i style={{top:(progress*100)+'%'}}/></div>}
-      {info.labels.map((label,i)=><div className={s.demoRow} data-active={active===i || focus===i} style={visualStyle?.(i)} key={label}><span className={s.rowIndex} aria-hidden="true">{String(i+1).padStart(2,'0')}</span><div><span className={s.rowLabel}>{labels?.[i] ?? label}</span><strong>{values?.[i] ?? info.values[i]}</strong></div><span className={s.rowGlyph} aria-hidden="true">{<Icon type={(diagram?['target','resume','right']:['up','spark','right'])[i]}/>}</span></div>)}
+      {info.labels.map((label,i)=><div className={s.demoRow} data-motion-cue={i} data-active={active===i || focus===i} style={visualStyle?.(i)} key={label}>{kind==='network'&&i===0?<span className={s.demoPeople} aria-hidden="true"><i/><i/></span>:<span className={s.rowIndex} aria-hidden="true">{String(i+1).padStart(2,'0')}</span>}<div><span className={s.rowLabel}>{labels?.[i] ?? label}</span><strong>{values?.[i] ?? info.values[i]}</strong></div><span className={s.rowGlyph} aria-hidden="true">{<Icon type={(diagram?['target','resume','right']:['up','spark','right'])[i]}/>}</span></div>)}
+      {(kind==='pain'||kind==='network')&&<div className={s.demoArt} data-art={kind} aria-hidden="true"/>}
     </div>
   </div>;
 }
