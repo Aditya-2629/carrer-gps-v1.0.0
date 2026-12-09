@@ -4,6 +4,7 @@ import logo from '../../../../public/assets/images/crafture-network-logo.jpg';
 import CampaignStory from './CampaignStory';
 import WorkflowMotion from './WorkflowMotion';
 import SettingsDemo from './SettingsDemo';
+import NetworkScenePanel from './NetworkScenePanel';
 import s from './network.module.css';
 
 export const metadata = {
@@ -36,11 +37,15 @@ export default function NetworkerPage(){
    <section className={s.workflow}><div className={s.frame}><p className={s.kicker}>FROM LINKEDIN PROFILE TO CAMPAIGN</p><h2>Keep the conversation in context.</h2><WorkflowMotion/></div></section>
    <section className={s.frame+' '+s.afterLaunch} aria-labelledby="after-launch-title">
     <div><p className={s.kicker}>AFTER YOU LAUNCH</p><h2 id="after-launch-title">See what’s next without guessing.</h2><p className={s.lead}>Use Queue to see what’s scheduled or waiting. Open Import history to see which LinkedIn searches you brought in.</p></div>
-    <div className={s.queueSample} aria-label="Sample campaign queue"><b>Queue <small>· SAMPLE</small></b><ul><li><b>LinkedIn connection note</b><span>Waiting for acceptance</span></li><li><b>Gmail follow-up</b><span>Scheduled</span></li><li><b>Next run</b><span>Within your working hours</span></li></ul></div>
+    <NetworkScenePanel kind="queue"/>
+   </section>
+   <section className={s.frame+' '+s.afterLaunch} aria-labelledby="reply-title">
+    <div><p className={s.kicker}>MESSAGES &amp; REPLY PLAYBOOK</p><h2 id="reply-title">A useful reply, ready to edit.</h2><p className={s.lead}>Save templates for common questions. Use a reply draft as a starting point, then check it before you send.</p></div>
+    <NetworkScenePanel kind="replies"/>
    </section>
    <section className={s.frame+' '+s.settings} id="controls"><div><p className={s.kicker}>SETTINGS &amp; INTEGRATIONS</p><h2>Your schedule, your setup.</h2><p className={s.lead}>Choose when a campaign runs and which accounts it uses. Pause the campaign if your plans change.</p><SettingsDemo/></div><div className={s.settingsGrid}>{settings.map(([mark,title,copy])=><article key={title}><span aria-hidden="true">{mark}</span><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
    <section className={s.frame+' '+s.privacy} aria-labelledby="network-data-title">
-    <div><p className={s.kicker}>WHERE YOUR DATA LIVES</p><h2 id="network-data-title">Local by default.</h2><p className={s.lead}>Your campaign workspace lives in the browser extension. There’s no separate LinkedIn sign-in inside Crafture Network.</p></div>
+    <div><p className={s.kicker}>WHERE YOUR DATA LIVES</p><h2 id="network-data-title">Local by default.</h2><p className={s.lead}>Your campaign workspace lives in the browser extension. There’s no separate LinkedIn sign-in inside Crafture Network.</p><NetworkScenePanel kind="privacy"/></div>
     <ul className={s.dataRows}>
       <li><span aria-hidden="true">01</span><div><h3>Saved in your browser</h3><p>Campaigns, lists and message templates are stored in the extension by default.</p></div></li>
       <li><span aria-hidden="true">02</span><div><h3>Runs through your accounts</h3><p>Already signed in to LinkedIn in Chrome? Crafture Network uses that session. Gmail steps use the email account you connect. Both channels need an internet connection.</p></div></li>
