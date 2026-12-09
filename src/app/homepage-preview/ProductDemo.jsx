@@ -50,12 +50,12 @@ function EvidenceVisual({ demo, index, progress }){
   </div>;
   if(index===1) return <div className={styles.stack}>
     <small>SELECTED CONTACTS</small>
-    <div className={styles.contact} style={{transform:'translateX('+(8*(1-progress))+'px)'}}><span>✓</span> Hiring managers</div>
+    <div className={styles.contact} style={{transform:'translateY('+(6*(1-progress))+'px)'}}><span>✓</span> Hiring managers</div>
     <div className={styles.contact} style={{opacity:.6+.4*progress}}><span>✓</span> HR contacts</div>
   </div>;
   return <div className={styles.stack}>
     <small>SAMPLE OUTREACH</small>
-    <strong className={styles.lift} style={{transform:'translateX('+(12*(1-progress))+'px)'}}>↗ Campaign launched</strong>
+    <strong className={styles.lift} style={{transform:'translateY('+(6*(1-progress))+'px)'}}>↗ Campaign launched</strong>
     <span className={styles.badge}>To selected contacts</span>
   </div>;
 }
