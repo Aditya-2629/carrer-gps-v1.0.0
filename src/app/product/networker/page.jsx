@@ -10,8 +10,8 @@ export const metadata = {
  robots:{index:false,follow:false},
  alternates:{canonical:null},
 };
-const whatsappNumber=(process.env.NEXT_PUBLIC_CRAFTURE_NETWORK_WHATSAPP_NUMBER || '').replace(/\D/g,'');
-const requestText='Hi Aditya, I’d like to request access to the Crafture Network Chrome extension.';
+const whatsappNumber='918401749316';
+const requestText='Hey Aditya! I’d like to try Crafture Network. Could you share access to the Chrome extension?';
 const requestUrl=/^[1-9]\d{7,14}$/.test(whatsappNumber)
  ? 'https://wa.me/'+whatsappNumber+'?text='+encodeURIComponent(requestText)
  : null;
@@ -24,7 +24,7 @@ const settings=[
 ];
 export default function NetworkerPage(){
  return <div className={s.site}>
-  <header className={s.frame}><nav className={s.nav} aria-label="Product navigation"><Link href="/homepage-preview#products" className={s.brand}><Image src={logo} className={s.logo} alt=""/>Crafture Network</Link><a className={s.navDemo} href="#campaign">Campaign demo</a><a className={s.primary} href="#get-network">Request access ↗</a></nav></header>
+  <header className={s.frame}><nav className={s.nav} aria-label="Product navigation"><Link href="/homepage-preview#products" className={s.brand}><Image src={logo} className={s.logo} alt=""/>Crafture Network</Link><a className={s.navDemo} href="#campaign">Campaign demo</a><a className={s.primary} href={requestUrl || '#get-network'}>Request access ↗</a></nav></header>
   <main>
    <section className={s.frame+' '+s.hero} aria-labelledby="network-title">
     <div><p className={s.kicker}><i aria-hidden="true"/> CRAFTURE NETWORK / CHROME EXTENSION</p><h1 id="network-title">Make the right connection. <em>Follow through.</em></h1><p className={s.lead}>Reach hiring managers and recruiters with a personal note. Organize LinkedIn and Gmail outreach, follow-ups, and your schedule in one campaign.</p><div className={s.actions}><a href="#campaign" className={s.primary}>See a campaign ↘</a><a href="#controls" className={s.secondary}>Explore controls</a></div></div>
@@ -37,7 +37,7 @@ export default function NetworkerPage(){
     <article><span>03</span><h3>Make follow-up part of the plan</h3><p>Put LinkedIn and Gmail steps in the sequence, add a wait between touches, and see what’s next in the queue.</p></article>
    </div></div></section>
    <section className={s.frame+' '+s.settings} id="controls"><div><p className={s.kicker}>SETTINGS &amp; INTEGRATIONS</p><h2>Your schedule, your setup.</h2><p className={s.lead}>Choose when a campaign runs and which accounts it uses. Pause the campaign if your plans change.</p></div><div className={s.settingsGrid}>{settings.map(([mark,title,copy])=><article key={title}><span aria-hidden="true">{mark}</span><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
-   <section className={s.end} id="get-network"><div className={s.frame+' '+s.endGrid}><div><p className={s.kicker}>REQUEST ACCESS</p><h2>Build your first outreach campaign.</h2><p className={s.lead}>Request access to Crafture Network on WhatsApp. The message opens ready to send, and we’ll share extension access after we receive it.</p>{requestUrl?<a href={requestUrl} className={s.primary}>Request access on WhatsApp ↗</a>:<button type="button" className={s.primary} disabled title="WhatsApp contact not configured in this preview">Request access on WhatsApp ↗</button>}</div><div><details><summary>How do I get access?</summary><p>Use the WhatsApp button to open the prefilled request, then tap Send. The Crafture team will share access with you directly.</p></details><details><summary>Is this a Chrome extension?</summary><p>Yes. Crafture Network runs as a Chrome extension. LinkedIn and Gmail steps use the accounts you connect or sign in to.</p></details><details><summary>Does this preview send anything?</summary><p>No. This page shows a sample campaign. It doesn’t connect to accounts, collect contacts or send messages.</p></details><details><summary>Can I run a campaign on just one channel?</summary><p>Yes. Set up LinkedIn-only or Gmail-only campaigns, or include both in a single sequence.</p></details></div></div></section>
+   <section className={s.end} id="get-network"><div className={s.frame+' '+s.endGrid}><div><p className={s.kicker}>REQUEST ACCESS</p><h2>Build your first outreach campaign.</h2><p className={s.lead}>Request access to Crafture Network on WhatsApp. The message opens ready to send, and we’ll share extension access after we receive it.</p>{requestUrl?<a href={requestUrl} className={s.primary}>Request access on WhatsApp ↗</a>:<button type="button" className={s.primary} disabled>Request access on WhatsApp ↗</button>}</div><div><details><summary>How do I get access?</summary><p>Use the WhatsApp button to open the prefilled request, then tap Send. The Crafture team will share access with you directly.</p></details><details><summary>Is this a Chrome extension?</summary><p>Yes. Crafture Network runs as a Chrome extension. LinkedIn and Gmail steps use the accounts you connect or sign in to.</p></details><details><summary>Does this preview send anything?</summary><p>No. This page shows a sample campaign. It doesn’t connect to accounts, collect contacts or send messages.</p></details><details><summary>Can I run a campaign on just one channel?</summary><p>Yes. Set up LinkedIn-only or Gmail-only campaigns, or include both in a single sequence.</p></details></div></div></section>
   </main>
   <footer className={s.frame+' '+s.footer}><Link href="/homepage-preview#products">← Explore all Crafture products</Link><span>Crafture Network</span></footer>
  </div>;
