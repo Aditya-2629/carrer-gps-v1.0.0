@@ -3,6 +3,7 @@ import Image from 'next/image';
 import IntroShell from './IntroShell';
 import PunchMotion from './PunchMotion';
 import PunchReviewCarousel from './PunchReviewCarousel';
+import { PunchMobileMenu, PrepLink } from './PunchInteractions';
 import Icon from './PunchIcon';
 import { brief } from './punch-copy';
 import s from './punch.module.css';
@@ -14,7 +15,7 @@ const steps=[
  ['Check your skills against your work.','Compare your resume and LinkedIn with the skills U.S. jobs ask for. Find what’s listed without a supporting example.','Data Analyst example: SQL is listed, but the resume doesn’t show the weekly reporting project.'],
  ['Rewrite one bullet around real evidence.','Use STAR to show the work and who it helped. Keep market keywords only if the experience supports them.','Before: “Worked on weekly reports.” After: “Automated weekly SQL reports so product managers could spot customer drop-offs.”'],
 ];
-const painLinks=['/product/career-gps','/product/career-gps','/product/career-gps','/product/networker','/product/networker','#faq','/product/networker','#how-it-works'];
+const painLinks=['/product/career-gps','/product/career-gps','/product/career-gps','/product/networker','/product/networker','#interview-prep','/product/networker','#how-it-works'];
 function Brand(){return <Link href="#top" className={s.brand} aria-label="Crafture home"><Image src="/assets/images/crafture-logo.png" alt="Crafture" width={136} height={43} priority /></Link>;}
 export default function PunchHome(){
   return <div className={s.site} id="top"><IntroShell showSkip={false}>
@@ -23,7 +24,7 @@ export default function PunchHome(){
       <Brand/>
       <nav className={s.desktopNav} aria-label="Main navigation">{nav.map(([x,h])=><Link key={h} href={h}>{x}</Link>)}</nav>
       <Link className={s.navCta} href="#products">Explore Products <Icon type="up"/></Link>
-      <details className={s.mobileNav}><summary>Menu</summary><nav aria-label="Mobile navigation">{nav.map(([x,h])=><Link key={h} href={h}>{x}</Link>)}</nav></details>
+      <PunchMobileMenu links={nav}/>
     </div></header>
     <main id="homepage-main" tabIndex={-1}>
       <section className={s.hero} id="hero" aria-labelledby="hero-title"><div className={s.wrap}>
@@ -41,16 +42,16 @@ export default function PunchHome(){
       </div></section>
 
       <section className={s.pain} aria-labelledby="pain-title"><div className={s.wrap}>
-        <div className={s.sectionHead}><p className={s.eyebrow}>01 / Job search blockers</p><h2 id="pain-title">Where is your job search getting stuck?</h2><p>Find the part of your search that needs attention. Start there.</p></div>
+        <div className={s.sectionHead}><p className={s.eyebrow}>01 / Job search blockers</p><h2 id="pain-title">Where is your job search getting stuck?</h2><p>Spot the blocker before you send another application.</p></div>
         <div className={s.painGrid}>{brief.pain.map(({h,body},i)=><article className={s.painCard} key={h}>
           <div className={s.painMark} aria-hidden="true"><span><Icon type={icons[i]}/></span><span>{String(i+1).padStart(2,'0')}</span></div>
-          <h3><Link href={painLinks[i]}>{h}</Link></h3><p>{body}</p>
+          <h3>{i===5?<PrepLink>{h}</PrepLink>:<Link href={painLinks[i]} aria-label={`${h} — ${i<3?'Explore Career GPS':i===7?'See how it works':'Explore Crafture Network'}`}>{h}</Link>}</h3><p>{body}</p>
         </article>)}</div>
-        <div className={s.signal} data-tone="dark"><div><p className={s.eyebrow}>Example workflow</p><h3>Find the part of your search that needs attention.</h3></div><PunchMotion kind="pain"/></div>
+        <div className={s.signal} data-tone="dark"><div><p className={s.eyebrow}>Example workflow</p><h3>From job-search activity to one next step.</h3></div><PunchMotion kind="pain"/></div>
       </div></section>
 
       <section className={s.workflow} id="how-it-works" aria-labelledby="workflow-title"><div className={s.wrap}>
-        <div className={s.sectionHead}><p className={s.eyebrow}>02 / How it works</p><h2 id="workflow-title">See what changes when you know where you’re stuck.</h2><p>See the stage where progress stops, then make the next application stronger with experience you can show.</p></div>
+        <div className={s.sectionHead}><p className={s.eyebrow}>02 / How it works</p><h2 id="workflow-title">See what changes when you know where you’re stuck.</h2></div>
         <PunchMotion kind="compare" />
         <div className={s.walk}><div><p className={s.eyebrow}>Walkthrough with Crafture</p><ol>
           {steps.map(([name,tip,example])=><li key={name}><h3>{name}</h3><p>{tip}</p><details><summary>See the example text</summary><p>{example}</p></details></li>)}
@@ -70,13 +71,15 @@ export default function PunchHome(){
       <section className={s.why} aria-labelledby="why-title"><div className={s.wrap}>
         <div className={s.sectionHead}><p className={s.eyebrow}>04 / Why Crafture</p><h2 id="why-title">Built around how U.S. recruiters hire.</h2></div>
         <div className={s.whyGrid}>{brief.why.map(({name,lead,copy},i)=><article key={name}><span className={s.whyIcon} aria-hidden="true">{<Icon type={['resume','right','spark'][i]}/>}</span><h3>{lead}</h3><p>{copy}</p></article>)}</div>
-        <div className={s.signal}><div><p className={s.eyebrow}>Example report</p><h3>Know what to fix this week.</h3></div><PunchMotion kind="proof"/></div>
+        <div className={s.signal}><div><p className={s.eyebrow}>Example report</p><h3>What a report recommendation looks like.</h3></div><PunchMotion kind="proof"/></div>
         <PunchReviewCarousel/>
       </div></section>
 
       <section className={s.faq} id="faq" aria-labelledby="faq-title"><div className={s.wrap}>
         <div className={s.sectionHead}><p className={s.eyebrow}>05 / FAQ</p><h2 id="faq-title">Questions about Crafture</h2></div>
-        <div className={s.questions}>{brief.faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+        <div className={s.questions}>{brief.faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+          <details id="interview-prep"><summary>How do I prepare for a specific interview?</summary><p>Pick two skills the job description emphasizes. For each one, practice a short story about what you did and what changed. If the role has a technical round, practice one task that uses those skills.</p></details>
+        </div>
       </div></section>
 
       <section className={s.close}><div className={s.wrap}><h2>Start with the part of your search that needs work.</h2><p>Find out what to fix with Career GPS, or explore Crafture Network for outreach and follow-ups.</p><Link href="#products" className={s.primary}>Explore Products <Icon type="up"/></Link></div></section>

@@ -17,6 +17,7 @@ function Film({kind,frames}){
   const active=frame>frames-32?-1:frame>=points[2]?2:frame>=points[1]?1:frame>=points[0]?0:-1;
   const visualStyle=i=>{
     const p=interpolate(frame,[points[i],points[i]+20],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.out(Easing.cubic)});
+    if(kind==='hero') return {'--hero-cue':active===i?p:0};
     return {transform:'translate3d('+((1-p)*18)+'px,0,0)',opacity:.38+p*.62};
   };
   if(kind==='gps'){

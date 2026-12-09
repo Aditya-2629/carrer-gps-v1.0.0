@@ -378,3 +378,26 @@
  .glancePair strong{font-size:clamp(.64rem,3.03cqw,.85rem)}
  .glanceCard p{font-size:clamp(.59rem,2.52cqw,.74rem)}
 }
+
+/* Audit polish: keep motion on the cue, not on the text. */
+.heroVisual .demoRow[data-active=true]{box-shadow:inset 3px 0 rgba(40,101,50,var(--hero-cue,1))}
+.walk ol{gap:0}
+.walk li + li{border-top:1px solid #d3dacb;margin-top:.6rem;padding-top:.6rem}
+.walk .eyebrow{font-size:.71rem}
+.questions details[id]{scroll-margin-top:1rem}
+.questions details:target{border-color:#237647}
+@media(max-width:720px){
+ .navCta,.mobileNav summary,.hero .actions :is(.primary,.secondary){min-height:44px}
+ .navCta{white-space:nowrap}
+ .mobileNav summary{display:flex;align-items:center}
+ .walk{background:#f3f5ea;padding:12px;margin-top:24px}
+ .walk li + li{margin-top:.4rem;padding-top:.4rem}
+}
+@media(max-width:355px){
+ .navWrap{gap:7px}
+ .navWrap .brand{padding-inline:2px}
+ .navWrap .brand img{width:76px}
+ .navCta{padding-inline:.48rem}
+}
+
+.navCta{min-height:44px}
