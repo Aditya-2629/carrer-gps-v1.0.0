@@ -1,7 +1,11 @@
 'use client';
 import React from 'react';
-import {useCurrentFrame, interpolate, Easing} from 'remotion';
+import {useCurrentFrame, interpolate, Easing, Img} from 'remotion';
 const forest='#18382b', ink='#15382a', muted='#51685d', lime='#d3f05c', line='#dbe6d9', cream='#f7f8ee';
+const networkLogo = '/assets/images/crafture-network-logo.jpg';
+function NetworkLogo({size, radius, style}) {
+ return <Img src={networkLogo} alt="" data-network-hero-logo style={{display:'block',width:size,height:size,borderRadius:radius,objectFit:'contain',...style}} />;
+}
 const shots=[
  {time:0,until:120,click:72,k:'01 / FIND',head:['Find your','people.'],desc:'Start with profiles that fit the role you’re targeting.',ui:'LinkedIn · People results',point:[535,364]},
  {time:120,until:252,click:95,k:'02 / IMPORT',head:['From search','to a list.'],desc:'Save the profiles you want to reach in a single list.',ui:'Prospects / Saved lists',point:[505,198]},
@@ -30,7 +34,7 @@ function Screen({idx,hit,local,click,point}){
   {idx===2&&<><h2 style={{fontSize:27,margin:'10px 0'}}>Create a campaign</h2><div style={{...plain,padding:12,margin:'12px 0',fontSize:14}}><b>Source: Saved Lists</b><div style={{...box,justifyContent:'space-between',marginTop:11,padding:'8px 10px',background:'#edf5e8',borderRadius:7}}>Frontend hiring teams <Chip>50 · SAMPLE</Chip></div></div><div style={{...plain,padding:10,fontSize:13}}>{hit?'✓ Audience added. Build the sequence next.':'Choose an existing list to set your audience.'}</div></>}
   {idx===3&&<><h2 style={{fontSize:24,margin:'10px 0'}}>Frontend roles · Sample</h2><div style={{...plain,padding:10,fontSize:13}}><b>1&nbsp; LinkedIn note</b><p style={{margin:'7px 0',lineHeight:1.5}}>Hi there! I saw your frontend role. I recently improved a React signup flow and would love to learn more about your team.</p></div><div style={{...box,gap:8,marginTop:8,fontSize:13}}><Chip>Wait</Chip>{hit&&<Chip>✓ 2&nbsp; Gmail follow-up</Chip>}</div></>}
   {idx===4&&<><h2 style={{fontSize:24,margin:'10px 0'}}>Choose when it runs</h2><div style={{...plain,padding:10,fontSize:13}}><div style={{...box,justifyContent:'space-between'}}><b>Schedule</b><Chip>Eastern Time</Chip></div><div style={{...box,gap:5,marginTop:10}}>{['M','T','W','T','F','S','S'].map((d,i)=><span key={i} style={{borderRadius:7,padding:'6px 9px',background:i<5?'#dbefcf':'#f3f3ed',fontWeight:850}}>{d}</span>)}</div><div style={{marginTop:9,color:muted}}>Working hours · 09:00–17:00</div></div>{hit&&<p style={{fontSize:14,fontWeight:800}}>✓ Saved · Your next steps are visible in the queue.</p>}</>}
-  {idx===5&&<div style={{textAlign:'center',marginTop:8}}><div style={{margin:'0 auto 13px',width:70,height:70,borderRadius:18,display:'grid',placeItems:'center',fontWeight:900,fontSize:33,color:lime,background:forest}}>↗</div><h2 style={{fontSize:32,margin:0}}>Crafture Network</h2><p style={{color:muted,fontSize:14,marginTop:8}}>{hit?'Open a prefilled request. You choose when to send.':'A browser extension for thoughtful outreach.'}</p></div>}
+  {idx===5&&<div style={{textAlign:'center',marginTop:8}}><NetworkLogo size={70} radius={18} style={{margin:'0 auto 13px'}} /><h2 style={{fontSize:32,margin:0}}>Crafture Network</h2><p style={{color:muted,fontSize:14,marginTop:8}}>{hit?'Open a prefilled request. You choose when to send.':'A browser extension for thoughtful outreach.'}</p></div>}
  </div>
  <Btn at={point} w={idx===5?246:idx===4?145:idx===1?192:190}>{[
   hit?'✓ Added to list':'↓ Import to Crafture',hit?'✓ List selected':'Use this list',hit?'✓ Audience set':'Continue to sequence',hit?'✓ Email step added':'＋ Add Gmail follow-up',hit?'✓ Schedule saved':'Save schedule',hit?'✓ Request ready':'Request access on WhatsApp ↗'
@@ -48,7 +52,7 @@ export function Promo(){
  const ring=lerp(t,shot.click,shot.click+14,.55,1.65),ringOpacity=hit?lerp(t,shot.click,shot.click+16,.91,0):0;
  return <div data-network-hero-beat={i} style={{width:1280,height:720,overflow:'hidden',background:cream,color:ink,position:'relative',fontFamily:'Inter,Arial,sans-serif'}}>
    <div style={{position:'absolute',inset:0,background:'radial-gradient(ellipse at 84% 40%, #ebf4d9 0%, transparent 60%), radial-gradient(#779d78 .55px, transparent .7px)',backgroundSize:'auto, 19px 19px',opacity:.68}}/>
-   <header style={{position:'absolute',left:53,top:41,right:53,display:'flex',justifyContent:'space-between',alignItems:'center',fontSize:16,fontWeight:850}}><div style={{...box,gap:9}}><span style={{background:forest,color:lime,padding:'3px 7px',borderRadius:8,fontSize:19}}>↗</span> Crafture Network</div><Chip>PRODUCT WALKTHROUGH</Chip></header>
+   <header style={{position:'absolute',left:53,top:41,right:53,display:'flex',justifyContent:'space-between',alignItems:'center',fontSize:16,fontWeight:850}}><div style={{...box,gap:9}}><NetworkLogo size={30} radius={8} /> Crafture Network</div><Chip>PRODUCT WALKTHROUGH</Chip></header>
    <div style={{position:'absolute',left:56,top:196,width:510,opacity:intro,transform:'translateY('+((1-intro)*17)+'px)'}}>
     <div style={{...filler,color:'#315b42',marginBottom:14}}>{shot.k}</div>
     <h1 style={{fontSize:69,lineHeight:.98,letterSpacing:-3.3,margin:0,fontWeight:900}}>{shot.head[0]}<br/><span style={{color:'#3a6a48',fontFamily:'Georgia,serif',fontStyle:'italic',fontWeight:700}}>{shot.head[1]}</span></h1>
