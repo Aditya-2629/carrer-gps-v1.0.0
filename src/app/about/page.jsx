@@ -27,7 +27,7 @@ export default function AboutCrafture() {
         <h1>A clearer way to navigate your career.</h1>
         <p>Crafture builds software for people looking for work in the USA. Our tools help you understand where your search is stalling, decide what to improve, and follow through with the right people.</p>
       </div></section>
-      <section className={ui.section}><div className={ui.wrap}>
+      <section className={ui.section+' '+ui.story}><div className={ui.wrap}>
         <p className={ui.label}>OUR STORY</p>
         <h2>Why we start with the problem.</h2>
         <p>We started by helping people navigate the tech job market in the USA. In recruiting and career development, we saw candidates rewrite their résumés, take new courses, and send more applications without knowing why they weren’t getting further.</p>
