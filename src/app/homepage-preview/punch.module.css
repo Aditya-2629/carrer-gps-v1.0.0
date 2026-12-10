@@ -27,7 +27,7 @@
 .hero h1{font-size:clamp(3rem,5.4vw,5.9rem);letter-spacing:-.045em;word-spacing:.07em;font-weight:880;line-height:.98;margin:.2em 0 .25em;text-wrap:balance}
 .heroWordGap{word-spacing:.11em}
 .hero h1 em{font-style:normal;font-weight:inherit;white-space:normal}
-.hero h1 em,.headingAccent{color:#226041}
+.hero h1 em{color:#226041}
 .hero .lead{font-size:clamp(1rem,1.45vw,1.18rem);max-width:500px;color:var(--muted);line-height:1.62}
 .actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:1.45rem}
 .primary{background:var(--lime);border:1px solid #a9db4f;color:#182717!important;box-shadow:0 4px 0 #87ae37}

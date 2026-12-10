@@ -45,7 +45,7 @@ export default function PunchHome(){
       </div></section>
 
       <section className={s.pain} aria-labelledby="pain-title"><div className={s.wrap}>
-        <div className={s.sectionHead}><p className={s.eyebrow}>01 / Job search blockers</p><h2 id="pain-title">Where is your job search <span className={s.headingAccent}>getting stuck</span>?</h2><p>Spot the blocker before you send another application.</p></div>
+        <div className={s.sectionHead}><p className={s.eyebrow}>01 / Job search blockers</p><h2 id="pain-title">Where is your job search getting stuck?</h2><p>Spot the blocker before you send another application.</p></div>
         <div className={s.painGrid}>{brief.pain.map(({h,body},i)=><article className={s.painCard} key={h}>
           <div className={s.painMark} aria-hidden="true"><span><Icon type={icons[i]}/></span><span>{String(i+1).padStart(2,'0')}</span></div>
           <h3>{i===5?<PrepLink className={s.painLink}>{h}<span className={s.painLinkArrow}> <Icon type="up"/></span></PrepLink>:<Link href={painLinks[i]} className={s.painLink} aria-label={`${h} — ${i<3?'Explore Career GPS':i===7?'See how it works':'Explore Crafture Network'}`}>{h}<span className={s.painLinkArrow}> <Icon type="up"/></span></Link>}</h3><p>{body}</p>
@@ -54,7 +54,7 @@ export default function PunchHome(){
       </div></section>
 
       <section className={s.workflow} id="how-it-works" aria-labelledby="workflow-title"><div className={s.wrap}>
-        <div className={s.sectionHead}><p className={s.eyebrow}>02 / How it works</p><h2 id="workflow-title">Find what’s holding you back. <span className={s.headingAccent}>Know what to fix</span>.</h2></div>
+        <div className={s.sectionHead}><p className={s.eyebrow}>02 / How it works</p><h2 id="workflow-title">Find what’s holding you back. Know what to fix.</h2></div>
         <PunchMotion kind="compare" />
         <div className={s.walk}><div><p className={s.eyebrow}>Walkthrough with Crafture</p><ol>
           {steps.map(([name,tip,example])=><li key={name}><h3>{name}</h3><p>{tip}</p><details><summary>See the example text</summary><p>{example}</p></details></li>)}
@@ -62,7 +62,7 @@ export default function PunchHome(){
       </div></section>
 
       <section className={s.products} id="products" aria-labelledby="products-title"><div className={s.wrap}>
-        <div className={s.sectionHead}><p className={s.eyebrow}>03 / Explore Crafture’s products</p><h2 id="products-title">Two tools for different parts of <span className={s.headingAccent}>your search</span>.</h2></div>
+        <div className={s.sectionHead}><p className={s.eyebrow}>03 / Explore Crafture’s products</p><h2 id="products-title">Two tools for different parts of your search.</h2></div>
         <div className={s.productGrid}>{brief.products.map(({name,lead,copy,link},i)=><article className={s.product} key={name} data-product={i?'network':'gps'}>
           <div className={s.productTitle}><Image src={i?'/assets/images/crafture-network-logo.jpg':'/assets/images/crafture-gps-logo.jpg'} alt="" width={48} height={48}/><h3>{name}</h3></div>
           <p><strong>{lead}</strong> {copy}</p>
