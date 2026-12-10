@@ -8,7 +8,7 @@ import story from './crafture-story.module.css';
 import PunchReviewCarousel from './PunchReviewCarousel';
 import PunchSocials from './PunchSocials';
 import social from './social-footer.module.css';
-import { PunchMobileMenu, ProductsMenu, PrepLink } from './PunchInteractions';
+import { PunchMobileMenu, ProductsMenu, PrepLink, HomeReloadLink } from './PunchInteractions';
 import Icon from './PunchIcon';
 import ProofCountUp from './ProofCountUp';
 import { brief } from './punch-copy';
@@ -22,12 +22,15 @@ const steps=[
  ['Rewrite one bullet around real evidence.','Use STAR to show the work and who it helped. Keep market keywords only if the experience supports them.','Before: “Worked on weekly reports.” After: “Automated weekly SQL reports so product managers could spot customer drop-offs.”'],
 ];
 const painLinks=['/product/career-gps','/product/career-gps','/product/career-gps','/product/networker','/product/networker','#interview-prep','/product/networker','#how-it-works'];
-function Brand(){return <Link href="#top" className={s.brand} aria-label="Crafture home"><Image src="/assets/images/crafture-logo.png" alt="Crafture" width={136} height={43} priority /></Link>;}
+function Brand({ reload = false }) {
+  const Tag = reload ? HomeReloadLink : Link;
+  return <Tag href={reload ? "/homepage-preview" : "#top"} className={s.brand} aria-label="Crafture home"><Image src="/assets/images/crafture-logo.png" alt="Crafture" width={136} height={43} priority /></Tag>;
+}
 export default function PunchHome(){
   return <div className={s.site} id="top"><IntroShell showSkip={false}>
     <a href="#homepage-main" className={s.skip}>Skip to content</a>
     <header className={s.header}><div className={s.navWrap}>
-      <Brand/>
+      <Brand reload/>
       <nav className={s.desktopNav} aria-label="Main navigation">{nav.map(([x,h])=>h==='#products'?<ProductsMenu key={h}/>:<Link key={h} href={h}>{x}</Link>)}</nav>
       <Link className={s.navCta} href="#products">Explore Products <Icon type="up"/></Link>
       <PunchMobileMenu links={nav}/>

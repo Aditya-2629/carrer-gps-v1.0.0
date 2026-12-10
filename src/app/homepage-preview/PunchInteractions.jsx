@@ -96,3 +96,16 @@ export function PrepLink({ children }) {
     }
   }}>{children}</a>;
 }
+
+export function HomeReloadLink({ href, children, ...props }) {
+  return <a href={href} {...props} onClick={event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (window.location.hash) {
+      const url = new URL(window.location.href);
+      url.hash = '';
+      window.history.replaceState(window.history.state, '', url);
+    }
+    window.location.reload();
+  }}>{children}</a>;
+}
