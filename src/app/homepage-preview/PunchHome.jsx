@@ -14,7 +14,7 @@ import { brief } from './punch-copy';
 import s from './punch.module.css';
 
 const icons=['resume','find','target','up','connect','prep','clock','grid'];
-const nav=[['How It Works','#how-it-works'],['Products','#products'],['Reviews','#reviews'],['FAQ','#faq']];
+const nav=[['How It Works','#how-it-works'],['Products','#products'],['Reviews','#reviews'],['FAQ','#faq'],['About','/about']];
 const steps=[
  ['Find the stage where progress stops.','Career GPS uses your 90-day numbers to show where applications, recruiter screens, and interviews stop converting.','In this example, 25 recruiter screens didn’t turn into a technical round.'],
  ['Check your skills against your work.','Compare your resume and LinkedIn with the skills jobs in the USA ask for. Find what’s listed without a supporting example.','Data Analyst example: SQL is listed, but the resume doesn’t show the weekly reporting project.'],
@@ -87,6 +87,6 @@ export default function PunchHome(){
 
       <section className={s.close}><div className={s.wrap}><h2>Start with the part of your search that needs work.</h2><p>Find out what to fix with Career GPS, or explore Crafture Network for outreach and follow-ups.</p><Link href="#products" className={s.primary}>Explore Products <Icon type="up"/></Link></div></section>
     </main>
-    <footer className={s.footer}><div className={s.wrap+" "+social.layout}><Brand/><nav aria-label="Footer"><Link href="/product/career-gps">Career GPS</Link><Link href="/product/networker">Crafture Network</Link><Link href="/about">About Crafture</Link>{nav.filter(([label])=>label!=='Products').map(([x,h])=><Link key={h} href={h}>{x}</Link>)}</nav><PunchSocials/></div></footer>
+    <footer className={s.footer}><div className={s.wrap+" "+social.layout}><Brand/><nav aria-label="Footer"><Link href="/product/career-gps">Career GPS</Link><Link href="/product/networker">Crafture Network</Link><Link href="/about">About Crafture</Link>{nav.filter(([label])=>label!=='Products'&&label!=='About').map(([x,h])=><Link key={h} href={h}>{x}</Link>)}</nav><PunchSocials/></div></footer>
   </IntroShell></div>;
 }
