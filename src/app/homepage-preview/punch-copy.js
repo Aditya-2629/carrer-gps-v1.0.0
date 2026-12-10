@@ -78,7 +78,7 @@ export const brief = {
     {
       "name": "Live job-market data",
       "lead": "Match your profile to real roles.",
-      "copy": "Career GPS compares your resume and LinkedIn against 90+ live job descriptions from the USA to show where your evidence is strong and what to improve."
+      "copy": "Career GPS compares your resume and LinkedIn against live job descriptions from the USA to show where your evidence is strong and what to improve."
     },
     {
       "name": "Clear next steps",
@@ -88,7 +88,7 @@ export const brief = {
     {
       "name": "Recruiting expertise",
       "lead": "Built from real recruiting experience.",
-      "copy": "We’ve placed 3,000+ candidates across industries."
+      "copy": "Our recruiting team built Crafture around how employers screen candidates."
     }
   ],
   "reviews": [

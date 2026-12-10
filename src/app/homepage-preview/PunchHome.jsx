@@ -10,7 +10,6 @@ import PunchSocials from './PunchSocials';
 import social from './social-footer.module.css';
 import { PunchMobileMenu, ProductsMenu, PrepLink, HomeReloadLink } from './PunchInteractions';
 import Icon from './PunchIcon';
-import ProofCountUp from './ProofCountUp';
 import { brief } from './punch-copy';
 import s from './punch.module.css';
 
@@ -43,14 +42,13 @@ export default function PunchHome(){
           <p className={s.lead}>Find roles worth applying to, see what to fix, and reach the right hiring teams. Built from real recruiting experience in the USA.</p>
           <div className={s.actions}><Link className={s.primary} href="#products">Explore Products <Icon type="up"/></Link><Link className={s.secondary} href="#how-it-works">See How It Works <Icon type="down"/></Link></div>
         </div><div className={s.heroVisual}><CraftureStory/></div></div>
-        <ProofCountUp />
       </div></section>
 
       <section className={s.pain} aria-labelledby="pain-title"><div className={s.wrap}>
         <div className={s.sectionHead}><p className={s.eyebrow}>01 / Job search blockers</p><h2 id="pain-title">Where is your job search getting stuck?</h2><p>Spot the blocker before you send another application.</p></div>
         <div className={s.painGrid}>{brief.pain.map(({h,body},i)=><article className={s.painCard} key={h}>
           <div className={s.painMark} aria-hidden="true"><span><Icon type={icons[i]}/></span><span>{String(i+1).padStart(2,'0')}</span></div>
-          <h3>{i===5?<PrepLink>{h}</PrepLink>:<Link href={painLinks[i]} className={s.painLink} aria-label={`${h} — ${i<3?'Explore Career GPS':i===7?'See how it works':'Explore Crafture Network'}`}>{h}<span className={s.painLinkArrow}> <Icon type="up"/></span></Link>}</h3><p>{body}</p>
+          <h3>{i===5?<PrepLink className={s.painLink}>{h}<span className={s.painLinkArrow}> <Icon type="up"/></span></PrepLink>:<Link href={painLinks[i]} className={s.painLink} aria-label={`${h} — ${i<3?'Explore Career GPS':i===7?'See how it works':'Explore Crafture Network'}`}>{h}<span className={s.painLinkArrow}> <Icon type="up"/></span></Link>}</h3><p>{body}</p>
         </article>)}</div>
         <div className={s.signal} data-tone="dark"><div><p className={s.eyebrow}>Example workflow</p><h3>From job-search activity to one next step.</h3></div><PunchMotion kind="pain"/></div>
       </div></section>

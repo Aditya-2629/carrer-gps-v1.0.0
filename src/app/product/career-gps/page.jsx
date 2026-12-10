@@ -35,7 +35,7 @@ export default function CareerGpsPage() {
       </section>
       <section className={s.shell+' '+s.signals} aria-label="What Career GPS checks">
         <article><span className={s.signalMark} aria-hidden="true">✓</span><div><b>100+ resume checks</b><p>From ATS readability to relevant skills and the evidence behind them.</p></div></article>
-        <article><span className={s.signalMark} aria-hidden="true">◎</span><div><b>Real job descriptions from the USA</b><p>Compare your experience with what employers ask for. Market scans can cover 90+ postings; coverage varies by role.</p></div></article>
+        <article><span className={s.signalMark} aria-hidden="true">◎</span><div><b>Real job descriptions from the USA</b><p>Compare your experience with what employers ask for. Market coverage varies by role.</p></div></article>
         <article><span className={s.signalMark} aria-hidden="true">in</span><div><b>A separate LinkedIn review</b><p>See how your headline, About section, and resume tell the same story.</p></div></article>
       </section>
       <section className={s.shell+' '+s.compare} aria-labelledby="compare-title">

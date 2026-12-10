@@ -87,8 +87,8 @@ export function ProductsMenu({ mobile = false, onSelect }) {
   </div>;
 }
 
-export function PrepLink({ children }) {
-  return <a href="#interview-prep" onClick={() => {
+export function PrepLink({ children, className }) {
+  return <a href="#interview-prep" className={className} onClick={() => {
     const target = document.getElementById('interview-prep');
     if (target) {
       target.open = true;
