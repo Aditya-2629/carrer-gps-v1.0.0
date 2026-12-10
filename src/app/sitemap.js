@@ -1,12 +1,7 @@
-export default function sitemap() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://careergps.io';
+const siteUrl = 'https://www.crafture.me';
 
-  return [
-    {
-      url: siteUrl,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-  ];
+export default function sitemap() {
+  return ['/', '/product/career-gps', '/product/networker', '/about'].map(path => ({
+    url: new URL(path, siteUrl).href,
+  }));
 }

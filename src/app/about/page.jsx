@@ -2,55 +2,64 @@ import Link from 'next/link';
 import Image from 'next/image';
 import ui from './about.module.css';
 
-export const metadata={
-  title:'About Crafture | Career Tools for the U.S. Job Search',
-  description:'Meet the Crafture founders and learn why the team starts with what’s holding your job search back.',
-  robots:{index:false,follow:false},
+export const metadata = {
+  title: 'About Crafture | Career Tools for Job Seekers in the USA',
+  description: 'Learn why Crafture starts by finding what is holding your job search back, and how its tools help you decide what to do next.',
+  alternates: { canonical: '/about' },
 };
 
-const principles=[
-  ['Understand the person','Start with experience, goals, and practical constraints.'],
-  ['Find the real problem','Look at what keeps happening, not just what’s easiest to change.'],
-  ['Set priorities','Focus on the change that matters most right now.'],
-  ['Build a plan','Turn the findings into steps you can act on.'],
-  ['Adjust as you go','Revisit those steps when the search or your goals change.'],
+const steps = [
+  ['Understand your situation', 'Start with your experience, skills, goals, and the practical constraints that affect your search.'],
+  ['Find where progress stops', 'Look at what happens between applying, hearing back, and interviewing. Separate what you know from what you still need to check.'],
+  ['Decide what to work on first', 'Focus on the change most relevant to your situation. That might be a different target role, a stronger example of your work, or better interview preparation.'],
+  ['Make a plan you can use', 'Turn that priority into concrete steps. Review what changes and adjust the plan as you learn more.'],
 ];
 
-export default function AboutCrafture(){
+export default function AboutCrafture() {
   return <div className={ui.site}>
     <header className={ui.nav}><div className={ui.wrap}>
-      <Link href="/homepage-preview"><Image src="/assets/images/crafture-logo.png" alt="Crafture" width={138} height={46} priority/></Link>
-      <Link href="/homepage-preview">Back to home</Link>
+      <Link href="/"><Image src="/assets/images/crafture-logo.png" alt="Crafture" width={138} height={46} priority /></Link>
+      <Link href="/">Back to home</Link>
     </div></header>
     <main>
       <section className={ui.hero}><div className={ui.wrap}>
-        <p className={ui.label}>ABOUT CRAFTURE</p><h1>Career advice should start with <em>your situation.</em></h1>
-        <p>Crafture builds tools for the U.S. job search. We help you work out what’s holding you back, then choose what to do next.</p>
+        <p className={ui.label}>ABOUT CRAFTURE</p>
+        <h1>A clearer way to navigate your career.</h1>
+        <p>Crafture builds software for people looking for work in the USA. Our tools help you understand where your search is stalling, decide what to improve, and follow through with the right people.</p>
       </div></section>
-      <section className={ui.section}><div className={ui.wrap}>
-        <p className={ui.label}>OUR STORY</p><h2>More advice didn’t mean more clarity.</h2>
-        <p>While working in recruiting and career development, Yash and Vidhi Trivedi saw the same pattern: people rewrote their resumes, took new courses, and sent more applications without knowing why their search had stalled.</p>
-        <p>A resume rewrite might help one person. Someone else might need to target different roles or show stronger examples of their work. Crafture grew out of that distinction.</p>
-        <p>Working with candidates, recruiters, and staffing teams also showed them how much can change with the market. A search that worked last year may not work today, especially when an industry slows down or employer requirements change.</p>
-      </div></section>
-      <section className={ui.tinted}><div className={ui.wrap}>
-        <p className={ui.label}>OUR APPROACH</p><h2>From finding the problem to choosing a next step.</h2>
-        <ol className={ui.principles}>{principles.map(([heading,copy])=><li key={heading}><strong>{heading}</strong><p>{copy}</p></li>)}</ol>
-      </div></section>
-      <section className={ui.section}><div className={ui.wrap}>
-        <p className={ui.label}>WHO WE HELP</p><h2>Different job searches need different plans.</h2>
-        <p>We work with early-career and experienced professionals, people changing roles, and people returning to work. For U.S. job seekers on OPT, STEM OPT, H-1B or H-4 EAD, employment and sponsorship considerations can also shape which roles make sense to pursue.</p>
-        <p className={ui.note}>Crafture offers career planning guidance, not immigration or legal advice.</p>
+      <section className={ui.section+' '+ui.story}><div className={ui.wrap}>
+        <p className={ui.label}>OUR STORY</p>
+        <h2>Why we start with the problem.</h2>
+        <p>We started by helping people navigate the tech job market in the USA. In recruiting and career development, we saw candidates rewrite their résumés, take new courses, and send more applications without knowing why they weren’t getting further.</p>
+        <p>A candidate who rarely hears back may need to rethink which roles they target or how they present their experience. Someone who gets recruiter calls but doesn’t reach the next round may need a better way to explain their work. The same advice won’t help both.</p>
+        <p>That distinction shaped Crafture. We build tools that help people understand their situation before they spend more time or money on a solution.</p>
       </div></section>
       <section className={ui.tinted}><div className={ui.wrap}>
-        <p className={ui.label}>MEET THE FOUNDERS</p><h2>Two perspectives on the job search.</h2>
-        <div className={ui.founders}><article><h3>Yash Trivedi</h3><strong>Co-Founder &amp; COO</strong><p>Yash brings experience in recruiting, candidate placement, and business operations. He leads strategy and operations.</p></article><article><h3>Vidhi Trivedi</h3><strong>Founder &amp; CEO</strong><p>Vidhi leads Crafture’s direction and career guidance. Her work with candidates shapes what the team builds.</p></article></div>
+        <p className={ui.label}>OUR APPROACH</p>
+        <h2>Find what’s getting in the way.</h2>
+        <ol className={ui.principles}>{steps.map(([title, copy]) => <li key={title}><strong>{title}</strong><p>{copy}</p></li>)}</ol>
       </div></section>
       <section className={ui.section}><div className={ui.wrap}>
-        <p className={ui.label}>WHERE WE’RE GOING</p><h2>Make the next decision easier.</h2>
-        <p>We want people to understand their job search well enough to act on it. Career GPS is our first practical step: it helps you assess where you stand and what to work on first.</p>
-        <p>Over time, the goal is to bring tools and human guidance together without making people depend on either. You should be able to understand why a recommendation makes sense and use it on your own.</p>
-        <Link className={ui.cta} href="/product/career-gps">Explore Career GPS</Link>
+        <p className={ui.label}>WHO WE BUILD FOR</p>
+        <h2>Different circumstances call for different plans.</h2>
+        <p>We build for people starting their careers, experienced professionals looking for their next role, and people changing fields or returning to work. For international candidates, work authorization and employer requirements can also affect which roles make sense to pursue.</p>
+        <p className={ui.note}>Crafture provides career guidance, not immigration or legal advice.</p>
+      </div></section>
+      <section className={ui.tinted}><div className={ui.wrap}>
+        <p className={ui.label}>MISSION AND VISION</p>
+        <h2>Make career decisions easier to act on.</h2>
+        <div className={ui.cards}>
+          <article><h3>Our mission</h3><p>Make personalized career guidance easier to access. We combine practical software and human guidance to help people understand their challenges and choose a next step they can take on their own.</p></article>
+          <article><h3>Our vision</h3><p>Build a trusted career platform people can use around the world, from finding a first role to making a career change. Our focus today is the job search in the USA.</p></article>
+        </div>
+      </div></section>
+      <section className={ui.section}><div className={ui.wrap}>
+        <p className={ui.label}>OUR PRODUCTS</p>
+        <h2>Start where you need help.</h2>
+        <div className={ui.cards}>
+          <article><div className={ui.productTitle}><Image src="/assets/images/crafture-gps-logo.jpg" alt="" width={52} height={52} /><h3>Career GPS</h3></div><p>Use your résumé, LinkedIn profile, and recent job-search activity to see where progress slows and get a plan for what to improve first.</p><Link className={ui.cta} href="/product/career-gps">Explore Career GPS</Link></article>
+          <article><div className={ui.productTitle}><Image src="/assets/images/crafture-network-logo.jpg" alt="" width={52} height={52} /><h3>Crafture Network</h3></div><p>Organize personalized outreach to recruiters and hiring managers on LinkedIn and Gmail. Keep messages, schedules, and follow-ups in one campaign.</p><Link className={ui.cta} href="/product/networker">Explore Crafture Network</Link></article>
+        </div>
       </div></section>
     </main>
   </div>;
