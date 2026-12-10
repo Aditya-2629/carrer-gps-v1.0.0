@@ -453,3 +453,20 @@
 .proof .proofNumber>span{grid-area:1/1;font:inherit;color:inherit;max-width:none}
 .proof .proofNumber .proofReserve{visibility:hidden}
 .proof .proofNumber .proofReadable{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Homepage product disclosure uses the same paper and soft green as the navbar. */
+.productsMenu{position:relative;font-size:.89rem;font-weight:680}
+.productsTrigger{display:flex;gap:.35rem;align-items:center;justify-content:space-between;min-height:34px;padding:.44rem .58rem;border:0;border-radius:999px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.productsTrigger:hover,.productsTrigger[aria-expanded=true]{background:#dfecd9}
+.productsTrigger[aria-expanded=true] svg{transform:rotate(180deg)}
+.productsPanel{position:absolute;top:100%;left:0;z-index:20;min-width:216px;padding-top:8px}
+.productsPanel[hidden]{display:none}
+.productsList{display:grid;gap:3px;margin:0;padding:5px;list-style:none;border:1px solid #d6e3d1;border-radius:14px;background:#fff;box-shadow:0 8px 20px #16272020}
+.header .productsList a{display:flex;align-items:center;gap:9px;min-height:44px;padding:.34rem .52rem;border-radius:9px;text-decoration:none;white-space:nowrap}
+.header .productsList a:hover,.header .productsList a:focus-visible{background:#edf5e8;text-decoration:none}
+.productsList img{display:block;object-fit:contain;flex:none;border-radius:7px}
+.productsTrigger:focus-visible,.productsList a:focus-visible{outline:2px solid #15803d;outline-offset:-2px}
+.productsMenu[data-mobile]{width:100%;min-width:0}
+.productsMenu[data-mobile] .productsTrigger{width:100%;min-height:44px;border-radius:8px;padding-inline:.46rem}
+.productsMenu[data-mobile] .productsPanel{position:static;min-width:0;padding-top:2px}
+.productsMenu[data-mobile] .productsList{box-shadow:none}

@@ -8,7 +8,7 @@ import story from './crafture-story.module.css';
 import PunchReviewCarousel from './PunchReviewCarousel';
 import PunchSocials from './PunchSocials';
 import social from './social-footer.module.css';
-import { PunchMobileMenu, PrepLink } from './PunchInteractions';
+import { PunchMobileMenu, ProductsMenu, PrepLink } from './PunchInteractions';
 import Icon from './PunchIcon';
 import ProofCountUp from './ProofCountUp';
 import { brief } from './punch-copy';
@@ -28,7 +28,7 @@ export default function PunchHome(){
     <a href="#homepage-main" className={s.skip}>Skip to content</a>
     <header className={s.header}><div className={s.navWrap}>
       <Brand/>
-      <nav className={s.desktopNav} aria-label="Main navigation">{nav.map(([x,h])=><Link key={h} href={h}>{x}</Link>)}</nav>
+      <nav className={s.desktopNav} aria-label="Main navigation">{nav.map(([x,h])=>h==='#products'?<ProductsMenu key={h}/>:<Link key={h} href={h}>{x}</Link>)}</nav>
       <Link className={s.navCta} href="#products">Explore Products <Icon type="up"/></Link>
       <PunchMobileMenu links={nav}/>
     </div></header>
