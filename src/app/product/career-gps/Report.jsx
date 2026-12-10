@@ -1,6 +1,8 @@
 'use client';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
+import Image from 'next/image';
+import careerLogo from '../../../../public/assets/images/crafture-gps-logo.jpg';
 import s from './career-gps.module.css';
 
 const ReportTimeline=dynamic(()=>import('./ReportTimeline'),{ssr:false});
@@ -47,7 +49,7 @@ export default function Report({detailed=false}) {
   }
   return <section className={detailed?s.report+" "+s.fullReport:s.report} id={detailed?"full-example":"report"} ref={frame} aria-label="Interactive sample Career GPS report" onMouseEnter={()=>{setBeat(0);setHolding(true);}} onMouseLeave={()=>setHolding(false)} onFocus={e=>{if(detailed&&e.target===e.currentTarget)return;setBeat(0);setFocusInside(true);}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocusInside(false);}}>
     {detailed && visible && !reduced && !paused && <ReportTimeline playing={allowMotion} onScene={onLoopScene} />}
-    <div className={s.reportBar}><span><b aria-hidden="true">↗</b> Career GPS <small>Report</small></span><strong>SAMPLE</strong></div>
+    <div className={s.reportBar}><span><Image src={careerLogo} alt="" width={25} height={25} style={{objectFit:"contain",borderRadius:6,verticalAlign:"middle",marginRight:4}} /> Career GPS <small>Report</small></span><strong>SAMPLE</strong></div>
     <div className={s.tabs} role="tablist" aria-label="Report views" onKeyDown={move}>
       {labels.map((t,i)=><button ref={el => {tabs.current[i]=el;}} key={t} id={id+'-t'+i} type="button" role="tab" tabIndex={active===i?0:-1} aria-selected={active===i} aria-controls={id+'-panel'} data-cue={cue===i} data-click={click&&cue===i} onClick={()=>select(i)}>{t}{cue===i&&<i className={s.clickCue} aria-hidden="true"><svg viewBox="0 0 24 25" width="20" height="20"><path d="m3 2 16 11-8 1-3 8Z" fill="#daf982" stroke="#18392a" strokeWidth="1.6" strokeLinejoin="round"/></svg></i>}</button>)}
     </div>
