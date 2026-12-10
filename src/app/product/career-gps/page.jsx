@@ -9,7 +9,7 @@ const assessment = process.env.NEXT_PUBLIC_APP_URL || 'https://carrer-gps-asess.
 
 export const metadata = {
   title: 'Career GPS | Find Your Job Search Bottleneck | Crafture',
-  description: 'See where your U.S. job search is stalling, strengthen your resume and LinkedIn profile, and get a plan for what to fix first.',
+  description: 'See where your job search in the USA is stalling, strengthen your resume and LinkedIn profile, and get a plan for what to fix first.',
   robots: { index: false, follow: false },
   alternates: { canonical: null },
 };
@@ -35,7 +35,7 @@ export default function CareerGpsPage() {
       </section>
       <section className={s.shell+' '+s.signals} aria-label="What Career GPS checks">
         <article><span className={s.signalMark} aria-hidden="true">✓</span><div><b>100+ resume checks</b><p>From ATS readability to relevant skills and the evidence behind them.</p></div></article>
-        <article><span className={s.signalMark} aria-hidden="true">◎</span><div><b>Real U.S. job descriptions</b><p>Compare your experience with what employers ask for. Market scans can cover 90+ postings; coverage varies by role.</p></div></article>
+        <article><span className={s.signalMark} aria-hidden="true">◎</span><div><b>Real job descriptions from the USA</b><p>Compare your experience with what employers ask for. Market scans can cover 90+ postings; coverage varies by role.</p></div></article>
         <article><span className={s.signalMark} aria-hidden="true">in</span><div><b>A separate LinkedIn review</b><p>See how your headline, About section, and resume tell the same story.</p></div></article>
       </section>
       <section className={s.shell+' '+s.compare} aria-labelledby="compare-title">

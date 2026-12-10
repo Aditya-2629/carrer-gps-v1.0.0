@@ -8,7 +8,7 @@ const chapters=[
  {label:'01 / From scattered to focused', title:'Find a role worth your time.', from:0},
  {label:'02 / Before & after', title:'Make your application stronger.', from:3600},
  {label:'03 / From draft to outreach', title:'Get in front of hiring teams.', from:7600},
- {label:'04 / Why Crafture', title:'Built around how U.S. recruiters hire.', from:11600},
+ {label:'04 / Why Crafture', title:'Built around how recruiters in the USA hire.', from:11600},
  {label:'05 / The Crafture toolkit', title:'Two tools. One job search.', from:14800},
 ];
 const avatar=(n)=><i className={s.avatar} data-portrait={n} aria-hidden="true"/>;
@@ -37,7 +37,7 @@ function Shot({index}){
  </div>;
  if(index===3)return <div className={s.camera} data-shot-layout="why">
   {art('resume')}
-  <div className={s.resumeSheet}><small>WHY CRAFTURE</small><b>8+ years in U.S. recruiting &amp; staffing</b><Action result="See your next step">See what’s different</Action><span className={s.revealText}>Role evidence, a clear next step, and focused outreach.</span></div>
+  <div className={s.resumeSheet}><small>WHY CRAFTURE</small><b>Built around how recruiters hire</b><Action result="See your next step">See what’s different</Action><span className={s.revealText}>Role evidence, a clear next step, and focused outreach.</span></div>
  </div>;
  return <div className={s.camera} data-shot-layout="toolkit">
   <div className={s.toolTile}>{art('resume')}<small>CAREER GPS</small><b>Know what to fix.</b><span>Find gaps and improve your application.</span></div>
@@ -95,7 +95,7 @@ export default function CraftureStory(){
     <li><b>Find the right role.</b> Compare the requirements with your experience.</li>
     <li><b>Improve your application.</b> Career GPS shows where your search stalls and what to fix.</li>
     <li><b>Reach hiring teams.</b> Create LinkedIn and email campaigns with Crafture Network.</li>
-    <li><b>Built with recruiting experience.</b> Crafture brings 8+ years in U.S. recruiting and staffing.</li>
+    <li><b>Built with recruiting experience.</b> See what recruiters in the USA look for.</li>
   </ol>
   {!reduced&&<button type="button" onClick={()=>setPaused(v=>!v)} aria-label={paused?'Resume demo motion':'Pause demo motion'} className={paused?s.resume:s.pauseControl}>{paused?'Resume motion':'Pause motion'}</button>}
  </div>;

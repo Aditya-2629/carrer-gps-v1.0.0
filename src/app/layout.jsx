@@ -8,12 +8,12 @@ export const metadata = {
   metadataBase: new URL(siteUrl),
   title: "Why Aren't You Getting Interview Calls? | Crafture Career GPS",
   description:
-    'Wondering why am I not getting interview calls? Use Crafture’s ATS resume checker against 90+ real US job descriptions. Built by US recruiters with 8+ years and 3,000+ placements.',
+    'Wondering why am I not getting interview calls? Use Crafture’s ATS resume checker against 90+ real USA job descriptions. Built by USA recruiters with 3,000+ placements.',
   keywords: [
     'why am I not getting interview calls',
     'ATS resume checker against real job descriptions',
     'how to pass ATS and recruiter screening',
-    'LinkedIn profile optimization for US recruiters',
+    'LinkedIn profile optimization for USA recruiters',
     'how to fix job search rejection funnel',
     'STAR method resume bullets',
     'Crafture Career GPS',
@@ -28,7 +28,7 @@ export const metadata = {
     siteName: 'Crafture Career GPS',
     title: "Why Aren't You Getting Interview Calls? | Crafture Career GPS",
     description:
-      'Built by US recruiters (8+ years, 3,000+ placements). Compare your resume & LinkedIn against 90+ real US job descriptions and fix your job search rejection funnel.',
+      'Built by USA recruiters (3,000+ placements). Compare your resume & LinkedIn against 90+ real USA job descriptions and fix your job search rejection funnel.',
     images: [
       {
         url: '/assets/images/crafture-logo.png',
@@ -42,7 +42,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: "Why Aren't You Getting Interview Calls? | Crafture Career GPS",
     description:
-      'ATS resume checker against 90+ real US job descriptions + LinkedIn profile optimization for US recruiters.',
+      'ATS resume checker against 90+ real USA job descriptions + LinkedIn profile optimization for USA recruiters.',
     images: ['/assets/images/crafture-logo.png'],
   },
   robots: {
@@ -78,14 +78,14 @@ const softwareAppSchema = {
   operatingSystem: 'Web',
   url: siteUrl,
   description:
-    'Built by US recruiters with 8+ years of staffing experience and 3,000+ placements. Crafture Career GPS is an ATS resume checker against 90+ real US job descriptions with LinkedIn profile optimization and a 7-Day + 30/60/90 action plan.',
+    'Built by USA recruiters with 3,000+ placements. Crafture Career GPS is an ATS resume checker against 90+ real USA job descriptions with LinkedIn profile optimization and a 7-Day + 30/60/90 action plan.',
   offers: [
     {
       '@type': 'Offer',
       name: 'Free Career Check',
       price: '0',
       priceCurrency: 'USD',
-      description: 'Full Career Health Report, ATS check against 90+ US JDs, and 7-Day & 30/60/90 Action Plan.',
+      description: 'Full Career Health Report, ATS check against 90+ USA JDs, and 7-Day & 30/60/90 Action Plan.',
     },
     {
       '@type': 'Offer',
@@ -99,7 +99,7 @@ const softwareAppSchema = {
       name: 'Elite AI + Human Coach Plan',
       price: '300',
       priceCurrency: 'USD',
-      description: 'Full AI tools plus a dedicated US career coach and weekly 1-on-1 prep.',
+      description: 'Full AI tools plus a dedicated USA career coach and weekly 1-on-1 prep.',
     },
   ],
   aggregateRating: {
@@ -120,7 +120,7 @@ const faqSchema = {
       name: 'Why am I not getting interview calls even when I match the job?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Most US companies use hiring software (ATS) that filters out resumes missing exact job words or clear results. Crafture compares your resume against 90+ real US job descriptions so you see what is blocking callbacks in 2 minutes.',
+        text: 'Most USA companies use hiring software (ATS) that filters out resumes missing exact job words or clear results. Crafture compares your resume against 90+ real USA job descriptions so you see what is blocking callbacks in 2 minutes.',
       },
     },
     {
@@ -128,15 +128,15 @@ const faqSchema = {
       name: 'How does your ATS resume checker against real job descriptions work?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Instead of grading your resume with generic rules, we scan 90+ live US job posts in your field. We show you missing skills, skills hidden only in a skills list, and formatting errors so you know how to pass ATS and recruiter screening.',
+        text: 'Instead of grading your resume with generic rules, we scan 90+ live USA job posts in your field. We show you missing skills, skills hidden only in a skills list, and formatting errors so you know how to pass ATS and recruiter screening.',
       },
     },
     {
       '@type': 'Question',
-      name: 'How does Crafture help with LinkedIn profile optimization for US recruiters?',
+      name: 'How does Crafture help with LinkedIn profile optimization for USA recruiters?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'We give you YOE-matched Open-to-Work titles and 3 real Hiring Manager search queries so your LinkedIn profile shows up when US recruiters search for candidates in your domain.',
+        text: 'We give you YOE-matched Open-to-Work titles and 3 real Hiring Manager search queries so your LinkedIn profile shows up when USA recruiters search for candidates in your domain.',
       },
     },
     {
@@ -152,7 +152,7 @@ const faqSchema = {
       name: 'Why is Crafture better than ChatGPT or generic resume tools?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Crafture is built by real US recruiters with 8+ years of staffing experience and 3,000+ placements across Software Engineering, Data & AI, Product, Cloud/DevOps, and Business Analysts (including OPT, H-1B, and US Citizen job seekers).',
+        text: 'Crafture is built by real USA recruiters with 3,000+ placements across Software Engineering, Data & AI, Product, Cloud/DevOps, and Business Analysts (including OPT, H-1B, and job seekers who are citizens of the USA).',
       },
     },
     {

@@ -78,7 +78,7 @@ export const brief = {
     {
       "name": "Live job-market data",
       "lead": "Match your profile to real roles.",
-      "copy": "Career GPS compares your resume and LinkedIn against 90+ live U.S. job descriptions to show where your evidence is strong and what to improve."
+      "copy": "Career GPS compares your resume and LinkedIn against 90+ live job descriptions from the USA to show where your evidence is strong and what to improve."
     },
     {
       "name": "Clear next steps",
@@ -88,7 +88,7 @@ export const brief = {
     {
       "name": "Recruiting expertise",
       "lead": "Built from real recruiting experience.",
-      "copy": "Our team has 8+ years of recruiting and staffing experience in the U.S. We’ve placed 3,000+ candidates across industries."
+      "copy": "We’ve placed 3,000+ candidates across industries."
     }
   ],
   "reviews": [
@@ -131,7 +131,7 @@ export const brief = {
   "faqs": [
     [
       "Who is Crafture for?",
-      "Crafture is for professionals pursuing U.S. roles in areas such as software engineering, data, product and business analysis."
+      "Crafture is for professionals pursuing roles in the USA across fields such as software engineering, data, product and business analysis."
     ],
     [
       "What’s the difference between Career GPS and Crafture Network?",

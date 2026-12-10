@@ -26,7 +26,7 @@
 .heroCopy .eyebrow span{width:10px;height:10px;border-radius:50%;background:#719f35;box-shadow:0 0 0 4px #dfeac5}
 .hero h1{font-size:clamp(3rem,5.4vw,5.9rem);letter-spacing:-.045em;word-spacing:.07em;font-weight:880;line-height:.98;margin:.2em 0 .25em;text-wrap:balance}
 .heroWordGap{word-spacing:.11em}
-.hero h1 em{font-family:Georgia,serif;font-weight:500;letter-spacing:-.04em;white-space:normal;color:#226041}
+.hero h1 em{font-style:normal;font-weight:inherit;white-space:normal;color:#226041}
 .hero .lead{font-size:clamp(1rem,1.45vw,1.18rem);max-width:500px;color:var(--muted);line-height:1.62}
 .actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:1.45rem}
 .primary{background:var(--lime);border:1px solid #a9db4f;color:#182717!important;box-shadow:0 4px 0 #87ae37}
@@ -36,7 +36,7 @@
 .heroVisual{min-width:0;position:relative}
 .heroVisual:before{content:"";position:absolute;inset:-14px -11px 18px 30px;border-radius:18px;background:repeating-linear-gradient(135deg,#34553d24 0 1px,transparent 1px 8px);transform:rotate(-3deg);pointer-events:none}
 .heroVisual .motion{position:relative}
-.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #b8c6ac}
+.proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #b8c6ac}
 .proof>div{padding:1.2rem 1.3rem 1.35rem;display:flex;align-items:center;gap:.8rem;min-width:0}
 .proof>div:first-child{padding-left:0}
 .proof>div+div{border-left:1px solid #b8c6ac}
@@ -59,8 +59,10 @@
 .painCard:nth-child(4n) .painMark span:first-child{background:#ace1c6}
 .painMark span:last-child{color:#b9cbbc;font:650 .78rem ui-monospace,monospace}
 .painCard h3{font-size:clamp(1rem,1.35vw,1.25rem);line-height:1.24;letter-spacing:-.03em}
-.painCard a{text-decoration:none}
-.painCard a:hover{text-decoration:underline}
+.painCard a.painLink{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.19em}
+.painCard a.painLink:hover{text-decoration-thickness:2.5px}
+.painLinkArrow{display:inline-block;white-space:nowrap;text-decoration:none}
+.painLinkArrow svg{display:inline-block;width:.9em;height:.9em;vertical-align:-.04em}
 .painCard p{color:#e0ebe2;line-height:1.47;font-size:.91rem}
 .workflow{background:#fcfbf5}
 .workflow .eyebrow,.why .eyebrow,.faq .eyebrow{color:#396948}
@@ -77,10 +79,10 @@
 .walk{margin-top:clamp(28px,5.5vw,68px);padding:clamp(16px,3.2vw,38px);display:grid;grid-template-columns:.89fr 1.11fr;align-items:center;gap:clamp(18px,4.1vw,50px);background:#eef2e5;border:1px solid #d3dacb;border-radius:18px}
 .walk ol{list-style:decimal-leading-zero;padding-inline-start:1.5rem;display:grid;gap:12px;margin:12px 0 0}
 .walk li::marker{color:#42654b;font:700 .75rem ui-monospace}
-.walk h3{font-size:1.05rem;line-height:1.3;margin-bottom:.2rem}
-.walk p{font-size:.89rem;color:#425344}
+.walk h3{font-size:clamp(1.16rem,1.05rem + .5vw,1.4rem);font-weight:850;line-height:1.28;margin-bottom:.35rem}
+.walk p{font-size:clamp(1rem,.94rem + .3vw,1.13rem);line-height:1.55;color:#425344}
 .walk details{margin-top:5px}
-.walk details summary{font-size:.8rem;cursor:pointer;color:#285838;font-weight:730}
+.walk details summary{font-size:1rem;line-height:1.45;cursor:pointer;color:#285838;font-weight:760}
 .walk details p{padding-top:.3rem}
 .products{background:#162720;color:#f9fff5}
 .products .eyebrow{color:#c7f588}
@@ -383,7 +385,7 @@
 /* Audit polish: keep motion on the cue, not on the text. */
 .heroVisual .demoRow[data-active=true]{box-shadow:inset 3px 0 rgba(40,101,50,var(--hero-cue,1))}
 .walk ol{gap:0}
-.walk li + li{border-top:1px solid #d3dacb;margin-top:.6rem;padding-top:.6rem}
+.walk li + li{border-top:1px solid #d3dacb;margin-top:.8rem;padding-top:.8rem}
 .walk .eyebrow{font-size:.71rem}
 .questions details[id]{scroll-margin-top:1rem}
 .questions details:target{border-color:#237647}
@@ -392,7 +394,7 @@
  .navCta{white-space:nowrap}
  .mobileNav summary{display:flex;align-items:center}
  .walk{background:#f3f5ea;padding:12px;margin-top:24px}
- .walk li + li{margin-top:.4rem;padding-top:.4rem}
+ .walk li + li{margin-top:.7rem;padding-top:.7rem}
 }
 @media(max-width:355px){
  .navWrap{gap:7px}

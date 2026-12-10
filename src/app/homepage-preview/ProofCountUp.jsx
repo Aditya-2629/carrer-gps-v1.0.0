@@ -4,9 +4,8 @@ import { useEffect, useRef } from 'react';
 import s from './punch.module.css';
 
 const stats = [
-  [8, 'years in U.S. recruiting and staffing'],
   [3000, 'candidates placed across domains'],
-  [90, 'live U.S. job descriptions analyzed by Career GPS'],
+  [90, 'live job descriptions from the USA analyzed by Career GPS'],
 ];
 const number = new Intl.NumberFormat('en-US');
 const display = (value) => number.format(value) + '+';
@@ -84,7 +83,7 @@ export default function ProofCountUp() {
     };
   }, []);
 
-  return <div className={s.proof} aria-label="Crafture experience" role="group" ref={strip} data-proof-count-up>
+  return <div className={s.proof} aria-label="Crafture by the numbers" role="group" ref={strip} data-proof-count-up>
     {stats.map(([value, label], index) => (
       <div key={value}>
         <strong className={s.proofNumber}>

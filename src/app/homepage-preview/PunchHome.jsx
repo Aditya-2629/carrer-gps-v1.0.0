@@ -18,7 +18,7 @@ const icons=['resume','find','target','up','connect','prep','clock','grid'];
 const nav=[['How It Works','#how-it-works'],['Products','#products'],['Reviews','#reviews'],['FAQ','#faq']];
 const steps=[
  ['Find the stage where progress stops.','Career GPS uses your 90-day numbers to show where applications, recruiter screens, and interviews stop converting.','In this example, 25 recruiter screens didn’t turn into a technical round.'],
- ['Check your skills against your work.','Compare your resume and LinkedIn with the skills U.S. jobs ask for. Find what’s listed without a supporting example.','Data Analyst example: SQL is listed, but the resume doesn’t show the weekly reporting project.'],
+ ['Check your skills against your work.','Compare your resume and LinkedIn with the skills jobs in the USA ask for. Find what’s listed without a supporting example.','Data Analyst example: SQL is listed, but the resume doesn’t show the weekly reporting project.'],
  ['Rewrite one bullet around real evidence.','Use STAR to show the work and who it helped. Keep market keywords only if the experience supports them.','Before: “Worked on weekly reports.” After: “Automated weekly SQL reports so product managers could spot customer drop-offs.”'],
 ];
 const painLinks=['/product/career-gps','/product/career-gps','/product/career-gps','/product/networker','/product/networker','#interview-prep','/product/networker','#how-it-works'];
@@ -38,9 +38,9 @@ export default function PunchHome(){
     <main id="homepage-main" tabIndex={-1}>
       <section className={s.hero} id="hero" aria-labelledby="hero-title"><div className={s.wrap}>
         <div className={s.heroGrid+" "+story.heroGrid}><div className={s.heroCopy}>
-          <p className={s.eyebrow}><span aria-hidden="true"/> U.S. Job Search Platform</p>
-          <h1 id="hero-title">A <span className={s.heroWordGap}>clearer U.S.</span> job search. <em>From role to outreach.</em></h1>
-          <p className={s.lead}>Find roles worth applying to, see what to fix, and reach the right hiring teams. Built from real U.S. recruiting experience.</p>
+          <p className={s.eyebrow}><span aria-hidden="true"/> Job Search Platform for the USA</p>
+          <h1 id="hero-title">A <span className={s.heroWordGap}>clearer</span> job search in the USA. <em>From role to outreach.</em></h1>
+          <p className={s.lead}>Find roles worth applying to, see what to fix, and reach the right hiring teams. Built from real recruiting experience in the USA.</p>
           <div className={s.actions}><Link className={s.primary} href="#products">Explore Products <Icon type="up"/></Link><Link className={s.secondary} href="#how-it-works">See How It Works <Icon type="down"/></Link></div>
         </div><div className={s.heroVisual}><CraftureStory/></div></div>
         <ProofCountUp />
@@ -50,13 +50,13 @@ export default function PunchHome(){
         <div className={s.sectionHead}><p className={s.eyebrow}>01 / Job search blockers</p><h2 id="pain-title">Where is your job search getting stuck?</h2><p>Spot the blocker before you send another application.</p></div>
         <div className={s.painGrid}>{brief.pain.map(({h,body},i)=><article className={s.painCard} key={h}>
           <div className={s.painMark} aria-hidden="true"><span><Icon type={icons[i]}/></span><span>{String(i+1).padStart(2,'0')}</span></div>
-          <h3>{i===5?<PrepLink>{h}</PrepLink>:<Link href={painLinks[i]} aria-label={`${h} — ${i<3?'Explore Career GPS':i===7?'See how it works':'Explore Crafture Network'}`}>{h}</Link>}</h3><p>{body}</p>
+          <h3>{i===5?<PrepLink>{h}</PrepLink>:<Link href={painLinks[i]} className={s.painLink} aria-label={`${h} — ${i<3?'Explore Career GPS':i===7?'See how it works':'Explore Crafture Network'}`}>{h}<span className={s.painLinkArrow}> <Icon type="up"/></span></Link>}</h3><p>{body}</p>
         </article>)}</div>
         <div className={s.signal} data-tone="dark"><div><p className={s.eyebrow}>Example workflow</p><h3>From job-search activity to one next step.</h3></div><PunchMotion kind="pain"/></div>
       </div></section>
 
       <section className={s.workflow} id="how-it-works" aria-labelledby="workflow-title"><div className={s.wrap}>
-        <div className={s.sectionHead}><p className={s.eyebrow}>02 / How it works</p><h2 id="workflow-title">See what changes when you know where you’re stuck.</h2></div>
+        <div className={s.sectionHead}><p className={s.eyebrow}>02 / How it works</p><h2 id="workflow-title">Find what’s holding you back. Know what to fix.</h2></div>
         <PunchMotion kind="compare" />
         <div className={s.walk}><div><p className={s.eyebrow}>Walkthrough with Crafture</p><ol>
           {steps.map(([name,tip,example])=><li key={name}><h3>{name}</h3><p>{tip}</p><details><summary>See the example text</summary><p>{example}</p></details></li>)}
@@ -74,7 +74,7 @@ export default function PunchHome(){
       </div></section>
 
       <section className={s.why} aria-labelledby="why-title"><div className={s.wrap}>
-        <div className={s.sectionHead}><p className={s.eyebrow}>04 / Why Crafture</p><h2 id="why-title">Built around how U.S. recruiters hire.</h2></div>
+        <div className={s.sectionHead}><p className={s.eyebrow}>04 / Why Crafture</p><h2 id="why-title">Built around how recruiters in the USA hire.</h2></div>
         <div className={s.whyGrid}>{brief.why.map(({name,lead,copy},i)=><article key={name}><span className={s.whyIcon} aria-hidden="true">{<Icon type={['resume','right','spark'][i]}/>}</span><h3>{lead}</h3><p>{copy}</p></article>)}</div>
         <div className={s.signal}><div><p className={s.eyebrow}>Example report</p><h3>What a report recommendation looks like.</h3></div><DirectedReport><figure className={story.reportVisual} aria-label="Sample Career GPS report"><figcaption><Icon type="resume"/> Career GPS · Sample report</figcaption><div data-motion-cue="0"><small>JOB REQUIREMENT</small><b>API troubleshooting</b></div><div data-motion-cue="1"><small>RESUME FINDING</small><b>Debugging listed without an example</b></div><div data-motion-cue="2"><small>THIS WEEK’S ACTION</small><b>Show one issue you diagnosed and fixed.</b></div></figure></DirectedReport></div>
         <PunchReviewCarousel/>

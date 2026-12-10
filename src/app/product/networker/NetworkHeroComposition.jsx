@@ -55,7 +55,7 @@ export function Promo(){
    <header style={{position:'absolute',left:53,top:41,right:53,display:'flex',justifyContent:'space-between',alignItems:'center',fontSize:16,fontWeight:850}}><div style={{...box,gap:9}}><NetworkLogo size={30} radius={8} /> Crafture Network</div><Chip>PRODUCT WALKTHROUGH</Chip></header>
    <div style={{position:'absolute',left:56,top:196,width:510,opacity:intro,transform:'translateY('+((1-intro)*17)+'px)'}}>
     <div style={{...filler,color:'#315b42',marginBottom:14}}>{shot.k}</div>
-    <h1 style={{fontSize:69,lineHeight:.98,letterSpacing:-3.3,margin:0,fontWeight:900}}>{shot.head[0]}<br/><span style={{color:'#3a6a48',fontFamily:'Georgia,serif',fontStyle:'italic',fontWeight:700}}>{shot.head[1]}</span></h1>
+    <h1 style={{fontSize:69,lineHeight:.98,letterSpacing:-3.3,margin:0,fontWeight:900}}>{shot.head[0]}<br/><span style={{color:'#3a6a48',fontStyle:'normal',fontWeight:900}}>{shot.head[1]}</span></h1>
     <p style={{color:muted,fontSize:22,lineHeight:1.5,maxWidth:380,marginTop:21}}>{shot.desc}</p>
    </div>
    <div style={{position:'absolute',left:538,top:145,width:685,height:427,opacity:intro,transform:'translateX('+((1-intro)*14)+'px)'}}>

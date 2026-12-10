@@ -260,7 +260,7 @@ export default function IntroSplash({ replaySignal = 0, showSkip = true, onSplas
               animate={isExiting ? { opacity: 0, y: 18 } : { opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.35 }}
             >
-              <span>CAREER GPS · US JOB SEARCH NAVIGATION</span>
+              <span>CAREER GPS · JOB SEARCH NAVIGATION FOR THE USA</span>
               <div className="intro-progress-line" aria-hidden="true">
                 <motion.div
                   className="intro-progress-fill"
