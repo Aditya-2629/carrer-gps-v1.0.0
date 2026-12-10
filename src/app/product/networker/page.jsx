@@ -6,6 +6,7 @@ import WorkflowMotion from './WorkflowMotion';
 import SettingsDemo from './SettingsDemo';
 import NetworkScenePanel from './NetworkScenePanel';
 import s from './network.module.css';
+import home from "../back-home.module.css";
 
 export const metadata = {
  title:'Crafture Network | LinkedIn & Email Outreach for Job Seekers',
@@ -27,7 +28,9 @@ const settings=[
 ];
 export default function NetworkerPage(){
  return <div className={s.site}>
-  <header className={s.frame}><nav className={s.nav} aria-label="Product navigation"><Link href="/homepage-preview" className={s.brand} aria-label="Crafture homepage"><Image src={logo} className={s.logo} alt=""/>Crafture Network</Link><a className={s.primary} href={requestUrl || '#get-network'}>Request access ↗</a></nav></header>
+  <header className={s.frame}><nav className={s.nav} aria-label="Product navigation"><Link href="/homepage-preview" className={s.brand} aria-label="Crafture homepage"><Image src={logo} className={s.logo} alt=""/>Crafture Network</Link><a className={s.primary} href={requestUrl || '#get-network'}>Request access ↗</a></nav>
+      <Link href="/homepage-preview" className={home.back}><span aria-hidden="true">←</span> Back to home</Link>
+    </header>
   <main>
    <section className={s.frame+' '+s.hero} aria-labelledby="network-title">
     <div><p className={s.kicker}><i aria-hidden="true"/> CRAFTURE NETWORK</p><h1 id="network-title">Make the right connection. <em>Follow through.</em></h1><p className={s.lead}>Reach hiring managers and recruiters with a personal note. Organize LinkedIn and Gmail outreach, follow-ups, and your schedule in one campaign.</p><div className={s.actions}><a href="#campaign" className={s.primary}>See a campaign ↘</a><a href="#controls" className={s.secondary}>Explore controls</a></div></div>

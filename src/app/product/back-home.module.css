@@ -1,0 +1,3 @@
+a.back{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;margin-top:5px;padding-inline:9px;border-radius:8px;color:var(--green);font-size:.88rem;font-weight:750}
+a.back:hover{background:#edf5e8;text-decoration:underline;text-underline-offset:3px}
+a.back:focus-visible{outline:2px solid var(--green);outline-offset:2px}

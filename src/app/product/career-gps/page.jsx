@@ -3,6 +3,7 @@ import Image from 'next/image';
 import careerLogo from '../../../../public/assets/images/crafture-gps-logo.jpg';
 import Report from './Report';
 import s from './career-gps.module.css';
+import home from "../back-home.module.css";
 
 const assessment = process.env.NEXT_PUBLIC_APP_URL || 'https://carrer-gps-asess.onrender.com';
 
@@ -18,7 +19,9 @@ export default function CareerGpsPage() {
     <header className={s.shell}><nav className={s.nav} aria-label="Career GPS navigation">
       <Link className={s.brand} href="/homepage-preview" aria-label="Crafture homepage"><Image src={careerLogo} alt="" className={s.productLogo}/><span className={s.brandName}>Career GPS</span></Link>
       <a className={s.navAction} href="#get-started">Get started <span aria-hidden="true">↗</span></a>
-    </nav></header>
+    </nav>
+      <Link href="/homepage-preview" className={home.back}><span aria-hidden="true">←</span> Back to home</Link>
+    </header>
     <main>
       <section className={s.hero+' '+s.shell} aria-labelledby="gps-title">
         <div>
