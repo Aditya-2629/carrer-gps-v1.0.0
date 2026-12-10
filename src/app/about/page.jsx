@@ -57,8 +57,8 @@ export default function AboutCrafture() {
         <p className={ui.label}>OUR PRODUCTS</p>
         <h2>Start where you need help.</h2>
         <div className={ui.cards}>
-          <article><h3>Career GPS</h3><p>Use your résumé, LinkedIn profile, and recent job-search activity to see where progress slows and get a plan for what to improve first.</p><Link className={ui.cta} href="/product/career-gps">Explore Career GPS</Link></article>
-          <article><h3>Crafture Network</h3><p>Organize personalized outreach to recruiters and hiring managers on LinkedIn and Gmail. Keep messages, schedules, and follow-ups in one campaign.</p><Link className={ui.cta} href="/product/networker">Explore Crafture Network</Link></article>
+          <article><div className={ui.productTitle}><Image src="/assets/images/crafture-gps-logo.jpg" alt="" width={52} height={52} /><h3>Career GPS</h3></div><p>Use your résumé, LinkedIn profile, and recent job-search activity to see where progress slows and get a plan for what to improve first.</p><Link className={ui.cta} href="/product/career-gps">Explore Career GPS</Link></article>
+          <article><div className={ui.productTitle}><Image src="/assets/images/crafture-network-logo.jpg" alt="" width={52} height={52} /><h3>Crafture Network</h3></div><p>Organize personalized outreach to recruiters and hiring managers on LinkedIn and Gmail. Keep messages, schedules, and follow-ups in one campaign.</p><Link className={ui.cta} href="/product/networker">Explore Crafture Network</Link></article>
         </div>
       </div></section>
     </main>
