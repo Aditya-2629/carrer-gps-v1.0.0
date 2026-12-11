@@ -31,7 +31,7 @@ Shared navigation uses the Crafture logo, Products dropdown with real product ma
 ### Hero rules
 
 - Green hero headline phrases are upright and bold, at `0.93em` of the surrounding H1 on Homepage and About, and `0.90em` on Career GPS and Crafture Network. Keep the rest of the heading at its existing scale.
-- Career GPS and Crafture Network: use `padding-block-start: clamp(18px, 4.1vw, 58px)` below the Back to home row. Preserve their existing bottom spacing, grid, copy, CTAs, and demos. This top-spacing change does not affect Homepage or About.
+- Career GPS and Crafture Network: use `padding-block-start: clamp(12px, 2.8vw, 40px)` below the Back to home row. Align copy and visual at the top of their desktop grid and preserve their bottom spacing, copy, CTAs, and demos. This top-spacing change does not affect Homepage or About.
 - Keep one primary action per hero. Use an accessible, labeled sample or the actual product UI instead of generic stock images. Preserve useful existing motion; avoid visual noise and support reduced motion.
 - Stack content at phone and narrow tablet widths; protect the gap between heading copy and the adjacent illustration. Keep headings and buttons comfortably inside the viewport. Use a two-column hero where there is room and collapse it naturally on tablets/phones.
 
@@ -54,7 +54,7 @@ Do not add generic Sample, Example, Illustrative example, Flagship product or Su
 
 ### About — `/about`
 
-- The hero visual shows how Crafture makes a job hunt or switch easier to manage: use Career GPS to decide what to work on, then Crafture Network to organize outreach and follow-ups. Do not turn it into a comparison of candidate problems. No founder story or outcome claim. Keep the visual beside the text on wider screens and below it on narrow screens. The silent About hero Remotion story changes visible UI states via a scripted cursor: Career GPS priorities → Crafture Network Queue → plan the next move. Pause when off-screen or when the browser tab is hidden; offer a pause control and keep a readable static fallback for reduced-motion users.
+- The hero visual shows how Crafture makes a job hunt or switch easier to manage: use Career GPS to decide what to work on, then Crafture Network to organize outreach and follow-ups. Do not turn it into a comparison of candidate problems. No founder story or outcome claim. Keep the visual beside the text on wider screens and below it on narrow screens. The silent About hero Remotion story changes visible UI states via a scripted cursor: Career GPS priorities → Crafture Network Queue → plan the next move. Autoplay once when visible, without visible Pause or Resume controls, then hold the final state. Pause off-screen or in hidden tabs and keep a readable static fallback for reduced-motion users.
 - Editorial story centered on the job seeker's problem. Explain why more tools and courses do not necessarily lead to better results.
 - Dedicated philosophy and route. Explain differences in experience, goals, and constraints without attributing results to personal stories.
 - Balanced Mission and Vision cards, no unsupported market leadership statements.

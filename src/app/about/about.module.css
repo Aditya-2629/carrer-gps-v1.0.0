@@ -47,4 +47,3 @@
 .storyWrapper{min-width:0;position:relative}
 .storyPlayer{min-width:0;overflow:hidden;border:1px solid #cce4d9;border-radius:18px;background:#edf6f2;box-shadow:0 14px 36px #14243a0a;aspect-ratio:640/475}
 .storySrOnly{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.storyToggle{display:block;margin:9px 1px 0 auto;background:transparent;border:0;padding:4px;color:#136749;font:inherit;font-size:.84rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
