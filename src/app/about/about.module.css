@@ -29,3 +29,22 @@
 .site:global(.brief-site) :is(.hero,.tinted){background:#e8f6ef;border-color:#d6eae0}
 .site:global(.brief-site) :is(.hero,.section,.tinted) h2,.site:global(.brief-site) h1{color:#14243a}
 .site:global(.brief-site) .cards>article{background:white;border:1px solid #e2e8f0;border-radius:10px}
+.heroLayout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(26px,5vw,68px);align-items:center}
+.heroLayout>*{min-width:0}
+.heroText h1{font-size:clamp(2.6rem,5.7vw,5.35rem);overflow-wrap:anywhere}
+.heroStory{margin:0;position:relative;isolation:isolate;min-width:0;background:#f8fafc;border:1px solid #cce4d9;border-radius:18px;box-shadow:0 14px 36px #14243a0a;padding:clamp(16px,2.3vw,25px)}
+.heroStory figcaption{display:flex;align-items:center;gap:9px;color:#14243a;font-size:clamp(.92rem,1.3vw,1.08rem);line-height:1.32;font-weight:820;margin-bottom:16px}
+.heroStory figcaption>span{flex:0 0 8px;height:8px;border-radius:50%;background:#28a879;box-shadow:0 0 0 4px #def3e9}
+.storyPaths{margin:0;padding:0;display:grid;list-style:none;gap:10px}
+.storyPaths>li{display:grid;gap:8px;min-width:0;padding:13px 15px;background:#fff;border:1px solid #e2e8f0;border-radius:10px}
+.storySignal,.storyNext,.storyConclusion{display:flex;align-items:flex-start;gap:9px;min-width:0}
+.storySignal strong{color:#14243a;font-weight:800;font-size:clamp(.91rem,1.18vw,1.03rem);line-height:1.35}
+.storySignal svg,.storyConclusion svg{flex:0 0 20px;height:20px;color:#136749}
+.storyNext{color:#52647d;font-size:clamp(.88rem,1.12vw,1rem);line-height:1.45}
+.storyNext>span{flex:0 0 20px;text-align:center;color:#136749;font-weight:800}
+.storyConclusion{margin-top:13px;background:#e8f6ef;border-radius:8px;color:#136749;padding:10px 12px;line-height:1.37;font-size:.91rem}
+@media(max-width:830px){.heroLayout{grid-template-columns:minmax(0,1fr)}.heroText h1{font-size:clamp(2.58rem,8vw,4.8rem)}.heroStory{max-width:38rem}}
+.storyWrapper{min-width:0;position:relative}
+.storyPlayer{min-width:0;overflow:hidden;border:1px solid #cce4d9;border-radius:18px;background:#edf6f2;box-shadow:0 14px 36px #14243a0a;aspect-ratio:640/475}
+.storySrOnly{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.storyToggle{display:block;margin:9px 1px 0 auto;background:transparent;border:0;padding:4px;color:#136749;font:inherit;font-size:.84rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}

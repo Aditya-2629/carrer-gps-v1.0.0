@@ -24,7 +24,7 @@ export default function CareerGpsPage() {
           <div className={s.actions}><a className={s.primary} data-brief-primary href="#get-started">{assessmentCta} <span aria-hidden="true">↗</span></a><a className={s.secondary} href="#report">Explore the sample <span aria-hidden="true">↓</span></a></div>
           <p className={s.note}>Full report access follows a free call with Crafture.</p>
         </div>
-        <div className="brief-hero-preview"><p>Career GPS report <small>Illustrative example</small></p><Report /></div>
+        <div className="brief-hero-preview"><Report /></div>
       </section>
       <section className={s.shell+' '+s.signals} aria-label="What Career GPS checks">
         <article><span className={s.signalMark} aria-hidden="true">✓</span><div><b>Resume</b><p>Look for readability, relevant skills, and clearer evidence of your experience.</p></div></article>

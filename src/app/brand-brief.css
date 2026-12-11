@@ -35,9 +35,7 @@
 .brief-pills{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:22px 0}
 .brief-pills li{border:1px solid #cce5d8;border-radius:8px;background:var(--brief-mint);color:var(--brief-navy);font-size:.94rem;line-height:1.35;font-weight:700;padding:9px 13px}
 .brief-site .brief-hero-preview{min-width:0;position:relative;padding:clamp(12px,2vw,26px);background:linear-gradient(146deg,#eaf7ee,#eef4fb);border:1px solid #dae9e3;border-radius:18px}
-.brief-hero-preview > p{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;color:#1d644c;font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;font-weight:800}.brief-hero-preview > p small{font:inherit;color:#52647d;letter-spacing:0;text-transform:none}
 .brief-assessment-note{color:#52647d;font-size:.91rem;line-height:1.5}
-.brief-site .brief-flagship{display:inline-flex;color:var(--brief-green-text);background:var(--brief-mint);border-radius:6px;border:1px solid #cee8db;padding:5px 8px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:9px}
 @media (max-width:760px){.brief-site{--brief-width:calc(100% - 32px)}.brief-footer-inner{grid-template-columns:1fr 1fr}.brief-footer-brand{grid-column:1/-1}.brief-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.brief-route{grid-template-columns:1fr;gap:16px}.brief-route::before{top:24px;bottom:26px;left:26px;right:auto;border-top:0;border-left:2px dashed #8cb9a5}.brief-route li{display:grid;grid-template-columns:54px 1fr;align-items:start;gap:15px}.brief-route-icon{width:53px;height:53px;margin:0}}
 @media (max-width:500px){.brief-site main :is(.brief-button,a[data-brief-primary]){width:100%;justify-content:center;text-align:center}.brief-cards{grid-template-columns:1fr}.brief-footer{padding:39px 0}}
 @media (prefers-reduced-motion:reduce){.brief-site{scroll-behavior:auto}.brief-site *{scroll-behavior:auto!important}}
@@ -47,3 +45,6 @@
 .brief-site .brief-header .brief-button:hover{color:#071f17!important}
 .brief-site .brief-hero-preview::before{content:none}
 .brief-site .brief-hero-preview :is(section){position:relative;z-index:1}
+.brief-site main>section :is(h1#gps-title,h1#network-title)>em{font-size:.90em}
+.brief-footer .brief-contact{display:grid;gap:5px;font-size:.91rem;font-style:normal;line-height:1.5;color:#ced9e9;margin-top:3px}
+.brief-footer .brief-contact a{color:#fff;text-decoration:underline;text-underline-offset:3px}

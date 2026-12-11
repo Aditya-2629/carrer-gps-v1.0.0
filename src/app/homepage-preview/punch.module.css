@@ -485,3 +485,9 @@
 .site:global(.brief-site) .close{border-top:1px solid #e2e8f0;background:#e8f6ef}
 @media(max-width:870px){.site:global(.brief-site) .heroGrid{grid-template-columns:1fr}}
 @media(max-width:630px){.site:global(.brief-site) .productGrid{grid-template-columns:1fr}.site:global(.brief-site) .heroCopy h1{font-size:clamp(2.55rem,10.8vw,4rem)}}
+/* Use a shadow below the actual report; no duplicate label row above it. */
+.site:global(.brief-site) .heroVisual:global(.brief-hero-preview)>section{margin:0;box-shadow:0 12px 24px #14243a12}
+.site:global(.brief-site) :is(.heroCopy,.heroVisual,.product){min-width:0}
+.site:global(.brief-site) :is(.heroCopy h1,.product p,.product h3){overflow-wrap:anywhere}
+.site:global(.brief-site) .product div[data-motion]{isolation:isolate;max-width:100%}
+@media(max-width:740px){.site:global(.brief-site) .productGrid{grid-template-columns:minmax(0,1fr)}}

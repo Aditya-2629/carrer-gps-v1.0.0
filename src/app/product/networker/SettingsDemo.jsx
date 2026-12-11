@@ -8,7 +8,7 @@ export default function SettingsDemo() {
  const {ref,scene,playing,timeline}=useNetworkScene(3,manual);
  const beat=playing?scene.beat:selected;
   return <section ref={ref} className={s.settingsDemo} aria-label="Sample campaign settings" data-settings-beat={beat}>{timeline}
-  <header><b>Settings</b><small>SAMPLE SETUP</small></header>
+  <header><b>Settings</b></header>
   <div className={s.settingsTabs} role="group" aria-label="Settings demo views">
    <button type="button" aria-pressed={beat!==2} onClick={()=>{setManual(true);setBeat(1);}}>Account activity</button><button type="button" aria-pressed={beat===2} onClick={()=>{setManual(true);setBeat(2);}}>Integrations</button>
   </div>

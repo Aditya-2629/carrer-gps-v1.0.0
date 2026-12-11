@@ -31,7 +31,7 @@ export default function PunchHome(){
           <p className="brief-prose">Not every job-search problem needs another resume, course, or tool. Sometimes, you need to understand what’s actually holding you back.</p>
           <p className="brief-prose">Crafture helps you identify potential gaps, understand your priorities, and find a clearer direction for your career journey.</p>
           <div className={s.actions}><Link className={s.primary} data-brief-primary href={assessmentPath}>{assessmentCta} <Icon type="up"/></Link><Link className={s.secondary} href="#how-it-works">See How It Works <Icon type="down"/></Link></div>
-        </div><div className={s.heroVisual+" brief-hero-preview"}><p>Career GPS report <small>Illustrative example</small></p><Report /></div></div>
+        </div><div className={s.heroVisual+" brief-hero-preview"}><Report /></div></div>
       </div></section>
 
       <section className={s.pain} aria-labelledby="pain-title"><div className={s.wrap}>
@@ -40,7 +40,7 @@ export default function PunchHome(){
           <div className={s.painMark} aria-hidden="true"><span><Icon type={icons[i]}/></span><span>{String(i+1).padStart(2,'0')}</span></div>
           <h3>{i===5?<PrepLink className={s.painLink}>{h}<span className={s.painLinkArrow}> <Icon type="up"/></span></PrepLink>:<Link href={painLinks[i]} className={s.painLink} aria-label={`${h} — ${i<3?'Explore Career GPS':i===7?'See how it works':'Explore Crafture Network'}`}>{h}<span className={s.painLinkArrow}> <Icon type="up"/></span></Link>}</h3><p>{body}</p>
         </article>)}</div>
-        <div className={s.signal} data-tone="dark"><div><p className={s.eyebrow}>Example workflow</p><h3>From job-search activity to one next step.</h3></div><PunchMotion kind="pain"/></div>
+        <div className={s.signal} data-tone="dark"><div><h3>From job-search activity to one next step.</h3></div><PunchMotion kind="pain"/></div>
       </div></section>
 
       <BriefBlock id="diagnosis" eyebrow="The Crafture philosophy" title="Diagnosis Before Prescription" tone="mint">
@@ -63,7 +63,7 @@ export default function PunchHome(){
       <section className={s.products} id="products" aria-labelledby="products-title"><div className={s.wrap}>
         <div className={s.sectionHead}><p className={s.eyebrow}>03 / Explore Crafture’s products</p><h2 id="products-title">Two tools for different parts of your search.</h2></div>
         <div className={s.productGrid}>{brief.products.map(({name,lead,copy,link},i)=><article className={s.product} key={name} data-product={i?'network':'gps'}>
-          <span className="brief-flagship">{i?"Supporting product":"Flagship product"}</span><div className={s.productTitle}><Image src={i?'/assets/images/crafture-network-logo.jpg':'/assets/images/crafture-gps-logo.jpg'} alt="" width={48} height={48}/><h3>{name}</h3></div>
+          <div className={s.productTitle}><Image src={i?'/assets/images/crafture-network-logo.jpg':'/assets/images/crafture-gps-logo.jpg'} alt="" width={48} height={48}/><h3>{name}</h3></div>
           <p>{i?"Organize LinkedIn and Gmail outreach to recruiters and hiring managers, including your schedule and follow-ups.":"Use a career assessment and report to understand your job-search gaps and decide what to fix first."}</p>
           <PunchMotion kind={i?'network':'gps'}/>
           <Link href={link} className={s.productCta}>Explore {name} <Icon type="up"/></Link>
@@ -73,7 +73,7 @@ export default function PunchHome(){
       <section className={s.why} aria-labelledby="why-title"><div className={s.wrap}>
         <div className={s.sectionHead}><p className={s.eyebrow}>04 / Why Crafture</p><h2 id="why-title">You Don’t Need Every Solution. You Need the Right One.</h2></div>
         <div className={s.whyGrid}>{brief.why.map(({name,lead,copy},i)=><article key={name}><span className={s.whyIcon} aria-hidden="true">{<Icon type={['resume','right','spark'][i]}/>}</span><h3>{lead}</h3><p>{copy}</p></article>)}</div>
-        <div className={s.signal}><div><p className={s.eyebrow}>Example report</p><h3>What a report recommendation looks like.</h3></div><DirectedReport><figure className={story.reportVisual} aria-label="Sample Career GPS report"><figcaption><Icon type="resume"/> Career GPS · Sample report</figcaption><div data-motion-cue="0"><small>JOB REQUIREMENT</small><b>API troubleshooting</b></div><div data-motion-cue="1"><small>RESUME FINDING</small><b>Debugging listed without an example</b></div><div data-motion-cue="2"><small>THIS WEEK’S ACTION</small><b>Show one issue you diagnosed and fixed.</b></div></figure></DirectedReport></div>
+        <div className={s.signal}><div><h3>What a report recommendation looks like.</h3></div><DirectedReport><figure className={story.reportVisual} aria-label="Sample Career GPS report"><figcaption><Icon type="resume"/> Career GPS report</figcaption><div data-motion-cue="0"><small>JOB REQUIREMENT</small><b>API troubleshooting</b></div><div data-motion-cue="1"><small>RESUME FINDING</small><b>Debugging listed without an example</b></div><div data-motion-cue="2"><small>THIS WEEK’S ACTION</small><b>Show one issue you diagnosed and fixed.</b></div></figure></DirectedReport></div>
         <div className="brief-callout"><p className="brief-prose">Some people need resume improvements. Others need interview preparation, networking guidance, or a better job-search strategy. And some may simply need clarity about what to do next.</p><p className="brief-prose">Crafture helps you understand your situation so you can focus on what actually deserves your attention.</p><strong>Less guessing. Better direction. More purposeful action.</strong></div>
       </div></section>
 

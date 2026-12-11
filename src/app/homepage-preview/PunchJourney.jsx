@@ -7,7 +7,7 @@ const tiles=[
 ];
 export default function JourneyStage({movement=[1,1,1]}){
   return <div className={s.journey} data-demo="journey">
-    <header className={s.journeyBar}><span>From diagnosis to a better application</span><span>Example workflow</span></header>
+    <header className={s.journeyBar}><span>From diagnosis to a better application</span></header>
     <div className={s.journeyGrid}>
       <h3 className={s.journeyBeforeTitle}>Traditional job search</h3><span aria-hidden="true"/><h3 className={s.journeyAfterTitle}>With Crafture</h3>
       {tiles.flatMap(({kind,before,beforeLabel,after,afterLabel},i)=>{

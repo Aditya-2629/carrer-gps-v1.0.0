@@ -5,7 +5,7 @@ import s from './network.module.css';
 
 function Poster(){
  return <div className={s.filmPoster} data-hero-poster>
-   <p>CRAFTURE NETWORK · SAMPLE CAMPAIGN</p>
+   <p>CRAFTURE NETWORK</p>
    <strong>From LinkedIn search to a campaign.</strong>
    <ol><li>Import LinkedIn profiles</li><li>Start from a saved list</li><li>See what’s next in Queue</li></ol>
  </div>;
@@ -27,6 +27,5 @@ export default function NetworkHeroFilm(){
  },[]);
  return <figure ref={frame} id="campaign" className={s.heroFilm} aria-label="Animated Crafture Network example: import LinkedIn profiles, build a campaign from a saved list and review the queue">
   {eligible&&!reduced?<Motion playing={visible&&activePage}/>:<Poster/>}
-  <figcaption className={s.filmCaption}>Sample workflow · LinkedIn + Gmail</figcaption>
  </figure>;
 }

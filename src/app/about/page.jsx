@@ -2,6 +2,8 @@ import { BrandHeader, BrandFooter, BriefBlock, BriefCards, RouteFlow } from '../
 import Link from 'next/link';
 import Image from 'next/image';
 import ui from './about.module.css';
+import AboutStory from './AboutStory';
+import AboutStoryMotion from './AboutStoryMotion';
 
 export const metadata = {
   title: 'About Crafture | Career Tools for Job Seekers in the USA',
@@ -13,11 +15,11 @@ export default function AboutCrafture() {
   return <div className={ui.site+" brief-site"}>
     <BrandHeader/><div className={ui.wrap+" brief-back"}><Link href="/">← Back to home</Link></div>
     <main>
-      <section className={ui.hero}><div className={ui.wrap}>
+      <section className={ui.hero}><div className={ui.wrap+" "+ui.heroLayout}><div className={ui.heroText}>
         <p className={ui.label}>ABOUT CRAFTURE</p>
         <h1>A clearer way to <em>navigate your career.</em></h1>
         <p>Crafture builds software for people looking for work in the USA. Our tools help you understand where your search is stalling, decide what to improve, and follow through with the right people.</p>
-      </div></section>
+      </div><AboutStoryMotion><AboutStory/></AboutStoryMotion></div></section>
       <section className={ui.section+' '+ui.story}><div className={ui.wrap}>
         <p className={ui.label}>OUR STORY</p>
         <h2>More Solutions Don’t Always Mean Better Results.</h2>
@@ -51,8 +53,8 @@ export default function AboutCrafture() {
         <p className={ui.label}>OUR PRODUCTS</p>
         <h2>How Our Products Work Together</h2>
         <p>Understand your direction with Career GPS. Support your networking efforts with Crafture Network.</p><div className={ui.cards+" brief-ecosystem"}>
-          <article><span className="brief-flagship">Flagship product</span><div className={ui.productTitle}><Image src="/assets/images/crafture-gps-logo.jpg" alt="" width={52} height={52} /><h3>Career GPS</h3></div><p>Use your résumé, LinkedIn profile, and recent job-search activity to see where progress slows and get a plan for what to improve first.</p><Link className={ui.cta} href="/product/career-gps">Explore Career GPS</Link></article>
-          <article><span className="brief-flagship">Supporting product</span><div className={ui.productTitle}><Image src="/assets/images/crafture-network-logo.jpg" alt="" width={52} height={52} /><h3>Crafture Network</h3></div><p>Organize personalized outreach to recruiters and hiring managers on LinkedIn and Gmail. Keep messages, schedules, and follow-ups in one campaign.</p><Link className={ui.cta} href="/product/networker">Explore Crafture Network</Link></article>
+          <article><div className={ui.productTitle}><Image src="/assets/images/crafture-gps-logo.jpg" alt="" width={52} height={52} /><h3>Career GPS</h3></div><p>Use your résumé, LinkedIn profile, and recent job-search activity to see where progress slows and get a plan for what to improve first.</p><Link className={ui.cta} href="/product/career-gps">Explore Career GPS</Link></article>
+          <article><div className={ui.productTitle}><Image src="/assets/images/crafture-network-logo.jpg" alt="" width={52} height={52} /><h3>Crafture Network</h3></div><p>Organize personalized outreach to recruiters and hiring managers on LinkedIn and Gmail. Keep messages, schedules, and follow-ups in one campaign.</p><Link className={ui.cta} href="/product/networker">Explore Crafture Network</Link></article>
         </div>
       </div></section>
     </main><BrandFooter/>

@@ -1,30 +1,91 @@
-# Career GPS — Design System & Style Manual
+# Crafture public website — design and content reference
 
-> _This is a quick root reference. For the full multi-document design guide and component breakdown, see [`docs/design.md`](file:///c:/Users/hp/Desktop/ADITYA/exp/referso%20clone/docs/design.md)._
+Updated December 11, 2026. Applies to the public Homepage, About, Career GPS, and Crafture Network pages. It does not replace the separate design system for the assessment app or extension.
 
----
+**Source briefs:** `Crafture_Complete_Visual_Design_Brief_for_Developer.docx` governs design. `Crafture_Developer_Content_Additions_Final.docx` governs copy and placement. Retain working destinations and interactive demos. Replace or add content only where covered by the briefs or explicitly approved by Aditya. Treat the concept-board UI as direction, not product proof.
 
-## Brand & Visual System Overview
+## Positioning and voice
 
-- **Product**: Career GPS (Personal AI Job Search Operating System)
-- **Design Inspiration**: Referso Modern SaaS Aesthetic (Electric Indigo `#6366F1`, Vivid Violet `#8B5CF6`, Neon Emerald `#10B981` on Deep Obsidian `#08090D`)
-- **Typography**: Poppins (Headings) + Plus Jakarta Sans (Body & UI)
-- **Component Architecture**: 100% React 19 + Vite (Zero legacy HTML/JS dependencies)
+- Crafture is a SaaS career platform for job seekers in the USA, not a staffing agency or founder-led consultancy.
+- Philosophy: **Diagnosis Before Prescription.** Understand the situation, identify bottlenecks, prioritize what matters, then take action.
+- Tagline: **Your Career. Your Direction. Your GPS.**
+- Career GPS is the flagship: diagnose the job search and choose what to fix first. Crafture Network is the supporting product: organize hiring-manager and recruiter outreach and follow-ups. Do not imply a technical integration between the products.
+- Use clear, professional English and “USA” in public site copy. No founder profiles/photos, placement stats, guaranteed outcomes, or unverified testimonials. Keep illustrative metrics visibly labeled. No promises about immigration or work authorization.
 
-### Color Tokens
+## Shared design system
 
-- **Background Canvas**: `#08090D` (Obsidian cosmic background)
-- **Card Surface**: `rgba(15, 17, 26, 0.75)` (Glassmorphism with `backdrop-filter: blur(16px)`)
-- **Card Borders**: `rgba(255, 255, 255, 0.08)` / Active: `rgba(99, 102, 241, 0.4)`
-- **Primary Accent**: `#6366F1` (Referso Royal Indigo)
-- **Secondary Accent**: `#8B5CF6` (Vivid Violet)
-- **Growth / ATS 96%**: `#10B981` (Neon Emerald)
-- **LinkedIn / Info**: `#38BDF8` (Sky Blue)
-- **Cost of Delay Alert**: `#F43F5E` (Crimson Pastel)
+| Role | Token |
+| --- | --- |
+| Headings, navigation and footer | Midnight Navy `#14243A` |
+| Primary action surfaces and progress | Crafture Green `#28A879` |
+| Readable green accent text | Deep Green `#136749` |
+| Tinted sections and quiet highlights | Soft Mint `#E8F6EF` |
+| Main canvas | Cloud White `#F8FAFC` |
+| Supporting palette | Slate Grey `#64748B` |
+| Cards, dividers and inputs | Border Grey `#E2E8F0` |
 
-### Complete Documentation Directory:
+Use **Inter** consistently: upright bold headings, normal body text, comfortable line height, and small labels that remain legible. Use green as an accent rather than a full-page background. White cards, quiet borders and shadows, consistent outline icons, and primary buttons with approximately 8–10 px corners. Keep dark readable labels on green actions. Do not bring back the old indigo/violet/obsidian marketing theme or italic hero headings.
 
-- [`docs/design.md`](file:///c:/Users/hp/Desktop/ADITYA/exp/referso%20clone/docs/design.md): Full visual style manual, typography scales, tokens, and WCAG AA guidelines.
-- [`docs/architecture.md`](file:///c:/Users/hp/Desktop/ADITYA/exp/referso%20clone/docs/architecture.md): React 19 component tree, state management, and file structure.
-- [`docs/seo-and-geo.md`](file:///c:/Users/hp/Desktop/ADITYA/exp/referso%20clone/docs/seo-and-geo.md): Google Rich Snippets & AI Search Crawling schemas (JSON-LD).
-- [`docs/components-guide.md`](file:///c:/Users/hp/Desktop/ADITYA/exp/referso%20clone/docs/components-guide.md): Developer guide for all 14 React components.
+Shared navigation uses the Crafture logo, Products dropdown with real product marks, How It Works, and About: keyboard and mouse on desktop, tap on mobile. The homepage logo reloads the homepage. Keep a visible **Back to home** link on About and both product pages. Footer carries the tagline, Products, Company, and Support links. Show “Registered in Austin, Texas” and a clickable `hello@crafture.me` email link in the shared footer. Include official social and policy links only when destinations are verified; never add fake legal links, unverified networks, or login placeholders.
+
+### Hero rules
+
+- Green hero headline phrases are upright and bold, at `0.93em` of the surrounding H1 on Homepage and About, and `0.90em` on Career GPS and Crafture Network. Keep the rest of the heading at its existing scale.
+- Career GPS and Crafture Network: use `padding-block-start: clamp(18px, 4.1vw, 58px)` below the Back to home row. Preserve their existing bottom spacing, grid, copy, CTAs, and demos. This top-spacing change does not affect Homepage or About.
+- Keep one primary action per hero. Use an accessible, labeled sample or the actual product UI instead of generic stock images. Preserve useful existing motion; avoid visual noise and support reduced motion.
+- Stack content at phone and narrow tablet widths; protect the gap between heading copy and the adjacent illustration. Keep headings and buttons comfortably inside the viewport. Use a two-column hero where there is room and collapse it naturally on tablets/phones.
+
+### Card and walkthrough labels
+
+Do not add generic Sample, Example, Illustrative example, Flagship product or Supporting product badges on marketing cards or demo chrome. Keep hierarchy through layout, order and copy. Preserve existing contextual copy and accessible names that explain a walkthrough. Do not replace removed badges with a new illustrative note. Keep functional status indicators, navigation, section labels and working demo controls.
+
+## Page map and section requirements
+
+### Homepage — `/`
+
+1. **Hero:** use the approved tagline and new copy about finding what is actually holding the job search back. Primary CTA: **Start Your Career Assessment**. Use the interactive Career GPS report demo on the right, or below the copy on mobile, labeled illustrative. Do not place a duplicate title or label row above the report.
+2. **Job Search Blockers:** keep the existing icon cards and working link cues. Different problems call for different solutions; the interview-prep card opens its corresponding FAQ answer.
+3. **Diagnosis Before Prescription:** show the four-step route: understand, identify, prioritize, act. Horizontal on desktop and vertical on mobile.
+4. **Who We Help:** show OPT/STEM OPT, H-1B, H-4 EAD, recent grads and early-career professionals, experienced IT professionals, career changers, and people returning to work. This is audience context, not immigration guidance.
+5. **How It Works:** short steps paired with visuals and expandable examples. Retain the working walkthrough.
+6. **Products:** show Career GPS first and visually larger. Keep Crafture Network in the smaller supporting slot. Both use their authentic logos and link to their own routes.
+7. **Why Crafture:** “You Don’t Need Every Solution. You Need the Right One.” Explain diagnosis, priorities, and purposeful next steps. Do not re-add the removed homepage marketing stats or testimonials without verification and permission.
+8. **FAQ / final CTA:** accessible accordions, including whether everyone needs to buy a service. End with one assessment CTA.
+
+### About — `/about`
+
+- The hero visual shows how Crafture makes a job hunt or switch easier to manage: use Career GPS to decide what to work on, then Crafture Network to organize outreach and follow-ups. Do not turn it into a comparison of candidate problems. No founder story or outcome claim. Keep the visual beside the text on wider screens and below it on narrow screens. The silent About hero Remotion story changes visible UI states via a scripted cursor: Career GPS priorities → Crafture Network Queue → plan the next move. Pause when off-screen or when the browser tab is hidden; offer a pause control and keep a readable static fallback for reduced-motion users.
+- Editorial story centered on the job seeker's problem. Explain why more tools and courses do not necessarily lead to better results.
+- Dedicated philosophy and route. Explain differences in experience, goals, and constraints without attributing results to personal stories.
+- Balanced Mission and Vision cards, no unsupported market leadership statements.
+- Values: Personalization, Clarity, Transparency, Practicality, Technology.
+- Ecosystem: Career GPS diagnoses and prioritizes; Crafture Network supports the outreach step. Use authentic marks and separate product links.
+
+### Career GPS — `/product/career-gps`
+
+- Headline: **Find where your job search gets stuck.** Keep the interactive sample report and accessible report tabs.
+- Inputs: resume, LinkedIn profile, and recent job-search activity. Explain why this is more than a resume review; do not promise unverified metrics or duration.
+- Inside the report: Assessment Overview, Resume Insights, LinkedIn Insights, Job-Search Analysis, Priority Areas, and Action Plan where available. Make examples visibly illustrative.
+- Show the verified flow: complete the assessment → free Crafture call → full report + tailored ATS-friendly resume → review what to do next. State the call condition where the free full report is mentioned.
+- FAQs cover preparation, timing as shown in the flow, what comes after the call, and no guaranteed interviews or offers. Use a real Privacy Policy URL when supplied.
+
+### Crafture Network — `/product/networker`
+
+- Headline: **Your Outreach. Your Schedule. One Organized Workflow.** Use the existing labeled campaign demo and keep the WhatsApp request-access flow. Do not link directly to an install or send a message during QA.
+- Workflow: import relevant LinkedIn profiles → create campaign → personalize LinkedIn/Gmail messages → choose schedule and limits → review Queue → follow up.
+- Keep the settings demos and explain actual controls: working days, hours, time zone, daily limits, pause and queued actions. Distinguish LinkedIn and Gmail; do not imply a partnership.
+- Explain browser storage by default and separate optional integrations. No absolute privacy, deletion or platform compliance claims. Keep FAQ coverage for access, import, pause, queue, channel choice and disconnecting integrations.
+- Use real product screens or labeled examples; redact personal data.
+
+## Verification and release
+
+- Run a production build. Check all four routes on a small phone, a larger phone, tablet and desktop. Check focus, menu/dropdown, FAQ, Back to home, assessment link, demo tabs and WhatsApp link destination. Do not submit forms or send messages in QA.
+- Verify live canonical routes on `www.crafture.me`; the bare domain/DNS is a separate hold. No production edits to DNS, mail or nameservers as part of website design.
+- Confirm official Privacy Policy and Terms URLs before linking. Confirm any future feature, numeric claim, proof asset, timing, offer change, permission, data-retention statement or platform claim before publishing it.
+
+## Implementation references
+
+- [Shared visual rules](src/app/brand-brief.css) and [shared header/footer](src/components/brief/BrandBrief.jsx)
+- [Homepage](src/app/homepage-preview/PunchHome.jsx) and [About](src/app/about/page.jsx)
+- [Career GPS hero CSS](src/app/product/career-gps/career-gps.module.css) and [Network hero CSS](src/app/product/networker/network.module.css)
+- Older design material under `docs/` is historical where it conflicts with this public-site reference.

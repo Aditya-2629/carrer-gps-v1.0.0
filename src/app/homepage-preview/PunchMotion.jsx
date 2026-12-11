@@ -10,18 +10,18 @@ const MotionPlayer = dynamic(() => import('./PunchPlayer'), { ssr:false });
 
 export const demo = {
   compare: {title:'Career GPS comparison',frames:218},
-  hero: { title:'Job search workspace', tag:'Example workflow', frames:180, labels:['90-day activity','Where it stalls','First move'], values:['6,000 applications · 25 screens · 0 technical rounds','Screening to technical rounds','Practice a focused 60-second intro'] },
-  journey: { title:'From diagnosis to a better application', tag:'Example workflow', frames:450, labels:['Find the bottleneck','Check the proof','Rewrite the bullet'], values:['Recruiter screens are not turning into technical rounds','Show where you used each skill','Automated weekly SQL reports so product managers could spot customer drop-offs.'] },
-  gps: { title:'Career GPS report', tag:'Example assessment', frames:216, labels:['Overview & Action Plan','Resume Lab','LinkedIn Studio'], values:['90-day funnel and priorities','Skill evidence and STAR rewrites','Headline and About suggestions'] },
-  pain: { title:'Find where the search got stuck', tag:'Example workflow', frames:180, labels:['Inputs','Diagnose','Prioritize'], values:['Resume, LinkedIn and 90-day activity','Find the stage that stops progressing','Get your first action and a 7-day plan'] },
-  proof: { title:'From job description to plan', tag:'Example report', frames:195, labels:['Software Engineer role','Compare against hiring demand','This week’s action'], values:['API troubleshooting','The resume lists debugging without a real example','Explain one issue you diagnosed and fixed'] },
-  network: { title:'Outreach campaign', tag:'Example preview', frames:150, labels:['Audience · Product Manager role','Channels','Next action'], values:['Hiring managers and HR teams','LinkedIn and email outreach','Launch campaign'] }
+  hero: { title:'Job search workspace', frames:180, labels:['90-day activity','Where it stalls','First move'], values:['6,000 applications · 25 screens · 0 technical rounds','Screening to technical rounds','Practice a focused 60-second intro'] },
+  journey: { title:'From diagnosis to a better application', frames:450, labels:['Find the bottleneck','Check the proof','Rewrite the bullet'], values:['Recruiter screens are not turning into technical rounds','Show where you used each skill','Automated weekly SQL reports so product managers could spot customer drop-offs.'] },
+  gps: { title:'Career GPS report', frames:216, labels:['Overview & Action Plan','Resume Lab','LinkedIn Studio'], values:['90-day funnel and priorities','Skill evidence and STAR rewrites','Headline and About suggestions'] },
+  pain: { title:'Find where the search got stuck', frames:180, labels:['Inputs','Diagnose','Prioritize'], values:['Resume, LinkedIn and 90-day activity','Find the stage that stops progressing','Get your first action and a 7-day plan'] },
+  proof: { title:'From job description to plan', frames:195, labels:['Software Engineer role','Compare against hiring demand','This week’s action'], values:['API troubleshooting','The resume lists debugging without a real example','Explain one issue you diagnosed and fixed'] },
+  network: { title:'Outreach campaign', frames:150, labels:['Audience · Product Manager role','Channels','Next action'], values:['Hiring managers and HR teams','LinkedIn and email outreach','Launch campaign'] }
 };
 
 export function MotionSurface({ kind, visualStyle, active=-1, focus=-1, values, labels, phase, progress=1 }) {
   const info=demo[kind], diagram=kind==='pain'||kind==='proof';
   return <div className={s.workspace} data-demo={kind} data-phase={phase}>
-    <div className={s.screenTop}><span className={s.screenDots} aria-hidden="true"><i/><i/><i/></span><span>{phase ?? info.title}</span><span className={s.example}>{info.tag}</span></div>
+    <div className={s.screenTop}><span className={s.screenDots} aria-hidden="true"><i/><i/><i/></span><span>{phase ?? info.title}</span></div>
     <div className={s.workspaceBody} data-diagram={diagram} data-illustrated={kind==='pain'||kind==='network'}>
       {diagram&&<div className={s.track} aria-hidden="true"><div style={{transform:'scaleY('+progress+')'}}/><i style={{top:(progress*100)+'%'}}/></div>}
       {info.labels.map((label,i)=><div className={s.demoRow} data-motion-cue={i} data-active={active===i || focus===i} style={visualStyle?.(i)} key={label}>{kind==='network'&&i===0?<span className={s.demoPeople} aria-hidden="true"><i/><i/></span>:<span className={s.rowIndex} aria-hidden="true">{String(i+1).padStart(2,'0')}</span>}<div><span className={s.rowLabel}>{labels?.[i] ?? label}</span><strong>{values?.[i] ?? info.values[i]}</strong></div><span className={s.rowGlyph} aria-hidden="true">{<Icon type={(diagram?['target','resume','right']:['up','spark','right'])[i]}/>}</span></div>)}
