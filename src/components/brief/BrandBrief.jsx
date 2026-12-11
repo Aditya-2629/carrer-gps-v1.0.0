@@ -16,10 +16,20 @@ export function BrandHeader({ homepage = false, action = assessmentPath, actionT
     <PunchMobileMenu links={[...links,[actionText,action]]}/>
   </div></header>;
 }
+function FooterContactIcon({ type }) {
+  return (
+    <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+      {type === 'location' ? <><path d="M19.5 10c0 5.2-7.5 10.5-7.5 10.5S4.5 15.2 4.5 10a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="10" r="2.5"/></> : <><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></>}
+    </svg>
+  );
+}
 export function BrandFooter(){
   const columns=[['Products',[['Career GPS','/product/career-gps'],['Crafture Network','/product/networker']]],['Company',[['About Crafture','/about'],['How It Works','/#how-it-works']]],['Support',[['Questions about Crafture','/#faq'],['Request Network access','/product/networker#get-network']]]];
   return <footer className="brief-footer"><div className="brief-footer-inner">
-    <div className="brief-footer-brand"><Link href="/" aria-label="Crafture home"><Image src="/assets/images/crafture-logo.png" alt="Crafture" width={132} height={42}/></Link><strong>Your Career. Your Direction. Your GPS.</strong><p>Technology and practical tools to help you understand your career challenges and navigate your next move.</p><address className="brief-contact"><span>Registered in Austin, Texas</span><a href="mailto:hello@crafture.me">hello@crafture.me</a></address></div>
+    <div className="brief-footer-brand"><Link href="/" aria-label="Crafture home"><Image src="/assets/images/crafture-logo.png" alt="Crafture" width={132} height={42}/></Link><strong>Your Career. Your Direction. Your GPS.</strong><p>Technology and practical tools to help you understand your career challenges and navigate your next move.</p><address className="brief-contact">
+      <span><FooterContactIcon type="location"/>Location: Austin, Texas</span>
+      <a href="mailto:hello@crafture.me"><FooterContactIcon type="email"/>hello@crafture.me</a>
+    </address></div>
     {columns.map(([title,items])=><nav key={title} aria-label={title}><h2>{title}</h2>{items.map(([label,href])=><Link key={href} href={href}>{label}</Link>)}</nav>)}
   </div></footer>;
 }

@@ -47,4 +47,6 @@
 .brief-site .brief-hero-preview :is(section){position:relative;z-index:1}
 .brief-site main>section :is(h1#gps-title,h1#network-title)>em{font-size:.90em}
 .brief-footer .brief-contact{display:grid;gap:5px;font-size:.91rem;font-style:normal;line-height:1.5;color:#ced9e9;margin-top:3px}
+.brief-footer .brief-contact > :is(span,a){display:flex;align-items:center;gap:8px}
+.brief-footer .brief-contact svg{flex:none;color:#b4e9d3}
 .brief-footer .brief-contact a{color:#fff;text-decoration:underline;text-underline-offset:3px}
