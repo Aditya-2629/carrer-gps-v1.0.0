@@ -27,7 +27,7 @@ export function BrandFooter(){
   const columns=[['Products',[['Career GPS','/product/career-gps'],['Crafture Network','/product/networker']]],['Company',[['About Crafture','/about'],['How It Works','/#how-it-works']]],['Support',[['Questions about Crafture','/#faq'],['Request Network access','/product/networker#get-network']]]];
   return <footer className="brief-footer"><div className="brief-footer-inner">
     <div className="brief-footer-brand"><Link href="/" aria-label="Crafture home"><Image src="/assets/images/crafture-logo.png" alt="Crafture" width={132} height={42}/></Link><strong>Your Career. Your Direction. Your GPS.</strong><p>Technology and practical tools to help you understand your career challenges and navigate your next move.</p><address className="brief-contact">
-      <span><FooterContactIcon type="location"/>Location: Austin, Texas</span>
+      <span><FooterContactIcon type="location"/>Location: Houston, Texas</span>
       <a href="mailto:hello@crafture.me"><FooterContactIcon type="email"/>hello@crafture.me</a>
     </address></div>
     {columns.map(([title,items])=><nav key={title} aria-label={title}><h2>{title}</h2>{items.map(([label,href])=><Link key={href} href={href}>{label}</Link>)}</nav>)}
