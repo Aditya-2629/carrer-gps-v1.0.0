@@ -472,3 +472,16 @@
 .productsMenu[data-mobile] .productsTrigger{width:100%;min-height:44px;border-radius:8px;padding-inline:.46rem}
 .productsMenu[data-mobile] .productsPanel{position:static;min-width:0;padding-top:2px}
 .productsMenu[data-mobile] .productsList{box-shadow:none}
+/* Homepage visual brief: calmer product-led surfaces and a larger flagship slot. */
+.site:global(.brief-site) .hero{background:#f8fafc}
+.site:global(.brief-site) .heroGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4.5vw,65px)}
+.site:global(.brief-site) .heroCopy h1{font-family:Inter,Arial,sans-serif;font-size:clamp(3.1rem,6vw,6rem);letter-spacing:-.06em;line-height:.99;font-weight:800;max-width:13ch}
+.site:global(.brief-site) .heroCopy h1 em{display:block;margin:7px 0 0;overflow-wrap:normal}
+.site:global(.brief-site) :is(.pain,.workflow,.products,.why,.faq,.close){background:#f8fafc}
+.site:global(.brief-site) :is(.painCard,.product,.whyGrid article,.questions details){background:#fff;border:1px solid #e2e8f0;border-radius:10px;box-shadow:0 3px 12px #14243a08}
+.site:global(.brief-site) .productGrid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+.site:global(.brief-site) .product[data-product="gps"]{border-top:3px solid #28a879}
+.site:global(.brief-site) .sectionHead h2,.site:global(.brief-site) .close h2{color:#14243a}
+.site:global(.brief-site) .close{border-top:1px solid #e2e8f0;background:#e8f6ef}
+@media(max-width:870px){.site:global(.brief-site) .heroGrid{grid-template-columns:1fr}}
+@media(max-width:630px){.site:global(.brief-site) .productGrid{grid-template-columns:1fr}.site:global(.brief-site) .heroCopy h1{font-size:clamp(2.55rem,10.8vw,4rem)}}

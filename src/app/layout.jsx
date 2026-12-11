@@ -1,4 +1,5 @@
 import './globals.css';
+import './brand-brief.css';
 import { ThemeProvider } from '../context/ThemeContext';
 
 const siteUrl = 'https://www.crafture.me';
@@ -32,7 +33,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#15803D',
+  themeColor: '#f8fafc',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -53,7 +54,7 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
           rel="stylesheet"
         />
         <link

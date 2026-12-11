@@ -1,6 +1,6 @@
 export const metadata = {
-  title: 'Crafture | Job Search Workspace for Roles in the USA',
-  description: 'Organize your job search in the USA with Crafture. Find what to improve with Career GPS and explore tools for recruiter outreach and follow-ups.',
+  title: 'Crafture | Career Assessment & Job Search Tools for the USA',
+  description: 'Find what is holding your job search back. Start with the Career GPS assessment and explore Crafture Network for professional outreach and follow-ups.',
   alternates: { canonical: '/' },
 };
 

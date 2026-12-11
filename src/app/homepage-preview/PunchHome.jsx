@@ -1,47 +1,37 @@
+import { BrandHeader, BrandFooter, BriefBlock, RouteFlow, assessmentCta, assessmentPath } from '../../components/brief/BrandBrief';
 import Link from 'next/link';
 import Image from 'next/image';
 import IntroShell from './IntroShell';
 import PunchMotion from './PunchMotion';
-import CraftureStory from './CraftureStory';
+import Report from '../product/career-gps/Report';
 import { DirectedReport } from './DemoDirection';
 import story from './crafture-story.module.css';
-import PunchReviewCarousel from './PunchReviewCarousel';
-import PunchSocials from './PunchSocials';
-import social from './social-footer.module.css';
-import { PunchMobileMenu, ProductsMenu, PrepLink, HomeReloadLink } from './PunchInteractions';
+import { PrepLink } from './PunchInteractions';
 import Icon from './PunchIcon';
 import { brief } from './punch-copy';
 import s from './punch.module.css';
 
 const icons=['resume','find','target','up','connect','prep','clock','grid'];
-const nav=[['How It Works','#how-it-works'],['Products','#products'],['Reviews','#reviews'],['FAQ','#faq'],['About','/about']];
 const steps=[
  ['Find the stage where progress stops.','Career GPS uses your 90-day numbers to show where applications, recruiter screens, and interviews stop converting.','In this example, 25 recruiter screens didn’t turn into a technical round.'],
  ['Check your skills against your work.','Compare your resume and LinkedIn with the skills jobs in the USA ask for. Find what’s listed without a supporting example.','Data Analyst example: SQL is listed, but the resume doesn’t show the weekly reporting project.'],
  ['Rewrite one bullet around real evidence.','Use STAR to show the work and who it helped. Keep market keywords only if the experience supports them.','Before: “Worked on weekly reports.” After: “Automated weekly SQL reports so product managers could spot customer drop-offs.”'],
 ];
 const painLinks=['/product/career-gps','/product/career-gps','/product/career-gps','/product/networker','/product/networker','#interview-prep','/product/networker','#how-it-works'];
-function Brand({ reload = false }) {
-  const Tag = reload ? HomeReloadLink : Link;
-  return <Tag href={reload ? "/" : "#top"} className={s.brand} aria-label="Crafture home"><Image src="/assets/images/crafture-logo.png" alt="Crafture" width={136} height={43} priority /></Tag>;
-}
 export default function PunchHome(){
-  return <div className={s.site} id="top"><IntroShell showSkip={false}>
+  return <div className={s.site+" brief-site"} id="top"><IntroShell showSkip={false}>
     <a href="#homepage-main" className={s.skip}>Skip to content</a>
-    <header className={s.header}><div className={s.navWrap}>
-      <Brand reload/>
-      <nav className={s.desktopNav} aria-label="Main navigation">{nav.map(([x,h])=>h==='#products'?<ProductsMenu key={h}/>:<Link key={h} href={h}>{x}</Link>)}</nav>
-      <Link className={s.navCta} href="#products">Explore Products <Icon type="up"/></Link>
-      <PunchMobileMenu links={nav}/>
-    </div></header>
+    <BrandHeader homepage />
     <main id="homepage-main" tabIndex={-1}>
       <section className={s.hero} id="hero" aria-labelledby="hero-title"><div className={s.wrap}>
         <div className={s.heroGrid+" "+story.heroGrid}><div className={s.heroCopy}>
-          <p className={s.eyebrow}><span aria-hidden="true"/> Job Search Platform for the USA</p>
-          <h1 id="hero-title">A <span className={s.heroWordGap}>clearer</span> job search in the USA. <em>From role to outreach.</em></h1>
-          <p className={s.lead}>Find roles worth applying to, see what to fix, and reach the right hiring teams. Built from real recruiting experience in the USA.</p>
-          <div className={s.actions}><Link className={s.primary} href="#products">Explore Products <Icon type="up"/></Link><Link className={s.secondary} href="#how-it-works">See How It Works <Icon type="down"/></Link></div>
-        </div><div className={s.heroVisual}><CraftureStory/></div></div>
+          <p className={s.eyebrow}><span aria-hidden="true"/> SaaS career platform for the USA</p>
+          <h1 id="hero-title">Your Career. Your Direction. <em>Your GPS.</em></h1>
+          <p className={s.lead}>Understand what’s holding your job search back and identify the right next step.</p>
+          <p className="brief-prose">Not every job-search problem needs another resume, course, or tool. Sometimes, you need to understand what’s actually holding you back.</p>
+          <p className="brief-prose">Crafture helps you identify potential gaps, understand your priorities, and find a clearer direction for your career journey.</p>
+          <div className={s.actions}><Link className={s.primary} data-brief-primary href={assessmentPath}>{assessmentCta} <Icon type="up"/></Link><Link className={s.secondary} href="#how-it-works">See How It Works <Icon type="down"/></Link></div>
+        </div><div className={s.heroVisual+" brief-hero-preview"}><p>Career GPS report <small>Illustrative example</small></p><Report /></div></div>
       </div></section>
 
       <section className={s.pain} aria-labelledby="pain-title"><div className={s.wrap}>
@@ -53,6 +43,15 @@ export default function PunchHome(){
         <div className={s.signal} data-tone="dark"><div><p className={s.eyebrow}>Example workflow</p><h3>From job-search activity to one next step.</h3></div><PunchMotion kind="pain"/></div>
       </div></section>
 
+      <BriefBlock id="diagnosis" eyebrow="The Crafture philosophy" title="Diagnosis Before Prescription" tone="mint">
+        <RouteFlow/>
+        <div className="brief-callout"><h3 className="brief-subheading">Different Problems. Different Solutions.</h3><p className="brief-prose">Not everyone faces the same career challenges.</p><p className="brief-prose">Some struggle to get interviews. Others struggle to convert interviews into offers. Some may be targeting the wrong roles or presenting their experience incorrectly.</p><p className="brief-prose">That’s why we believe in understanding the problem before recommending what to do next.</p></div>
+      </BriefBlock>
+      <BriefBlock id="who-we-help" eyebrow="Who we help" title="Built for Different Career Journeys">
+        <p className="brief-prose">Crafture supports individuals navigating the USA job market, including:</p>
+        <ul className="brief-pills">{['OPT and STEM OPT professionals','H-1B professionals','H-4 EAD professionals','Recent graduates and early-career professionals','Experienced IT professionals','Career changers and professionals returning to work'].map(x=><li key={x}>{x}</li>)}</ul>
+        <p className="brief-prose">Different circumstances. Different challenges. A more relevant approach.</p><p className="brief-assessment-note">Crafture provides career tools, not immigration or legal advice.</p>
+      </BriefBlock>
       <section className={s.workflow} id="how-it-works" aria-labelledby="workflow-title"><div className={s.wrap}>
         <div className={s.sectionHead}><p className={s.eyebrow}>02 / How it works</p><h2 id="workflow-title">Find what’s holding you back. Know what to fix.</h2></div>
         <PunchMotion kind="compare" />
@@ -64,29 +63,29 @@ export default function PunchHome(){
       <section className={s.products} id="products" aria-labelledby="products-title"><div className={s.wrap}>
         <div className={s.sectionHead}><p className={s.eyebrow}>03 / Explore Crafture’s products</p><h2 id="products-title">Two tools for different parts of your search.</h2></div>
         <div className={s.productGrid}>{brief.products.map(({name,lead,copy,link},i)=><article className={s.product} key={name} data-product={i?'network':'gps'}>
-          <div className={s.productTitle}><Image src={i?'/assets/images/crafture-network-logo.jpg':'/assets/images/crafture-gps-logo.jpg'} alt="" width={48} height={48}/><h3>{name}</h3></div>
-          <p><strong>{lead}</strong> {copy}</p>
+          <span className="brief-flagship">{i?"Supporting product":"Flagship product"}</span><div className={s.productTitle}><Image src={i?'/assets/images/crafture-network-logo.jpg':'/assets/images/crafture-gps-logo.jpg'} alt="" width={48} height={48}/><h3>{name}</h3></div>
+          <p>{i?"Organize LinkedIn and Gmail outreach to recruiters and hiring managers, including your schedule and follow-ups.":"Use a career assessment and report to understand your job-search gaps and decide what to fix first."}</p>
           <PunchMotion kind={i?'network':'gps'}/>
           <Link href={link} className={s.productCta}>Explore {name} <Icon type="up"/></Link>
         </article>)}</div>
       </div></section>
 
       <section className={s.why} aria-labelledby="why-title"><div className={s.wrap}>
-        <div className={s.sectionHead}><p className={s.eyebrow}>04 / Why Crafture</p><h2 id="why-title">Built around how recruiters in the USA hire.</h2></div>
+        <div className={s.sectionHead}><p className={s.eyebrow}>04 / Why Crafture</p><h2 id="why-title">You Don’t Need Every Solution. You Need the Right One.</h2></div>
         <div className={s.whyGrid}>{brief.why.map(({name,lead,copy},i)=><article key={name}><span className={s.whyIcon} aria-hidden="true">{<Icon type={['resume','right','spark'][i]}/>}</span><h3>{lead}</h3><p>{copy}</p></article>)}</div>
         <div className={s.signal}><div><p className={s.eyebrow}>Example report</p><h3>What a report recommendation looks like.</h3></div><DirectedReport><figure className={story.reportVisual} aria-label="Sample Career GPS report"><figcaption><Icon type="resume"/> Career GPS · Sample report</figcaption><div data-motion-cue="0"><small>JOB REQUIREMENT</small><b>API troubleshooting</b></div><div data-motion-cue="1"><small>RESUME FINDING</small><b>Debugging listed without an example</b></div><div data-motion-cue="2"><small>THIS WEEK’S ACTION</small><b>Show one issue you diagnosed and fixed.</b></div></figure></DirectedReport></div>
-        <PunchReviewCarousel/>
+        <div className="brief-callout"><p className="brief-prose">Some people need resume improvements. Others need interview preparation, networking guidance, or a better job-search strategy. And some may simply need clarity about what to do next.</p><p className="brief-prose">Crafture helps you understand your situation so you can focus on what actually deserves your attention.</p><strong>Less guessing. Better direction. More purposeful action.</strong></div>
       </div></section>
 
       <section className={s.faq} id="faq" aria-labelledby="faq-title"><div className={s.wrap}>
         <div className={s.sectionHead}><p className={s.eyebrow}>05 / FAQ</p><h2 id="faq-title">Questions about Crafture</h2></div>
         <div className={s.questions}>{brief.faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}
-          <details id="interview-prep"><summary>How do I prepare for a specific interview?</summary><p>Pick two skills the job description emphasizes. For each one, practice a short story about what you did and what changed. If the role has a technical round, practice one task that uses those skills.</p></details>
+          <details><summary>Does everyone need to purchase Crafture’s services?</summary><p>No. Crafture helps you understand your job-search challenges and decide what to focus on. Depending on your situation, you may need a particular tool, guidance, or simply a clearer understanding of your next steps.</p></details><details id="interview-prep"><summary>How do I prepare for a specific interview?</summary><p>Pick two skills the job description emphasizes. For each one, practice a short story about what you did and what changed. If the role has a technical round, practice one task that uses those skills.</p></details>
         </div>
       </div></section>
 
-      <section className={s.close}><div className={s.wrap}><h2>Start with the part of your search that needs work.</h2><p>Find out what to fix with Career GPS, or explore Crafture Network for outreach and follow-ups.</p><Link href="#products" className={s.primary}>Explore Products <Icon type="up"/></Link></div></section>
+      <section className={s.close}><div className={s.wrap}><h2>Start with the part of your search that needs work.</h2><p>Find out what to fix with Career GPS, or explore Crafture Network for outreach and follow-ups.</p><Link href={assessmentPath} className={s.primary} data-brief-primary>{assessmentCta} <Icon type="up"/></Link></div></section>
     </main>
-    <footer className={s.footer}><div className={s.wrap+" "+social.layout}><Brand/><nav aria-label="Footer"><Link href="/product/career-gps">Career GPS</Link><Link href="/product/networker">Crafture Network</Link><Link href="/about">About Crafture</Link>{nav.filter(([label])=>label!=='Products'&&label!=='About').map(([x,h])=><Link key={h} href={h}>{x}</Link>)}</nav><PunchSocials/></div></footer>
+    <BrandFooter/>
   </IntroShell></div>;
 }

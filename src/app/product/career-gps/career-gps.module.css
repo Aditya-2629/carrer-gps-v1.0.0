@@ -38,3 +38,6 @@
 :is(.hero,.compare,.detailSection,.process,.close){position:relative;isolation:isolate}
 :is(.hero,.compare,.detailSection,.process,.close)::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:0;right:0;width:min(59%,760px);height:clamp(150px,29vw,415px);opacity:.55;background-image:radial-gradient(circle,#547c4db3 1px,transparent 1.55px);background-size:17px 17px;mask-image:linear-gradient(to left,#000 5%,#000b 47%,transparent 95%),linear-gradient(to bottom,#000 16%,transparent 98%);mask-composite:intersect}
 @media(max-width:720px){:is(.hero,.compare,.detailSection,.process,.close)::before{width:min(65%,245px);height:min(45vw,185px);opacity:.42;background-size:14px 14px}}
+.page:global(.brief-site) :is(.process,.detailSection){background:#e8f6ef;border-color:#d6eae0}
+.page:global(.brief-site) .hero h1{color:#14243a}
+.page:global(.brief-site) .signals article{background:white;border-color:#e2e8f0;border-radius:10px}
