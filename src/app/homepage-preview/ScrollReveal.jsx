@@ -21,8 +21,6 @@ export default function ScrollReveal() {
         media = gsap.matchMedia();
         media.add('(prefers-reduced-motion: no-preference)', () => {
           for (const element of root.querySelectorAll('[data-scroll-reveal], .brief-block-heading, .brief-callout')) {
-            // Content already in view, including hash-linked sections, stays readable.
-            if (element.getBoundingClientRect().top < window.innerHeight) continue;
             const lines = [...element.children].filter(child => child.matches('h2, h3, p'));
             if (!lines.length) continue;
             gsap.fromTo(lines, { y: 24, opacity: 0.18 }, {
@@ -31,8 +29,7 @@ export default function ScrollReveal() {
               duration: 0.56,
               ease: 'power2.out',
               stagger: { each: 0.085, from: 'start' },
-              clearProps: 'transform,opacity',
-              scrollTrigger: { trigger: element, start: 'top 92%', once: true },
+              scrollTrigger: { trigger: element, start: 'top 94%', end: 'top 68%', scrub: 0.24 },
             });
           }
         }, root);
