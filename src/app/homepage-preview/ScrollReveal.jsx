@@ -20,8 +20,18 @@ export default function ScrollReveal() {
         gsap.registerPlugin(ScrollTrigger);
         media = gsap.matchMedia();
         media.add('(prefers-reduced-motion: no-preference)', () => {
-          for (const element of root.querySelectorAll('[data-scroll-reveal], .brief-block-heading, .brief-callout')) {
-            const lines = [...element.children].filter(child => child.matches('h2, h3, p'));
+          const hero = root.querySelector('[data-scroll-hero]');
+          if (hero) {
+            const lines = hero.querySelectorAll('h1 > span, h1 > em, :scope > p');
+            gsap.to(lines, {
+              y: -14, opacity: 0.55, stagger: 0.065, ease: 'none',
+              scrollTrigger: { trigger: hero, start: 'top 18%', end: 'bottom 12%', scrub: 0.24 },
+            });
+          }
+          const groups = '[data-scroll-reveal], .brief-block-heading, .brief-callout, .brief-route li > div, .brief-block-inner > .brief-prose';
+          for (const element of root.querySelectorAll(groups)) {
+            const textSelector = ':scope > h2, :scope > h3, :scope > p, :scope > strong, :scope > summary > [data-scroll-line]';
+            const lines = element.matches('p') ? [element] : [...element.querySelectorAll(textSelector)];
             if (!lines.length) continue;
             gsap.fromTo(lines, { y: 24, opacity: 0.18 }, {
               y: 0,
@@ -59,3 +69,4 @@ export default function ScrollReveal() {
   }, []);
   return null;
 }
+

@@ -1,7 +1,8 @@
 /* The supplied Crafture brand brief. Public site only; interactive report and campaign UI retain their own styling. */
-.brief-site{--brief-navy:#14243a;--brief-green:#28a879;--brief-green-text:#136749;--brief-mint:#e8f6ef;--brief-cloud:#f8fafc;--brief-slate:#64748b;--brief-line:#e2e8f0;--brief-width:min(1160px,calc(100% - 48px));--ink:var(--brief-navy);--text:var(--brief-navy);--muted:#52647d;--green:var(--brief-green-text);--line:var(--brief-line);font-family:Inter,Arial,sans-serif!important;color:var(--brief-navy)!important;background:var(--brief-cloud)!important;min-height:100vh}
+.brief-site{--brief-navy:#14243a;--brief-green:#28a879;--brief-green-text:#136749;--brief-mint:#e8f6ef;--brief-cloud:#f8fafc;--brief-slate:#64748b;--brief-line:#e2e8f0;--brief-width:min(1160px,calc(100% - 48px));--brief-hero-font:clamp(2.55rem,5.05vw,5rem);--ink:var(--brief-navy);--text:var(--brief-navy);--muted:#52647d;--green:var(--brief-green-text);--line:var(--brief-line);font-family:Inter,Arial,sans-serif!important;color:var(--brief-navy)!important;background:var(--brief-cloud)!important;min-height:100vh}
+@media (max-width:770px){.brief-site{--brief-hero-font:clamp(2.2rem,9vw,3.55rem)}}
 .brief-site h1,.brief-site h2,.brief-site h3{font-family:inherit;font-style:normal}
-.brief-site main>section h1 em{font:inherit;font-size:.91em;line-height:inherit;color:var(--brief-green-text);font-style:normal;letter-spacing:inherit}
+.brief-site main>section h1 em{font:inherit;font-size:.90em;line-height:inherit;color:var(--brief-green-text);font-style:normal;letter-spacing:inherit}
 .brief-site :where(a,button,summary):focus-visible{outline:3px solid #147955;outline-offset:4px}
 .brief-site :where([id]){scroll-margin-top:90px}
 .brief-site .brief-header{background:rgb(248 250 252 / .97);border-bottom:1px solid var(--brief-line);position:relative;top:auto}

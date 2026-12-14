@@ -38,5 +38,5 @@
 .site:global(.brief-site) .hero{align-items:start}
 
 /* Give the product headline room without changing the demo typography. */
-.hero h1{letter-spacing:-.025em;line-height:1.07;font-size:clamp(2.6rem,5.1vw,5rem)}
-@media(max-width:770px){.hero h1{font-size:clamp(2.35rem,8.4vw,3.9rem)}}
+.hero h1{letter-spacing:-.025em;line-height:1.07;font-size:var(--brief-hero-font)}
+@media(max-width:770px){.hero h1{font-size:var(--brief-hero-font)}}
