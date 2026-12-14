@@ -98,3 +98,18 @@
 .brief-footer .brief-socials a{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid #7083a0;border-radius:9px;color:#fff}
 .brief-footer .brief-socials a:hover{background:#263a54;border-color:#b4e9d3}
 .brief-footer .brief-socials a:focus-visible{outline-color:#b4e9d3}
+
+/* Product marketing headings use the homepage scale; interactive demo UI is separate. */
+.brief-site main > section :is(#gps-title,#network-title){
+  font-family:inherit;font-size:var(--brief-hero-font);font-weight:var(--brief-hero-weight);
+  line-height:var(--brief-hero-line);letter-spacing:var(--brief-heading-track)
+}
+.brief-site main > section h2[data-product-section-title]{
+  font-family:inherit;font-size:var(--brief-section-title-size,clamp(2.35rem,4.7vw,5rem));
+  font-weight:var(--brief-section-title-weight,855);
+  line-height:var(--brief-section-title-line,var(--brief-title-line));
+  letter-spacing:var(--brief-heading-track);text-wrap:balance
+}
+@media(max-width:630px){
+  .brief-site main > section h2[data-product-section-title]{font-size:clamp(2.1rem,9.4vw,3.6rem);letter-spacing:-.04em}
+}
