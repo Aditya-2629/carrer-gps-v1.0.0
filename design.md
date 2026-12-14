@@ -95,3 +95,8 @@ Do not add generic Sample, Example, Illustrative example, Flagship product or Su
 - [Homepage](src/app/homepage-preview/PunchHome.jsx) and [About](src/app/about/page.jsx)
 - [Career GPS hero CSS](src/app/product/career-gps/career-gps.module.css) and [Network hero CSS](src/app/product/networker/network.module.css)
 - Older design material under `docs/` is historical where it conflicts with this public-site reference.
+
+### Hero motion and editorial readability
+
+- The compact Career GPS report on Home and the Career GPS page plays once when visible: the funnel leads to the stalled stage, then the first recommendation appears and stays on screen. No autoplay tab switching. Manual tabs and the full interactive report remain available; reduced motion shows the completed view immediately.
+- Prefer readable Inter body copy with comfortable line height and a moderate measure; use clearer small labels and stronger supporting text contrast without changing the approved H1 sizes, GPS pin or scroll behavior.

@@ -522,3 +522,7 @@
 
 /* Contain side reveals without introducing a horizontal page scrollbar. */
 .site :global(#homepage-main){overflow-x:clip}
+
+.eyebrow,.walk .eyebrow{font-size:.8rem;letter-spacing:.085em}
+.painCard p,.whyGrid p,.product>p,.questions p{font-size:1rem;line-height:1.58}
+@media(max-width:620px){.painCard p{font-size:.96rem}}

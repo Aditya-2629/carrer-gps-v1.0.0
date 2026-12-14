@@ -47,3 +47,6 @@
 /* Give the product headline room without changing the demo typography. */
 .hero h1{letter-spacing:var(--brief-heading-track);line-height:var(--brief-hero-line);font-weight:var(--brief-hero-weight);font-size:var(--brief-hero-font)}
 @media(max-width:770px){.hero h1{font-size:var(--brief-hero-font)}}
+
+.strip p,.rows p,.settingsGrid p,.end details p{font-size:1rem;line-height:1.58}
+.end .lead{font-size:1.03rem}
