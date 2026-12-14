@@ -1,4 +1,5 @@
 import './globals.css';
+import './inter-local.css';
 import './brand-brief.css';
 import SmoothPageScroll from './SmoothPageScroll';
 import { ThemeProvider } from '../context/ThemeContext';
@@ -52,12 +53,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-          rel="stylesheet"
-        />
+        <link rel="preload" as="font" href="/assets/fonts/inter/inter-latin-wght-normal.woff2" type="font/woff2" crossOrigin="anonymous" />
         <link
           rel="preload"
           as="video"

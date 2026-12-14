@@ -10,7 +10,7 @@ export function BrandHeader({ homepage = false, action = assessmentPath, actionT
   const Brand = homepage ? HomeReloadLink : Link;
   const links = [['Products','#products'],['How It Works',homepage?'#how-it-works':'/#how-it-works'], ['About','/about']];
   return <header className={'brief-header '+nav.header}><div className={nav.navWrap}>
-    <Brand href="/" className={nav.brand} aria-label="Crafture home"><Image src="/assets/images/crafture-logo.png" alt="Crafture" width={136} height={43} priority /></Brand>
+    <Brand href="/" className={nav.brand} aria-label="Crafture home"><Image src="/assets/images/crafture-logo-ui.webp" alt="Crafture" width={136} height={43} priority /></Brand>
     <nav className={nav.desktopNav} aria-label="Main navigation"><ProductsMenu/>{links.slice(1).map(([label,href])=><Link key={href} href={href}>{label}</Link>)}</nav>
     <Link className={'brief-button '+nav.navCta} href={action}>{actionText} <span aria-hidden="true">↗</span></Link>
     <PunchMobileMenu links={[...links,[actionText,action]]}/>
@@ -26,7 +26,7 @@ function FooterContactIcon({ type }) {
 export function BrandFooter(){
   const columns=[['Products',[['Career GPS','/product/career-gps'],['Crafture Network','/product/networker']]],['Company',[['About Crafture','/about'],['How It Works','/#how-it-works']]],['Support',[['Questions about Crafture','/#faq'],['Request Network access','/product/networker#get-network']]]];
   return <footer className="brief-footer"><div className="brief-footer-inner">
-    <div className="brief-footer-brand"><Link href="/" aria-label="Crafture home"><Image src="/assets/images/crafture-logo.png" alt="Crafture" width={132} height={42}/></Link><strong>Your Career. Your Direction. Your GPS.</strong><p>Technology and practical tools to help you understand your career challenges and navigate your next move.</p><address className="brief-contact">
+    <div className="brief-footer-brand"><Link href="/" aria-label="Crafture home"><Image src="/assets/images/crafture-logo-ui.webp" alt="Crafture" width={132} height={42}/></Link><strong>Your Career. Your Direction. Your GPS.</strong><p>Technology and practical tools to help you understand your career challenges and navigate your next move.</p><address className="brief-contact">
       <span><FooterContactIcon type="location"/>Location: Houston, Texas</span>
       <a href="mailto:hello@crafture.me"><FooterContactIcon type="email"/>hello@crafture.me</a>
     </address>
