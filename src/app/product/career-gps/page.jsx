@@ -25,7 +25,7 @@ export default function CareerGpsPage() {
           <p className={s.kicker}><span aria-hidden="true"/> CRAFTURE / CAREER GPS</p>
           <h1 id="gps-title">Find where your job search <em>gets stuck.</em></h1>
           <p className={s.lead}>Bring your resume, LinkedIn profile and last 90 days of job-search activity. Career GPS shows where you’re losing momentum and what to fix first.</p>
-          <div className={s.actions}><a className={s.primary} data-brief-primary href={requestUrl}>{requestCta} <span aria-hidden="true">↗</span></a><a className={s.secondary} href="#report">See the demo <span aria-hidden="true">↓</span></a></div>
+          <div className={s.actions}><a className={s.primary} data-brief-primary href={requestUrl}>{requestCta} <span aria-hidden="true">↗</span></a></div>
           <p className={s.note}>Request access on WhatsApp. The full report is available after a free call with Crafture.</p>
         </div>
         <div className="brief-hero-preview"><Report /></div>
@@ -40,14 +40,14 @@ export default function CareerGpsPage() {
         <p className="brief-prose">The goal is to look beyond individual documents and identify what deserves your attention first.</p>
       </BriefBlock>
       <section className={s.shell+' '+s.compare} aria-labelledby="compare-title">
-        <div className={s.sectionTitle}><p className={s.kicker}>WHAT CHANGES</p><h2 id="compare-title">Stop sending more of the same.</h2><p>One example: a candidate is getting recruiter calls but not reaching the technical round.</p></div>
+        <div className={s.sectionTitle}><p className={s.kicker}>WHAT CHANGES</p><h2 data-product-section-title id="compare-title">Stop sending more of the same.</h2><p>One example: a candidate is getting recruiter calls but not reaching the technical round.</p></div>
         <div className={s.comparison}>
           <article className={s.before}><p className={s.kicker}>BEFORE</p><h3>More applications. Same unknown.</h3><ol className={s.compareSteps}><li><i aria-hidden="true">01</i><span>Send the same resume again.</span></li><li><i aria-hidden="true">02</i><span>List React without showing what you built or fixed.</span></li><li><i aria-hidden="true">03</i><span>Take another screen without a clear example ready.</span></li></ol></article>
           <article className={s.after}><p className={s.kicker}>WITH CAREER GPS</p><h3>One bottleneck. Three useful moves.</h3><ol className={s.compareSteps}><li><i aria-hidden="true">✓</i><span>Focus on the recruiter screen first.</span></li><li><i aria-hidden="true">✓</i><span>Show how you fixed the signup bug and tested it.</span></li><li><i aria-hidden="true">✓</i><span>Practice explaining that project in 60 seconds.</span></li></ol></article>
         </div>
       </section>
       <section className={s.detailSection} aria-labelledby="inside-title"><div className={s.shell+' '+s.detailLayout}>
-        <div className={s.sectionTitle}><p className={s.kicker}>INSIDE THE REPORT</p><h2 id="inside-title">A plan, not just a score.</h2><p>Explore one sample report. See how a market signal turns into a resume change, a clearer LinkedIn profile, or a task you can do this week.</p><div className={s.actions}><a className={s.secondary} href={demoRequestUrl}>Request a Career GPS Demo <span aria-hidden="true">↗</span></a></div><p className={s.note}>Opens WhatsApp with a draft request.</p></div>
+        <div className={s.sectionTitle}><p className={s.kicker}>INSIDE THE REPORT</p><h2 data-product-section-title id="inside-title">A plan, not just a score.</h2><p>Explore one sample report. See how a market signal turns into a resume change, a clearer LinkedIn profile, or a task you can do this week.</p><div className={s.actions}><a className={s.secondary} href={demoRequestUrl}>Request a Career GPS Demo <span aria-hidden="true">↗</span></a></div><p className={s.note}>Opens WhatsApp with a draft request.</p></div>
         <Report detailed />
       </div></section>
       <BriefBlock eyebrow="Inside the report" title="What You’ll Find in Your Career GPS Report">
@@ -55,12 +55,12 @@ export default function CareerGpsPage() {
         <BriefCards items={[[ 'Assessment Overview','A summary of your current job-search situation.'],['Resume Insights','Areas where your experience and skills need clearer presentation.'],['LinkedIn Insights','Opportunities to improve your professional profile.'],['Job-Search Analysis','Understand where progress is slowing down.'],['Priority Areas','Identify what deserves attention first.'],['Action Plan','Practical recommendations to help you move forward.']]}/>
       </BriefBlock>
       <section className={s.process} aria-labelledby="process-title"><div className={s.shell}>
-        <div className={s.sectionTitle}><p className={s.kicker}>HOW TO GET IT</p><h2 id="process-title">How to Get Your Career GPS Report</h2></div>
+        <div className={s.sectionTitle}><p className={s.kicker}>HOW TO GET IT</p><h2 data-product-section-title id="process-title">How to Get Your Career GPS Report</h2></div>
         <BriefCards ordered items={[[ 'Request access and take the assessment','Ask for access on WhatsApp. Once you have it, add your resume, LinkedIn profile, and recent job-search activity.'],['Speak with Crafture','Connect with the team through a free call.'],['Get the full report','Review your Career GPS findings.'],['Get your tailored resume','Receive an ATS-friendly resume after the call.'],['Plan your next step','Review what to improve first.']]}/>
         <p className="brief-motto">Your assessment is the starting point. Your action plan is what comes next.</p>
       </div></section>
       <section className={s.shell+' '+s.close} id="get-started" aria-labelledby="start-title">
-        <div><p className={s.kicker}>EARLY ACCESS</p><h2 id="start-title">Get early access to Career GPS.</h2><p>Request early access on WhatsApp. Once you’ve completed the assessment, speak with the Crafture team to get your free report and tailored, ATS-friendly resume.</p><a className={s.primary} data-brief-primary href={requestUrl}>{requestCta} <span aria-hidden="true">↗</span></a></div>
+        <div><p className={s.kicker}>EARLY ACCESS</p><h2 data-product-section-title id="start-title">Get early access to Career GPS.</h2><p>Request early access on WhatsApp. Once you’ve completed the assessment, speak with the Crafture team to get your free report and tailored, ATS-friendly resume.</p><a className={s.primary} data-brief-primary href={requestUrl}>{requestCta} <span aria-hidden="true">↗</span></a></div>
         <div className={s.faq} aria-label="Career GPS frequently asked questions">
           <details><summary>Is the report free?</summary><p>Yes. Full report access follows a free call with the Crafture team.</p></details>
           <details><summary>What information should I prepare?</summary><p>Bring your current resume, LinkedIn profile, and what you know about your job-search activity over the last 90 days.</p></details>
