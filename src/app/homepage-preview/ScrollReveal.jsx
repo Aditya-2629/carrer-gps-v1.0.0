@@ -33,13 +33,21 @@ export default function ScrollReveal() {
             const textSelector = ':scope > h2, :scope > h3, :scope > p, :scope > strong, :scope > summary > [data-scroll-line]';
             const lines = element.matches('p') ? [element] : [...element.querySelectorAll(textSelector)];
             if (!lines.length) continue;
-            gsap.fromTo(lines, { y: 24, opacity: 0.18 }, {
+            const direction = (i, line) => {
+              const width = window.innerWidth;
+              const m = width < 640 ? 23 : width < 980 ? 42 : 69;
+              if (line.matches('h2,h3')) return -m;
+              if (i === 0 && lines.length > 1) return -m * 0.54;
+              return m * (i % 2 ? 0.72 : 1);
+            };
+            gsap.fromTo(lines, { x: direction, y: 10, opacity: 0.24 }, {
+              x: 0,
               y: 0,
               opacity: 1,
-              duration: 0.56,
-              ease: 'power2.out',
-              stagger: { each: 0.085, from: 'start' },
-              scrollTrigger: { trigger: element, start: 'top 94%', end: 'top 68%', scrub: 0.24 },
+              duration: 1,
+              ease: 'power1.inOut',
+              stagger: { each: 0.18, from: 'start' },
+              scrollTrigger: { trigger: element, start: 'top 95%', end: 'top 36%', scrub: 0.42, invalidateOnRefresh: true },
             });
           }
         }, root);
