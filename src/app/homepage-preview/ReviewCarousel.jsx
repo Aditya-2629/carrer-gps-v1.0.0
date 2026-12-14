@@ -1,77 +1,143 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import s from './punch.module.css';
 
-const ROTATION_MS = 6500;
-
+// Keep the original multi-card layout. Duplicate the list visually for a seamless loop.
 export default function ReviewCarousel({ reviews }) {
-  const host = useRef(null);
-  const gesture = useRef(null);
-  const [index, setIndex] = useState(0);
-  const [autoplay, setAutoplay] = useState(true);
+  const viewport = useRef(null);
+  const firstSet = useRef(null);
+  const offset = useRef(0);
+  const length = useRef(0);
+  const animation = useRef(null);
+  const touch = useRef(null);
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const [reduced, setReduced] = useState(true);
   const [visible, setVisible] = useState(false);
   const [tabVisible, setTabVisible] = useState(true);
+  const [moving, setMoving] = useState(false);
+  const rotating = !paused && !hovered && !reduced && visible && tabVisible && reviews.length > 1;
 
-  useEffect(() => {
-    const preference = matchMedia('(prefers-reduced-motion: reduce)');
-    const updateMotion = () => setReduced(preference.matches);
-    const updateTab = () => setTabVisible(!document.hidden);
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.25 });
-    if (host.current) observer.observe(host.current);
-    updateMotion();
-    updateTab();
-    preference.addEventListener('change', updateMotion);
-    document.addEventListener('visibilitychange', updateTab);
-    return () => {
-      observer.disconnect();
-      preference.removeEventListener('change', updateMotion);
-      document.removeEventListener('visibilitychange', updateTab);
-    };
+  const paint = useCallback((position) => {
+    offset.current = position;
+    if (viewport.current && length.current > 0) {
+      viewport.current.scrollLeft = ((position % length.current) + length.current) % length.current;
+    }
   }, []);
 
-  const rotating = autoplay && !reduced && visible && tabVisible && reviews.length > 1;
   useEffect(() => {
-    if (!rotating) return;
-    const timer = setTimeout(() => setIndex((current) => (current + 1) % reviews.length), ROTATION_MS);
-    return () => clearTimeout(timer);
-  }, [rotating, index, reviews.length]);
+    const node = viewport.current;
+    const list = firstSet.current;
+    if (!node || !list) return;
+    const pref = matchMedia('(prefers-reduced-motion: reduce)');
+    const readMotion = () => setReduced(pref.matches);
+    const readTab = () => setTabVisible(!document.hidden);
+    const resize = () => {
+      length.current = list.getBoundingClientRect().width;
+      paint(offset.current);
+    };
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.2 });
+    const size = new ResizeObserver(resize);
+    observer.observe(node);
+    size.observe(list);
+    readMotion();
+    readTab();
+    resize();
+    pref.addEventListener('change', readMotion);
+    document.addEventListener('visibilitychange', readTab);
+    return () => {
+      observer.disconnect();
+      size.disconnect();
+      pref.removeEventListener('change', readMotion);
+      document.removeEventListener('visibilitychange', readTab);
+    };
+  }, [paint]);
+
+  useEffect(() => {
+    if (!rotating && !moving) return;
+    let raf;
+    let last;
+    const frame = (now) => {
+      const m = animation.current;
+      if (m) {
+        m.start ??= now;
+        const t = Math.min(1, (now - m.start) / 360);
+        paint(m.from + (m.to - m.from) * (1 - (1 - t) ** 3));
+        if (t >= 1) {
+          animation.current = null;
+          setMoving(false);
+        }
+      } else if (rotating && last !== undefined) {
+        paint(offset.current + Math.min(now - last, 35) * 0.038);
+      }
+      last = now;
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
+  }, [moving, rotating, paint]);
+
+  const step = (direction, resume = false) => {
+    if (!length.current || !reviews.length) return;
+    const from = offset.current;
+    const to = from + direction * length.current / reviews.length;
+    setPaused(!resume);
+    if (reduced) {
+      animation.current = null;
+      setMoving(false);
+      paint(to);
+    } else {
+      animation.current = { from, to, start: null };
+      setMoving(true);
+    }
+  };
+  const startTouch = (e) => {
+    if (!e.isPrimary || (e.pointerType !== 'touch' && e.pointerType !== 'pen')) return;
+    touch.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    e.currentTarget.setPointerCapture(e.pointerId);
+    animation.current = null;
+    setMoving(false);
+    setPaused(true);
+  };
+  const endTouch = (e) => {
+    const start = touch.current;
+    touch.current = null;
+    if (!start || start.id !== e.pointerId) return;
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+    if (Math.abs(dx) >= 38 && Math.abs(dx) > Math.abs(dy) * 1.4) step(dx < 0 ? 1 : -1, true);
+  };
 
   if (!reviews.length) return null;
-  const { quote, name } = reviews[index];
-  const move = (step, resume = false) => {
-    setAutoplay(resume);
-    setIndex((current) => (current + step + reviews.length) % reviews.length);
-  };
-  const startSwipe = (event) => {
-    if (!event.isPrimary || (event.pointerType !== 'touch' && event.pointerType !== 'pen')) return;
-    gesture.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
-    event.currentTarget.setPointerCapture(event.pointerId);
-    setAutoplay(false);
-  };
-  const endSwipe = (event) => {
-    const start = gesture.current;
-    if (!start || start.id !== event.pointerId) return;
-    gesture.current = null;
-    const x = event.clientX - start.x;
-    const y = event.clientY - start.y;
-    if (Math.abs(x) >= 38 && Math.abs(x) > Math.abs(y) * 1.4) move(x < 0 ? 1 : -1, true);
-  };
+
+  const renderCards = () => reviews.map(({ quote, name }) => (
+    <li key={name} className={s.reviewCard}>
+      <span className={s.reviewMark} aria-hidden="true">“</span>
+      <blockquote>{quote}</blockquote>
+      <div className={s.reviewByline}>
+        <span aria-hidden="true">{name.split(/\s+/).slice(0, 2).map((part) => part[0]).join('')}</span>
+        <strong>{name}</strong>
+      </div>
+    </li>
+  ));
 
   return (
-    <div ref={host} className={s.reviewCarousel} role="group" aria-roledescription="carousel" aria-label="Community reviews" data-review-autoplay={rotating}
-      onFocusCapture={(event) => { if (event.target.matches(':focus-visible')) setAutoplay(false); }}>
-      <figure className={s.reviewQuote} aria-live={rotating ? 'off' : 'polite'} aria-atomic="true"
-        onPointerDown={startSwipe} onPointerUp={endSwipe} onPointerCancel={() => { gesture.current = null; }}>
-        <blockquote>{quote}</blockquote>
-        <figcaption>{name}</figcaption>
-      </figure>
+    <div className={s.reviewCarousel} role="group" aria-roledescription="carousel" aria-label="Community reviews" data-review-autoplay={rotating}
+      onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHovered(true); }}
+      onPointerLeave={(event) => { if (event.pointerType === 'mouse') setHovered(false); }}
+      onFocusCapture={(event) => { if (event.target.matches(':focus-visible')) setPaused(true); }}>
+      <div ref={viewport} className={s.reviewViewport} data-reviews-track onPointerDown={startTouch} onPointerUp={endTouch}
+        onPointerCancel={() => { touch.current = null; }}>
+        <div className={s.reviewRunway}>
+          <ul ref={firstSet} className={s.reviewSet} aria-label="Reviews">{renderCards()}</ul>
+          <ul className={s.reviewSet} aria-hidden="true">{renderCards()}</ul>
+        </div>
+      </div>
       <div className={s.reviewControls}>
-        {!reduced && <button className={s.reviewRotation} type="button" onClick={() => setAutoplay((current) => !current)} aria-label={autoplay ? 'Pause review rotation' : 'Start review rotation'}>{autoplay ? 'Pause' : 'Play'}</button>}
-        <button type="button" onClick={() => move(-1)} aria-label="Previous review">‹</button>
-        <span>{index + 1} / {reviews.length}</span>
-        <button type="button" onClick={() => move(1)} aria-label="Next review">›</button>
+        <button type="button" onClick={() => step(-1)} aria-label="Previous reviews">‹</button>
+        {!reduced && <button className={s.reviewRotation} type="button" onClick={() => setPaused((current) => !current)} aria-label={paused ? 'Start review rotation' : 'Pause review rotation'}>{paused ? 'Play' : 'Pause'}</button>}
+        <button type="button" onClick={() => step(1)} aria-label="Next reviews">›</button>
       </div>
     </div>
   );
