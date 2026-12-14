@@ -460,7 +460,7 @@
 .productsMenu{position:relative;font-size:.89rem;font-weight:680}
 .productsTrigger{display:flex;gap:.35rem;align-items:center;justify-content:space-between;min-height:34px;padding:.44rem .58rem;border:0;border-radius:999px;background:transparent;color:inherit;font:inherit;cursor:pointer}
 .productsTrigger:hover,.productsTrigger[aria-expanded=true]{background:#dfecd9}
-.productsTrigger[aria-expanded=true] svg{transform:rotate(180deg)}
+
 .productsPanel{position:absolute;top:100%;left:0;z-index:20;min-width:216px;padding-top:8px}
 .productsPanel[hidden]{display:none}
 .productsList{display:grid;gap:3px;margin:0;padding:5px;list-style:none;border:1px solid #d6e3d1;border-radius:14px;background:#fff;box-shadow:0 8px 20px #16272020}
@@ -585,3 +585,39 @@
 .productsList a:focus-visible::after{opacity:1;translate:0 0}
 @media (hover:hover) and (pointer:fine){.productsList a:hover::after{opacity:1;translate:0 0}}
 @media (prefers-reduced-motion:no-preference){.productsList a::after{transition:opacity 160ms ease,translate 160ms ease}}
+
+/* Keep interaction feedback on controls, not on the scroll timeline. */
+.site:global(.brief-site) .product:has(.productCta:focus-visible){
+  border-color:#5c9b7b;box-shadow:0 10px 24px #173b2c20
+}
+.site .questions details[open]{border-color:#a6cdb8;box-shadow:inset 3px 0 #187552}
+.site .questions details[open] > summary{background:#dcefe6;color:#144d36}
+.site .questions details[open] > summary::after{background:#16714f;color:#fff}
+.site .questions details[open] > p{padding-top:.75rem}
+.site .questions summary:active{background:#dcefe6}
+.site .hero .secondary:active,.site .productCta:active{filter:brightness(.88)}
+.productsTrigger[aria-expanded=true]{background:#dcefe6;color:#144d36}
+.header .productsList a:focus-visible{background:#dcefe6}
+@media (hover:hover) and (pointer:fine){
+  .site:global(.brief-site) .product:has(.productCta:hover){
+    border-color:#5c9b7b;box-shadow:0 10px 24px #173b2c20
+  }
+  .site .questions details:not([open]) > summary:hover{background:#e7f3ec}
+  .header .productsList a:hover{background:#dcefe6}
+  .site:global(.brief-site) .hero .primary:hover{box-shadow:0 6px 16px #105a3e4a}
+  .site .hero .secondary:hover{border-color:#70a78a;background:#edf7f0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .site .product{transition:translate 180ms cubic-bezier(.2,.65,.3,1),border-color 180ms,box-shadow 180ms}
+  .site .hero .primary,.site .hero .secondary,.site .productCta{transition:scale 110ms,background-color 180ms,border-color 180ms,box-shadow 180ms}
+  .site .hero .primary svg,.site .hero .secondary svg,.site .productCta svg{transition:translate 180ms cubic-bezier(.2,.65,.3,1)}
+  .site .hero .primary:focus-visible svg,.site .productCta:focus-visible svg{translate:5px -4px}
+  .site .hero .primary:active,.site .hero .secondary:active,.site .productCta:active{scale:.965}
+  .site .questions details[open] > p{animation:crafture-faq-answer-in 210ms ease-out both}
+  @keyframes crafture-faq-answer-in{from{opacity:.65;translate:0 -3px}to{opacity:1;translate:0 0}}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .site .product:has(.productCta:hover){translate:0 -4px}
+  .site .hero .primary:hover svg,.site .productCta:hover svg{translate:5px -4px}
+  .site .hero .secondary:hover svg{translate:0 4px}
+}
