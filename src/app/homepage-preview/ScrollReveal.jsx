@@ -37,7 +37,7 @@ export default function ScrollReveal() {
               const width = window.innerWidth;
               const m = width < 640 ? 23 : width < 980 ? 42 : 69;
               if (line.matches('h2,h3')) return -m;
-              if (i === 0 && lines.length > 1) return -m * 0.54;
+              if (i === 0 && lines.length > 1) return m * (lines.length === 2 ? 0.54 : -0.54);
               return m * (i % 2 ? 0.72 : 1);
             };
             gsap.fromTo(lines, { x: direction, y: 10, opacity: 0.24 }, {
