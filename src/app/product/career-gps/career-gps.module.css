@@ -76,3 +76,8 @@
   .tabs button[aria-selected=true]::after{animation:report-selected 200ms ease-out both}
 }
 @keyframes report-selected{from{scale:.25 1}to{scale:1 1}}
+
+.tabs button[aria-selected=false]:focus-visible{background:#e5f4ea}
+@media (hover:hover) and (pointer:fine){
+  .tabs button[aria-selected=false]:hover{background:#e5f4ea;border-bottom-color:#7db995}
+}
