@@ -30,7 +30,8 @@ Shared navigation uses the Crafture logo, Products dropdown with real product ma
 
 ### Hero rules
 
-- Green hero headline phrases are upright and bold, at `0.93em` of the surrounding H1 on Homepage and About, and `0.90em` on Career GPS and Crafture Network. Keep the rest of the heading at its existing scale.
+- Use Inter across the public site. Hero headings share one responsive size scale, 800 weight, 1.07 line height, and −0.025em tracking. Section headings use −0.025em tracking and a more open line height. Keep the hierarchy visible without changing the type inside product demos.
+- Green hero accents stay upright and slightly smaller: 0.90em on About and both product pages. Homepage is the intentional exception: “Your Career.” uses the base size, “Your Direction.” is 1.045em, and “Your GPS.” is 0.85em, with the green pin centered above its period.
 - Career GPS and Crafture Network: use `padding-block-start: clamp(12px, 2.8vw, 40px)` below the Back to home row. Align copy and visual at the top of their desktop grid and preserve their bottom spacing, copy, CTAs, and demos. This top-spacing change does not affect Homepage or About.
 - Keep one primary action per hero. Use an accessible, labeled sample or the actual product UI instead of generic stock images. Preserve useful existing motion; avoid visual noise and support reduced motion.
 - Stack content at phone and narrow tablet widths; protect the gap between heading copy and the adjacent illustration. Keep headings and buttons comfortably inside the viewport. Use a two-column hero where there is room and collapse it naturally on tablets/phones.
