@@ -20,16 +20,19 @@ export default function ScrollReveal() {
         gsap.registerPlugin(ScrollTrigger);
         media = gsap.matchMedia();
         media.add('(prefers-reduced-motion: no-preference)', () => {
-          for (const element of root.querySelectorAll('[data-scroll-reveal], .brief-block-heading')) {
+          for (const element of root.querySelectorAll('[data-scroll-reveal], .brief-block-heading, .brief-callout')) {
             // Content already in view, including hash-linked sections, stays readable.
             if (element.getBoundingClientRect().top < window.innerHeight) continue;
-            gsap.fromTo(element, { y: 12, opacity: 0.38 }, {
+            const lines = [...element.children].filter(child => child.matches('h2, h3, p'));
+            if (!lines.length) continue;
+            gsap.fromTo(lines, { y: 24, opacity: 0.18 }, {
               y: 0,
               opacity: 1,
-              duration: 0.42,
+              duration: 0.56,
               ease: 'power2.out',
+              stagger: { each: 0.085, from: 'start' },
               clearProps: 'transform,opacity',
-              scrollTrigger: { trigger: element, start: 'top 96%', once: true },
+              scrollTrigger: { trigger: element, start: 'top 92%', once: true },
             });
           }
         }, root);
