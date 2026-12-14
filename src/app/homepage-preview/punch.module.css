@@ -495,3 +495,9 @@
 .site:global(.brief-site) :is(.heroCopy h1,.product p,.product h3){overflow-wrap:anywhere}
 .site:global(.brief-site) .product div[data-motion]{isolation:isolate;max-width:100%}
 @media(max-width:740px){.site:global(.brief-site) .productGrid{grid-template-columns:minmax(0,1fr)}}
+
+ /* Frame-driven accents reinforce the action without moving the whole UI. */
+ .glanceCard[data-swipe=true]{position:relative;overflow:hidden}
+ .glanceCard[data-swipe=true]::after{content:"";position:absolute;pointer-events:none;bottom:0;height:3px;left:0;width:var(--compare-swipe,0%);opacity:var(--compare-trail,0);background:#4b9665}
+ .demoRow[style*="--motion-sweep"]{position:relative;overflow:hidden}
+ .demoRow[style*="--motion-sweep"]::after{content:"";position:absolute;pointer-events:none;inset:auto 0 0;height:3px;background:linear-gradient(90deg,#267d50,#b1de84);right:auto;width:var(--motion-sweep,0%);opacity:var(--motion-trail,0)}

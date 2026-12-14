@@ -28,7 +28,8 @@
 .fullReport [data-click=true] .clickCue::before{content:"";animation:report-click-ring .36s ease-out both}
 .fullReport [data-click=true] .clickCue svg{animation:report-pointer-press .33s ease-out both}
 .fullReport .panel{transition:transform .22s ease-out;transform-origin:center top}
-.fullReport .panel[data-report-push=true]{transform:scale(1.024)}
+.fullReport .panel[data-report-push=true] .content{animation:reportPanelSlide .42s cubic-bezier(.18,.74,.22,1) both}
+@keyframes reportPanelSlide{from{opacity:.6;transform:translateX(18px);clip-path:inset(0 24% 0 0)}to{opacity:1;transform:translateX(0);clip-path:inset(0)}}
 @keyframes report-pointer-travel{from{transform:translate(29px,-19px);opacity:0}28%{opacity:1}to{transform:translate(0,0);opacity:1}}
 @keyframes report-click-ring{from{transform:scale(.45);opacity:1}to{transform:scale(1.6);opacity:0}}
 @keyframes report-pointer-press{0%{transform:scale(.88)}100%{transform:scale(1)}}
