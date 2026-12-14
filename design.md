@@ -67,7 +67,7 @@ Do not add generic Sample, Example, Illustrative example, Flagship product or Su
 - Headline: **Find where your job search gets stuck.** Keep the interactive sample report and accessible report tabs.
 - Inputs: resume, LinkedIn profile, and recent job-search activity. Explain why this is more than a resume review; do not promise unverified metrics or duration.
 - Inside the report: Assessment Overview, Resume Insights, LinkedIn Insights, Job-Search Analysis, Priority Areas, and Action Plan where available. Make examples visibly illustrative.
-- Show the verified flow: complete the assessment → free Crafture call → full report + tailored ATS-friendly resume → review what to do next. State the call condition where the free full report is mentioned.
+- Show the verified flow: request early access to the Career GPS assessment on WhatsApp → complete the assessment → free Crafture call → full report + tailored ATS-friendly resume → review what to do next. Marketing CTAs on the product page prefill a product-specific WhatsApp request; do not link directly to the assessment there. State the call condition where the free full report is mentioned.
 - FAQs cover preparation, timing as shown in the flow, what comes after the call, and no guaranteed interviews or offers. Use a real Privacy Policy URL when supplied.
 
 ### Crafture Network — `/product/networker`

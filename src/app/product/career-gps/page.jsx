@@ -1,10 +1,12 @@
-import { BrandHeader, BrandFooter, BriefBlock, BriefCards, assessmentCta } from '../../../components/brief/BrandBrief';
+import { BrandHeader, BrandFooter, BriefBlock, BriefCards } from '../../../components/brief/BrandBrief';
 import Link from 'next/link';
+import { accessRequestUrl } from '../../../components/brief/access';
 import Report from './Report';
 import s from './career-gps.module.css';
 import home from "../back-home.module.css";
 
-const assessment = process.env.NEXT_PUBLIC_APP_URL || 'https://carrer-gps-asess.onrender.com';
+const requestCta = 'Request Early Access';
+const requestUrl = accessRequestUrl('Hey Crafture team, I’d like early access to Career GPS. Could you send me the assessment link?');
 
 export const metadata = {
   title: 'Career GPS | Find Your Job Search Bottleneck | Crafture',
@@ -14,15 +16,15 @@ export const metadata = {
 
 export default function CareerGpsPage() {
   return <div className={s.page+" brief-site"}>
-    <BrandHeader action="#get-started"/><div className={s.shell}><Link href="/" className={home.back}><span aria-hidden="true">←</span> Back to home</Link></div>
+    <BrandHeader action={requestUrl} actionText={requestCta}/><div className={s.shell}><Link href="/" className={home.back}><span aria-hidden="true">←</span> Back to home</Link></div>
     <main>
       <section className={s.hero+' '+s.shell} aria-labelledby="gps-title">
         <div>
           <p className={s.kicker}><span aria-hidden="true"/> CRAFTURE / CAREER GPS</p>
           <h1 id="gps-title">Find where your job search <em>gets stuck.</em></h1>
           <p className={s.lead}>Bring your resume, LinkedIn profile and last 90 days of job-search activity. Career GPS shows where you’re losing momentum and what to fix first.</p>
-          <div className={s.actions}><a className={s.primary} data-brief-primary href="#get-started">{assessmentCta} <span aria-hidden="true">↗</span></a><a className={s.secondary} href="#report">Explore the sample <span aria-hidden="true">↓</span></a></div>
-          <p className={s.note}>Full report access follows a free call with Crafture.</p>
+          <div className={s.actions}><a className={s.primary} data-brief-primary href={requestUrl}>{requestCta} <span aria-hidden="true">↗</span></a><a className={s.secondary} href="#report">Explore the sample <span aria-hidden="true">↓</span></a></div>
+          <p className={s.note}>Request access on WhatsApp. The full report is available after a free call with Crafture.</p>
         </div>
         <div className="brief-hero-preview"><Report /></div>
       </section>
@@ -51,12 +53,12 @@ export default function CareerGpsPage() {
         <BriefCards items={[[ 'Assessment Overview','A summary of your current job-search situation.'],['Resume Insights','Areas where your experience and skills need clearer presentation.'],['LinkedIn Insights','Opportunities to improve your professional profile.'],['Job-Search Analysis','Understand where progress is slowing down.'],['Priority Areas','Identify what deserves attention first.'],['Action Plan','Practical recommendations to help you move forward.']]}/>
       </BriefBlock>
       <section className={s.process} aria-labelledby="process-title"><div className={s.shell}>
-        <div className={s.sectionTitle}><p className={s.kicker}>HOW TO GET IT</p><h2 id="process-title">What Happens After Your Assessment?</h2></div>
-        <BriefCards ordered items={[[ 'Complete your assessment','Add your resume, LinkedIn profile, and recent job-search activity.'],['Speak with Crafture','Connect with the team through a free call.'],['Get the full report','Review your Career GPS findings.'],['Get your tailored resume','Receive an ATS-friendly resume after the call.'],['Plan your next step','Review what to improve first.']]}/>
+        <div className={s.sectionTitle}><p className={s.kicker}>HOW TO GET IT</p><h2 id="process-title">How to Get Your Career GPS Report</h2></div>
+        <BriefCards ordered items={[[ 'Request access and take the assessment','Ask for access on WhatsApp. Once you have it, add your resume, LinkedIn profile, and recent job-search activity.'],['Speak with Crafture','Connect with the team through a free call.'],['Get the full report','Review your Career GPS findings.'],['Get your tailored resume','Receive an ATS-friendly resume after the call.'],['Plan your next step','Review what to improve first.']]}/>
         <p className="brief-motto">Your assessment is the starting point. Your action plan is what comes next.</p>
       </div></section>
       <section className={s.shell+' '+s.close} id="get-started" aria-labelledby="start-title">
-        <div><p className={s.kicker}>YOUR NEXT MOVE</p><h2 id="start-title">Get a clear next step.</h2><p>Start the assessment, then speak with the Crafture team to get your full free report and a tailored, ATS-friendly resume.</p><a className={s.primary} data-brief-primary href={assessment}>{assessmentCta} <span aria-hidden="true">↗</span></a></div>
+        <div><p className={s.kicker}>EARLY ACCESS</p><h2 id="start-title">Get a clear next step.</h2><p>Request early access on WhatsApp. Once you’ve completed the assessment, speak with the Crafture team to get your free report and tailored, ATS-friendly resume.</p><a className={s.primary} data-brief-primary href={requestUrl}>{requestCta} <span aria-hidden="true">↗</span></a></div>
         <div className={s.faq} aria-label="Career GPS frequently asked questions">
           <details><summary>Is the report free?</summary><p>Yes. Full report access follows a free call with the Crafture team.</p></details>
           <details><summary>What information should I prepare?</summary><p>Bring your current resume, LinkedIn profile, and what you know about your job-search activity over the last 90 days.</p></details>

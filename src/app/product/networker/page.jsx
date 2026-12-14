@@ -1,5 +1,6 @@
 import { BrandHeader, BrandFooter, BriefBlock, BriefCards } from '../../../components/brief/BrandBrief';
 import Link from 'next/link';
+import { accessRequestUrl } from '../../../components/brief/access';
 import NetworkHeroFilm from './NetworkHeroFilm';
 import WorkflowMotion from './WorkflowMotion';
 import SettingsDemo from './SettingsDemo';
@@ -12,11 +13,8 @@ export const metadata = {
  description:'Build personal outreach for hiring managers and recruiters in a Chrome extension. Organize LinkedIn and Gmail steps, schedules, and follow-ups in one campaign.',
  alternates: { canonical: '/product/networker' },
 };
-const whatsappNumber='918401749316';
 const requestText='Hey Crafture team, I’d like to try Crafture Network. Could you share access to the Chrome extension?';
-const requestUrl=/^[1-9]\d{7,14}$/.test(whatsappNumber)
- ? 'https://wa.me/'+whatsappNumber+'?text='+encodeURIComponent(requestText)
- : null;
+const requestUrl=accessRequestUrl(requestText);
 const settings=[
  ['◷','Set your schedule','Choose working days, hours, time zone and daily limits. Check what’s due in the queue.'],
  ['✉','Connect Gmail','Choose a Gmail account for email steps alongside your LinkedIn outreach.'],
