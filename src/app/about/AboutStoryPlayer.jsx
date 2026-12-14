@@ -47,5 +47,5 @@ export default function AboutStoryPlayer({playing}){
  const player=useRef(null),ended=useRef(false);
  useEffect(()=>{const p=player.current;const done=()=>{ended.current=true;};p?.addEventListener("ended",done);return ()=>p?.removeEventListener("ended",done);},[]);
  useEffect(()=>{if(playing&&!ended.current)player.current?.play();else player.current?.pause();},[playing]);
- return <Player ref={player} component={StoryScene} durationInFrames={374} fps={30} compositionWidth={640} compositionHeight={475} moveToBeginningWhenEnded={false} controls={false} clickToPlay={false} doubleClickToFullscreen={false} style={{width:'100%',display:'block'}} acknowledgeRemotionLicense />;
+ return <Player ref={player} component={StoryScene} durationInFrames={374} fps={30} compositionWidth={640} compositionHeight={475} autoPlay={playing} initiallyMuted numberOfSharedAudioTags={0} moveToBeginningWhenEnded={false} controls={false} clickToPlay={false} doubleClickToFullscreen={false} style={{width:'100%',display:'block'}} acknowledgeRemotionLicense />;
 }
