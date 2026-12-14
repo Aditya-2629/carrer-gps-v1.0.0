@@ -11,13 +11,15 @@ export default function ReviewCarousel({ reviews }) {
   const length = useRef(0);
   const animation = useRef(null);
   const touch = useRef(null);
+  const resumeTimer = useRef(null);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const [keyboardFocus, setKeyboardFocus] = useState(false);
   const [reduced, setReduced] = useState(true);
   const [visible, setVisible] = useState(false);
   const [tabVisible, setTabVisible] = useState(true);
   const [moving, setMoving] = useState(false);
-  const rotating = !paused && !hovered && !reduced && visible && tabVisible && reviews.length > 1;
+  const rotating = !paused && !hovered && !keyboardFocus && !reduced && visible && tabVisible && reviews.length > 1;
 
   const paint = useCallback((position) => {
     offset.current = position;
@@ -47,6 +49,7 @@ export default function ReviewCarousel({ reviews }) {
     pref.addEventListener('change', readMotion);
     document.addEventListener('visibilitychange', readTab);
     return () => {
+      clearTimeout(resumeTimer.current);
       observer.disconnect();
       size.disconnect();
       pref.removeEventListener('change', readMotion);
@@ -78,12 +81,18 @@ export default function ReviewCarousel({ reviews }) {
     return () => cancelAnimationFrame(raf);
   }, [moving, rotating, paint]);
 
+  const scheduleResume = () => {
+    clearTimeout(resumeTimer.current);
+    resumeTimer.current = setTimeout(() => setPaused(false), 5000);
+  };
   const step = (direction, resume = false) => {
     if (!length.current || !reviews.length) return;
     const from = offset.current;
     const to = from + direction * length.current / reviews.length;
+    clearTimeout(resumeTimer.current);
     setPaused(!resume);
     if (resume) setHovered(false);
+    else scheduleResume();
     if (reduced) {
       animation.current = null;
       setMoving(false);
@@ -95,6 +104,7 @@ export default function ReviewCarousel({ reviews }) {
   };
   const startTouch = (e) => {
     if (!e.isPrimary || (e.pointerType !== 'touch' && e.pointerType !== 'pen')) return;
+    clearTimeout(resumeTimer.current);
     touch.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
     e.currentTarget.setPointerCapture(e.pointerId);
     animation.current = null;
@@ -108,6 +118,7 @@ export default function ReviewCarousel({ reviews }) {
     const dx = e.clientX - start.x;
     const dy = e.clientY - start.y;
     if (Math.abs(dx) >= 38 && Math.abs(dx) > Math.abs(dy) * 1.4) step(dx < 0 ? 1 : -1, true);
+    else scheduleResume();
   };
 
   if (!reviews.length) return null;
@@ -127,9 +138,10 @@ export default function ReviewCarousel({ reviews }) {
     <div className={s.reviewCarousel} role="group" aria-roledescription="carousel" aria-label="Community reviews" data-review-autoplay={rotating}
       onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHovered(true); }}
       onPointerLeave={(event) => { if (event.pointerType === 'mouse') setHovered(false); }}
-      onFocusCapture={(event) => { if (event.target.matches(':focus-visible')) setPaused(true); }}>
+      onFocusCapture={(event) => { if (event.target.matches(':focus-visible')) setKeyboardFocus(true); }}
+      onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocus(false); }}>
       <div ref={viewport} className={s.reviewViewport} data-reviews-track onPointerDown={startTouch} onPointerUp={endTouch}
-        onPointerCancel={() => { touch.current = null; }}>
+        onPointerCancel={() => { if (touch.current) scheduleResume(); touch.current = null; }}>
         <div className={s.reviewRunway}>
           <ul ref={firstSet} className={s.reviewSet} aria-label="Reviews">{renderCards()}</ul>
           <ul className={s.reviewSet} aria-hidden="true">{renderCards()}</ul>
@@ -137,7 +149,6 @@ export default function ReviewCarousel({ reviews }) {
       </div>
       <div className={s.reviewControls}>
         <button type="button" onClick={() => step(-1)} aria-label="Previous reviews">‹</button>
-        {!reduced && <button className={s.reviewRotation} type="button" onClick={() => setPaused((current) => !current)} aria-label={paused ? 'Start review rotation' : 'Pause review rotation'}>{paused ? 'Play' : 'Pause'}</button>}
         <button type="button" onClick={() => step(1)} aria-label="Next reviews">›</button>
       </div>
     </div>
