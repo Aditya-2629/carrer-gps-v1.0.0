@@ -29,7 +29,7 @@ export default function PunchHome(){
       <section className={s.hero} id="hero" aria-labelledby="hero-title"><div className={s.wrap}>
         <div className={s.heroGrid+" "+story.heroGrid}><div className={s.heroCopy} data-scroll-hero>
           <p className={s.eyebrow}><span aria-hidden="true"/> Career platform for the USA</p>
-          <h1 id="hero-title"><span className={s.heroCareer}>Your Career.</span>{' '}<span className={s.heroDirection}>Your Direction.</span>{' '}<em className={s.heroGps}>Your GPS.</em></h1>
+          <h1 id="hero-title"><span className={s.heroCareer}>Your Career.</span>{' '}<span className={s.heroDirection}>Your Direction.</span>{' '}<em className={s.heroGps}>Your GPS<svg className={s.heroPin} aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 5-8 11-8 11s-8-6-8-11a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg></em></h1>
           <p className={s.lead}>Understand what’s holding your job search back and identify the right next step.</p>
           <p className="brief-prose">Not every job-search problem needs another resume, course, or tool. Sometimes, you need to understand what’s actually holding you back.</p>
           <p className="brief-prose">Crafture helps you identify potential gaps, understand your priorities, and find a clearer direction for your career journey.</p>
