@@ -81,18 +81,35 @@ export default function ReviewCarousel({ reviews }) {
     return () => cancelAnimationFrame(raf);
   }, [moving, rotating, paint]);
 
-  const scheduleResume = () => {
+  const isMobile = () => window.matchMedia('(max-width: 620px)').matches;
+  const scheduleResume = (delay = 5000) => {
     clearTimeout(resumeTimer.current);
-    resumeTimer.current = setTimeout(() => setPaused(false), 5000);
+    resumeTimer.current = setTimeout(() => setPaused(false), delay);
   };
-  const step = (direction, resume = false) => {
+  const centerTarget = (direction, cardIndex) => {
+    const node = viewport.current;
+    const card = firstSet.current?.firstElementChild;
+    const pitch = length.current / reviews.length;
+    if (!node || !card || !pitch) return offset.current;
+    const rect = card.getBoundingClientRect();
+    const origin = rect.left - node.getBoundingClientRect().left + node.scrollLeft
+      + (rect.width - node.clientWidth) / 2;
+    if (cardIndex !== undefined) {
+      const target = origin + cardIndex * pitch;
+      return target + Math.round((offset.current - target) / length.current) * length.current;
+    }
+    const current = Math.round((offset.current - origin) / pitch);
+    return origin + (current + direction) * pitch;
+  };
+  const step = (direction, resume = false, cardIndex) => {
     if (!length.current || !reviews.length) return;
     const from = offset.current;
-    const to = from + direction * length.current / reviews.length;
+    const mobile = isMobile();
+    const to = mobile ? centerTarget(direction, cardIndex) : from + direction * length.current / reviews.length;
     clearTimeout(resumeTimer.current);
-    setPaused(!resume);
+    setPaused(mobile || !resume);
     if (resume) setHovered(false);
-    else scheduleResume();
+    if (!resume || mobile) scheduleResume(resume ? 1100 : 5000);
     if (reduced) {
       animation.current = null;
       setMoving(false);
@@ -103,9 +120,11 @@ export default function ReviewCarousel({ reviews }) {
     }
   };
   const startTouch = (e) => {
-    if (!e.isPrimary || (e.pointerType !== 'touch' && e.pointerType !== 'pen')) return;
+    if (!e.isPrimary || (e.pointerType === 'mouse' && (!isMobile() || e.button !== 0))) return;
+    if (e.pointerType !== 'mouse' && e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
     clearTimeout(resumeTimer.current);
-    touch.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    const card = e.target.closest('[data-review-index]');
+    touch.current = { id: e.pointerId, x: e.clientX, y: e.clientY, cardIndex: card ? Number(card.dataset.reviewIndex) : undefined };
     e.currentTarget.setPointerCapture(e.pointerId);
     animation.current = null;
     setMoving(false);
@@ -118,13 +137,14 @@ export default function ReviewCarousel({ reviews }) {
     const dx = e.clientX - start.x;
     const dy = e.clientY - start.y;
     if (Math.abs(dx) >= 38 && Math.abs(dx) > Math.abs(dy) * 1.4) step(dx < 0 ? 1 : -1, true);
+    else if (isMobile() && Math.hypot(dx, dy) < 20) step(0, false, start.cardIndex);
     else scheduleResume();
   };
 
   if (!reviews.length) return null;
 
-  const renderCards = () => reviews.map(({ quote, name }) => (
-    <li key={name} className={s.reviewCard}>
+  const renderCards = () => reviews.map(({ quote, name }, index) => (
+    <li key={name} className={s.reviewCard} data-review-index={index}>
       <span className={s.reviewMark} aria-hidden="true">“</span>
       <blockquote>{quote}</blockquote>
       <div className={s.reviewByline}>
