@@ -540,8 +540,7 @@
 /* Keep Home's desktop section titles clearly below the hero in the type hierarchy. */
 @media (min-width:1024px){
   .site:global(.brief-site) .sectionHead h2,
-  .site:global(.brief-site) .close h2{font-size:clamp(2.65rem,3.8vw,3.75rem);line-height:1.09}
-  .site:global(.brief-site) :global(.brief-block-heading) h2{font-size:clamp(2.4rem,3.3vw,3.25rem);line-height:1.12}
+  .site:global(.brief-site) .close h2{font-size:var(--brief-section-title-size);line-height:var(--brief-section-title-line);font-weight:var(--brief-section-title-weight)}
 }
 
 /* Interactive elements respond without adding another page-level effect. */
@@ -565,3 +564,4 @@
   .productCta:hover svg{translate:2px -2px}
   .hero .secondary:hover svg{translate:0 2px}
 }
+

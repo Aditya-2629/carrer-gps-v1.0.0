@@ -55,3 +55,13 @@
 .note,.signals p{font-size:.95rem;line-height:1.55}
 .steps p,.deliverable>p:not(.kicker){font-size:1rem;line-height:1.58}
 .page:global(.brief-site) :is(.primary,.secondary),.page:global(.brief-site) .tabs button{color:var(--brief-button-ink)}
+
+@media (min-width:1024px){
+  .page:global(.brief-site) .sectionTitle > h2,
+  .page:global(.brief-site) .close > div > h2{
+    font-size:var(--brief-section-title-size);
+    line-height:var(--brief-section-title-line);
+    font-weight:var(--brief-section-title-weight);
+    letter-spacing:var(--brief-heading-track);
+  }
+}

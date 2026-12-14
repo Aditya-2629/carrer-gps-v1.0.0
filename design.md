@@ -96,6 +96,10 @@ Do not add generic Sample, Example, Illustrative example, Flagship product or Su
 - [Career GPS hero CSS](src/app/product/career-gps/career-gps.module.css) and [Network hero CSS](src/app/product/networker/network.module.css)
 - Older design material under `docs/` is historical where it conflicts with this public-site reference.
 
+### Desktop heading hierarchy
+
+- Home, About, Career GPS, and Crafture Network share one desktop type scale. The H1 is the largest. Main section headings are the next tier; shared editorial subsections use the smaller tier. At 1440 px, these are approximately 73, 55, and 48 px respectively. Leave mobile and interactive demo typography on their own scales.
+
 ### Hero motion and editorial readability
 
 - The compact Career GPS report on Home and the Career GPS page loops when visible: the funnel leads to the stalled stage and the first recommendation, then a visible cursor opens Resume Lab and LinkedIn Studio and returns to Overview. Hover, keyboard focus and manual tab selection suspend the tour; it resumes after interaction. The homepage GPS pin repeats a small bounce with rest between cycles. Use dark ink on light and green marketing CTA fills. The full interactive report remains available; reduced motion shows Overview immediately.

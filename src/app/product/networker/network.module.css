@@ -51,3 +51,13 @@
 .strip p,.rows p,.settingsGrid p,.end details p{font-size:1rem;line-height:1.58}
 .end .lead{font-size:1.03rem}
 .site:global(.brief-site) :is(.primary,.secondary):not(:disabled){color:var(--brief-button-ink)}
+
+@media (min-width:1024px){
+  .site:global(.brief-site) :is(.workflow,.afterLaunch,.settings,.privacy) > div > h2,
+  .site:global(.brief-site) .end > .endGrid > div > h2{
+    font-size:var(--brief-section-title-size);
+    line-height:var(--brief-section-title-line);
+    font-weight:var(--brief-section-title-weight);
+    letter-spacing:var(--brief-heading-track);
+  }
+}

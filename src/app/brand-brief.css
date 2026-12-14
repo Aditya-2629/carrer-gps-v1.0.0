@@ -69,3 +69,20 @@
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .brief-site :is(.brief-button,a[data-brief-primary]):hover > :is(svg,span[aria-hidden="true"]){translate:2px -2px}
 }
+
+/* One desktop marketing type scale; demos and mobile keep their own sizes. */
+@media (min-width:1024px){
+  .brief-site{
+    --brief-section-title-size:clamp(2.65rem,3.8vw,3.75rem);
+    --brief-section-title-line:1.09;
+    --brief-section-title-weight:855;
+    --brief-subsection-title-size:clamp(2.4rem,3.3vw,3.25rem);
+    --brief-subsection-title-line:1.12;
+    --brief-subsection-title-weight:790;
+  }
+  .brief-site main .brief-block-heading > h2{
+    font-size:var(--brief-subsection-title-size);
+    line-height:var(--brief-subsection-title-line);
+    font-weight:var(--brief-subsection-title-weight);
+  }
+}
