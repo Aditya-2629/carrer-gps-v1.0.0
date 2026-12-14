@@ -109,15 +109,15 @@
 .reviews figcaption{display:flex;justify-content:space-between;gap:.55rem;flex-wrap:wrap;font-size:.88rem;color:#415145}
 .reviews a{text-underline-offset:3px}
 .faq{background:var(--paper)}
-.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(25px,6vw,86px)}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,3vw,32px)}
 .faq .sectionHead{margin-bottom:0}
 .questions details{border-top:1px solid #c7d1c3;padding:0}
 .questions details:last-child{border-bottom:1px solid #c7d1c3}
-.questions summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:.85rem 0;font-weight:770;cursor:pointer}
+.questions summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:.85rem clamp(16px,2.4vw,24px);font-weight:770;cursor:pointer}
 .questions summary::-webkit-details-marker{display:none}
 .questions summary::after{content:'+';font-size:1.25rem;color:#315c3d;flex:none}
 .questions details[open] summary::after{content:'−'}
-.questions p{color:var(--muted);padding-bottom:1rem}
+.questions p{color:var(--muted);padding:0 clamp(16px,2.4vw,24px) 1rem}
 .close{background:#c4fa66}
 .close h2{max-width:19ch}
 .close p{color:#2a412d;margin-bottom:1.3rem}
