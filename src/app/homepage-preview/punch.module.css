@@ -565,3 +565,14 @@
   .hero .secondary:hover svg{translate:0 2px}
 }
 
+
+/* The product disclosure opens locally instead of animating the page around it. */
+.productsTrigger[aria-expanded="true"] svg{rotate:180deg}
+@media (prefers-reduced-motion:no-preference){
+  .productsTrigger svg{transition:rotate 180ms ease-out}
+  .productsPanel:not([hidden]){animation:crafture-menu-in 210ms cubic-bezier(.2,.72,.24,1) both}
+  .productsPanel:not([hidden]) .productsList li{animation:crafture-menu-row-in 200ms ease-out both}
+  .productsPanel:not([hidden]) .productsList li:nth-child(2){animation-delay:45ms}
+}
+@keyframes crafture-menu-in{from{opacity:0;translate:0 -6px}to{opacity:1;translate:0 0}}
+@keyframes crafture-menu-row-in{from{opacity:0;translate:-4px 0}to{opacity:1;translate:0 0}}

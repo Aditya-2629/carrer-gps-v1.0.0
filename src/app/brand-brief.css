@@ -86,3 +86,11 @@
     font-weight:var(--brief-subsection-title-weight);
   }
 }
+
+/* The answer confirms the disclosure action without hiding content behind JS. */
+@media (prefers-reduced-motion:no-preference){
+  .brief-site main details[open] > summary ~ :is(p,ul,div){
+    animation:brief-answer-in 200ms ease-out both;
+  }
+}
+@keyframes brief-answer-in{from{opacity:.55;translate:0 -5px}to{opacity:1;translate:0 0}}
