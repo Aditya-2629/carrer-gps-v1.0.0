@@ -30,9 +30,8 @@ export default function PunchHome(){
         <div className={s.heroGrid+" "+story.heroGrid}><div className={s.heroCopy} data-scroll-hero>
           <p className={s.eyebrow}><span aria-hidden="true"/> Career platform for the USA</p>
           <h1 id="hero-title"><span className={s.heroCareer}>Your Career.</span>{' '}<span className={s.heroDirection}>Your Direction.</span>{' '}<em className={s.heroGps}>Your GPS<span className={s.heroPinStack}><svg className={s.heroPin} aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 5-8 11-8 11s-8-6-8-11a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><span>.</span></span></em></h1>
-          <p className={s.lead}>Understand what’s holding your job search back and identify the right next step.</p>
-          <p className="brief-prose">Not every job-search problem needs another resume, course, or tool. Sometimes, you need to understand what’s actually holding you back.</p>
-          <p className="brief-prose">Crafture helps you identify potential gaps, understand your priorities, and find a clearer direction for your career journey.</p>
+          <p className={s.lead}>Crafture builds job search tools for the USA.</p>
+          <p className="brief-prose">Find where your search gets stuck with Career GPS. Organize recruiter outreach and follow-ups with Crafture Network.</p>
           <div className={s.actions}><Link className={s.primary} data-brief-primary href={assessmentPath}>{assessmentCta} <Icon type="up"/></Link><Link className={s.secondary} href="#how-it-works">See How It Works <Icon type="down"/></Link></div>
         </div><div className={s.heroVisual+" brief-hero-preview"}><Report /></div></div>
       </div></section>
