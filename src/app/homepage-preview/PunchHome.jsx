@@ -4,6 +4,7 @@ import Image from 'next/image';
 import IntroShell from './IntroShell';
 import PunchMotion from './PunchMotion';
 import ScrollReveal from './ScrollReveal';
+import ReviewCarousel from './ReviewCarousel';
 import Report from '../product/career-gps/Report';
 import { DirectedReport } from './DemoDirection';
 import story from './crafture-story.module.css';
@@ -78,6 +79,10 @@ export default function PunchHome(){
         <div className={s.signal}><div><h3>What a report recommendation looks like.</h3></div><DirectedReport><figure className={story.reportVisual} aria-label="Sample Career GPS report"><figcaption><Icon type="resume"/> Career GPS report</figcaption><div data-motion-cue="0"><small>JOB REQUIREMENT</small><b>API troubleshooting</b></div><div data-motion-cue="1"><small>RESUME FINDING</small><b>Debugging listed without an example</b></div><div data-motion-cue="2"><small>THIS WEEK’S ACTION</small><b>Show one issue you diagnosed and fixed.</b></div></figure></DirectedReport></div>
         <div className="brief-callout"><p className="brief-prose">Some people need resume improvements. Others need interview preparation, networking guidance, or a better job-search strategy. And some may simply need clarity about what to do next.</p><p className="brief-prose">Crafture helps you understand your situation so you can focus on what actually deserves your attention.</p><strong>Less guessing. Better direction. More purposeful action.</strong></div>
       </div></section>
+
+      <BriefBlock id="reviews" title="Hear from our community" tone="mint">
+        <ReviewCarousel reviews={brief.reviews.map(({quote,name})=>({quote,name}))} />
+      </BriefBlock>
 
       <section className={s.faq} id="faq" aria-labelledby="faq-title"><div className={s.wrap}>
         <div className={s.sectionHead} data-scroll-reveal><p className={s.eyebrow}>05 / FAQ</p><h2 id="faq-title">Questions about Crafture</h2></div>
