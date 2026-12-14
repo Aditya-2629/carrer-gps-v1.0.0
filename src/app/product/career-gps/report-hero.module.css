@@ -1,0 +1,23 @@
+/* Keep the demo readable in every beat and reserve space for the final recommendation. */
+.funnel li {
+  transition: opacity 220ms ease, translate 220ms ease, outline-color 250ms, background-color 250ms, border-color 250ms;
+}
+.funnel li[data-entered="false"] {
+  opacity: .62;
+  translate: 0 4px;
+}
+.funnel li[data-stalled="true"] {
+  outline: 2px solid #ab644e;
+  outline-offset: -2px;
+}
+.action {
+  transition: opacity 220ms ease, translate 220ms ease, visibility 220ms;
+}
+.action[data-recommendation="false"] {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 -6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .funnel li, .action { transition: none; }
+}

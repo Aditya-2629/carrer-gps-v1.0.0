@@ -30,8 +30,8 @@
 .hero h1 em{color:#226041}
 .hero .lead{font-size:clamp(1rem,1.45vw,1.18rem);max-width:500px;color:var(--muted);line-height:1.62}
 .actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:1.45rem}
-.primary{background:var(--lime);border:1px solid #a9db4f;color:#182717!important;box-shadow:0 4px 0 #87ae37}
-.primary:hover{background:#d4ff8a;transform:translateY(-1px)}
+.primary{background:var(--brief-button-fill);border:1px solid var(--brief-button-fill);color:#fff!important;box-shadow:0 4px 0 #105a3e}
+.primary:hover{background:var(--brief-button-hover);transform:translateY(-1px)}
 .secondary{border:1px solid #b4c5b2;background:#ffffff82}
 .secondary:hover{background:#fff}
 .heroVisual{min-width:0;position:relative}
@@ -95,8 +95,8 @@
 .productTitle h3{font-size:clamp(1.6rem,2.7vw,2.65rem);letter-spacing:-.06em;font-weight:820;line-height:1.1}
 .product>p{margin-bottom:3px;color:#e3ebdf;font-size:.99rem;line-height:1.5}
 .product[data-product=network]>p{color:#deeee4}
-.productCta{align-self:flex-start;background:#c4fa66;color:#172518!important;margin-top:auto}
-.product[data-product=network] .productCta{background:#b1e8c7;color:#112f24!important}
+.productCta{align-self:flex-start;background:var(--brief-button-fill);color:#fff!important;margin-top:auto}
+.product .productCta:hover{background:var(--brief-button-hover)}
 .why{background:#f5f6ea}
 .whyGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .whyGrid article,.reviews figure{border:1px solid #d4ddce;border-radius:12px;background:#fffdf7;padding:clamp(15px,2.5vw,27px)}
@@ -109,19 +109,19 @@
 .reviews figcaption{display:flex;justify-content:space-between;gap:.55rem;flex-wrap:wrap;font-size:.88rem;color:#415145}
 .reviews a{text-underline-offset:3px}
 .faq{background:var(--paper)}
-.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(25px,6vw,86px)}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,3vw,32px)}
 .faq .sectionHead{margin-bottom:0}
 .questions details{border-top:1px solid #c7d1c3;padding:0}
 .questions details:last-child{border-bottom:1px solid #c7d1c3}
-.questions summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:.85rem 0;font-weight:770;cursor:pointer}
+.questions summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:.85rem clamp(16px,2.4vw,24px);font-weight:770;cursor:pointer}
 .questions summary::-webkit-details-marker{display:none}
 .questions summary::after{content:'+';font-size:1.25rem;color:#315c3d;flex:none}
 .questions details[open] summary::after{content:'−'}
-.questions p{color:var(--muted);padding-bottom:1rem}
+.questions p{color:var(--muted);padding:0 clamp(16px,2.4vw,24px) 1rem}
 .close{background:#c4fa66}
 .close h2{max-width:19ch}
 .close p{color:#2a412d;margin-bottom:1.3rem}
-.close .primary{background:#17271c;color:#fff!important;border-color:#253b2c;box-shadow:none}
+.close .primary{background:var(--brief-button-fill);color:#fff!important;border-color:var(--brief-button-fill);box-shadow:none}
 .footer{background:#14251d;color:#f0f5eb;padding:1.4rem 0}
 .footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .motion{min-width:0}
@@ -475,19 +475,113 @@
 /* Homepage visual brief: calmer product-led surfaces and a larger flagship slot. */
 .site:global(.brief-site) .hero{background:#f8fafc}
 .site:global(.brief-site) .heroGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4.5vw,65px)}
-.site:global(.brief-site) .heroCopy h1{font-family:Inter,Arial,sans-serif;font-size:clamp(3.1rem,6vw,6rem);letter-spacing:-.06em;line-height:.99;font-weight:800;max-width:13ch}
-.site:global(.brief-site) .heroCopy h1 em{display:block;margin:7px 0 0;overflow-wrap:normal}
+.site:global(.brief-site) .heroCopy h1{font-family:Inter,Arial,sans-serif;font-size:var(--brief-hero-font);letter-spacing:var(--brief-heading-track);line-height:var(--brief-hero-line);font-weight:var(--brief-hero-weight);max-width:none}
+.site:global(.brief-site) .heroCopy h1 :is(.heroCareer,.heroDirection,.heroGps){display:block;width:fit-content;overflow-wrap:normal}
+.site:global(.brief-site) .heroCopy h1 .heroDirection{font-size:1.045em;margin-top:.07em}
+.site:global(.brief-site) .heroCopy h1 .heroGps{font-size:.85em;margin:.12em 0 0}
+.heroPinStack{position:relative;display:inline-block;width:.47em;margin-inline-start:.055em;line-height:1;text-align:center;vertical-align:baseline}
+.heroPin{position:absolute;left:50%;bottom:.36em;transform:translateX(-50%);width:.40em;height:.40em;overflow:visible}
+@media(prefers-reduced-motion:no-preference){
+  .heroPin{animation:heroPinBounce 2.9s .24s infinite both}
+  :global([data-crafture-home-content][inert]) .heroPin{animation:none}
+}
+@keyframes heroPinBounce{
+  0%,23%,42%,100%{transform:translate(-50%,0)}
+  11%{transform:translate(-50%,-.07em);animation-timing-function:ease-in}
+  33%{transform:translate(-50%,-.028em);animation-timing-function:ease-in}
+}
+.site :is(a,summary):focus-visible [data-scroll-line]{opacity:1!important;transform:none!important}
+.site article[data-scroll-reveal]:focus-within h3{opacity:1!important;transform:none!important}
 .site:global(.brief-site) :is(.pain,.workflow,.products,.why,.faq,.close){background:#f8fafc}
 .site:global(.brief-site) :is(.painCard,.product,.whyGrid article,.questions details){background:#fff;border:1px solid #e2e8f0;border-radius:10px;box-shadow:0 3px 12px #14243a08}
 .site:global(.brief-site) .productGrid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
 .site:global(.brief-site) .product[data-product="gps"]{border-top:3px solid #28a879}
-.site:global(.brief-site) .sectionHead h2,.site:global(.brief-site) .close h2{color:#14243a}
+.site:global(.brief-site) .sectionHead h2,.site:global(.brief-site) .close h2{color:#14243a;letter-spacing:var(--brief-heading-track);line-height:var(--brief-title-line)}
 .site:global(.brief-site) .close{border-top:1px solid #e2e8f0;background:#e8f6ef}
 @media(max-width:870px){.site:global(.brief-site) .heroGrid{grid-template-columns:1fr}}
-@media(max-width:630px){.site:global(.brief-site) .productGrid{grid-template-columns:1fr}.site:global(.brief-site) .heroCopy h1{font-size:clamp(2.55rem,10.8vw,4rem)}}
+@media(max-width:630px){.site:global(.brief-site) .productGrid{grid-template-columns:1fr}.site:global(.brief-site) .heroCopy h1{font-size:var(--brief-hero-font)}}
 /* Use a shadow below the actual report; no duplicate label row above it. */
 .site:global(.brief-site) .heroVisual:global(.brief-hero-preview)>section{margin:0;box-shadow:0 12px 24px #14243a12}
 .site:global(.brief-site) :is(.heroCopy,.heroVisual,.product){min-width:0}
 .site:global(.brief-site) :is(.heroCopy h1,.product p,.product h3){overflow-wrap:anywhere}
 .site:global(.brief-site) .product div[data-motion]{isolation:isolate;max-width:100%}
 @media(max-width:740px){.site:global(.brief-site) .productGrid{grid-template-columns:minmax(0,1fr)}}
+
+ /* Frame-driven accents reinforce the action without moving the whole UI. */
+ .glanceCard[data-swipe=true]{position:relative;overflow:hidden}
+ .glanceCard[data-swipe=true]::after{content:"";position:absolute;pointer-events:none;bottom:0;height:3px;left:0;width:var(--compare-swipe,0%);opacity:var(--compare-trail,0);background:#4b9665}
+ .demoRow[style*="--motion-sweep"]{position:relative;overflow:hidden}
+ .demoRow[style*="--motion-sweep"]::after{content:"";position:absolute;pointer-events:none;inset:auto 0 0;height:3px;background:linear-gradient(90deg,#267d50,#b1de84);right:auto;width:var(--motion-sweep,0%);opacity:var(--motion-trail,0)}
+
+
+/* Wide, continuously moving review cards; preserve Crafture's palette and text. */
+.reviewCarousel{--review-gap:16px;--review-width:clamp(280px,29vw,348px);position:relative;left:50%;width:min(calc(100vw - 32px),1348px);transform:translateX(-50%)}
+.reviewViewport{overflow:hidden;touch-action:pan-y;overscroll-behavior-inline:contain}
+.reviewRunway{display:flex;width:max-content}
+.reviewSet{display:flex;gap:var(--review-gap);list-style:none;margin:0;padding:0 var(--review-gap) 0 0}
+.reviewCard{box-sizing:border-box;flex:0 0 var(--review-width);width:var(--review-width);min-height:300px;display:flex;flex-direction:column;padding:24px;background:#fff;border:1px solid #d2e9de;border-radius:0 34px 34px 34px;color:#14243a}
+.reviewMark{display:block;color:#258259;font-size:3rem;font-weight:900;height:36px;line-height:1.13}
+.reviewCard blockquote{margin:10px 0 22px;font-size:1.03rem;line-height:1.55;color:#14243a;overflow-wrap:anywhere}
+.reviewByline{margin-top:auto;display:flex;align-items:center;gap:11px;font-size:.91rem;color:#17392a}
+.reviewByline>span{flex:none;display:grid;place-items:center;width:41px;height:41px;border-radius:50%;background:#e8f6ef;font-size:.78rem;font-weight:800;color:#205c43}
+.reviewControls{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:1rem}
+.reviewControls button{display:grid;place-items:center;border:1px solid #b5d4c5;border-radius:999px;background:#fff;color:#136749;font-size:1.55rem;line-height:1;width:44px;height:44px;cursor:pointer}
+.reviewControls button:hover{background:#e8f6ef}
+@media(max-width:620px){.reviewCarousel{--review-width:min(78vw,320px)}.reviewCard{min-height:260px;padding:20px;border-radius:0 27px 27px 27px}}
+
+/* Contain side reveals without introducing a horizontal page scrollbar. */
+.site :global(#homepage-main){overflow-x:clip}
+
+.eyebrow,.walk .eyebrow{font-size:.8rem;letter-spacing:.085em}
+.painCard p,.whyGrid p,.product>p,.questions p{font-size:1rem;line-height:1.58}
+@media(max-width:620px){.painCard p{font-size:.96rem}}
+.site:global(.brief-site) .secondary{color:var(--brief-button-ink)}
+
+/* Keep Home's desktop section titles clearly below the hero in the type hierarchy. */
+@media (min-width:1024px){
+  .site:global(.brief-site) .sectionHead h2,
+  .site:global(.brief-site) .close h2{font-size:var(--brief-section-title-size);line-height:var(--brief-section-title-line);font-weight:var(--brief-section-title-weight)}
+}
+
+/* Interactive elements respond without adding another page-level effect. */
+.product:has(.productCta:focus-visible){border-color:#86bda4}
+.questions details[open] > summary{background:#e8f6ef;border-radius:inherit}
+.questions summary::after{display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;line-height:1}
+.questions details[open] > summary::after{background:#d4ebde}
+@media (prefers-reduced-motion:no-preference){
+  .product{transition:border-color 160ms ease,box-shadow 160ms ease}
+  .questions summary,.questions summary::after{transition:background-color 150ms ease,color 150ms ease}
+  .productCta svg,.hero .secondary svg{transition:translate 150ms ease}
+  .productCta:focus-visible svg{translate:2px -2px}
+  .hero .secondary:focus-visible svg{translate:0 2px}
+  .productCta:active{scale:.98}
+}
+@media (hover:hover) and (pointer:fine){
+  .product:has(.productCta:hover){border-color:#86bda4;box-shadow:0 5px 16px rgba(20,50,39,.09)}
+  .questions details:not([open]) > summary:hover{background:#f0f8f4;border-radius:inherit}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .productCta:hover svg{translate:2px -2px}
+  .hero .secondary:hover svg{translate:0 2px}
+}
+
+
+/* The product disclosure opens locally instead of animating the page around it. */
+.productsTrigger[aria-expanded="true"] svg{rotate:180deg}
+@media (prefers-reduced-motion:no-preference){
+  .productsTrigger svg{transition:rotate 180ms ease-out}
+  .productsPanel:not([hidden]){animation:crafture-menu-in 210ms cubic-bezier(.2,.72,.24,1) both}
+  .productsPanel:not([hidden]) .productsList li{animation:crafture-menu-row-in 200ms ease-out both}
+  .productsPanel:not([hidden]) .productsList li:nth-child(2){animation-delay:45ms}
+}
+@keyframes crafture-menu-in{from{opacity:0;translate:0 -6px}to{opacity:1;translate:0 0}}
+@keyframes crafture-menu-row-in{from{opacity:0;translate:-4px 0}to{opacity:1;translate:0 0}}
+
+.productsList a::after{
+  content:"";width:7px;height:7px;margin:0 5px 0 auto;
+  border-top:2px solid #237752;border-right:2px solid #237752;
+  rotate:45deg;opacity:0;translate:-3px 0;flex:none;pointer-events:none;
+}
+.productsList a:focus-visible::after{opacity:1;translate:0 0}
+@media (hover:hover) and (pointer:fine){.productsList a:hover::after{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:no-preference){.productsList a::after{transition:opacity 160ms ease,translate 160ms ease}}

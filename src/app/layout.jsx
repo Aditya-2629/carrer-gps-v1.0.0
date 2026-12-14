@@ -1,5 +1,6 @@
 import './globals.css';
 import './brand-brief.css';
+import SmoothPageScroll from './SmoothPageScroll';
 import { ThemeProvider } from '../context/ThemeContext';
 
 const siteUrl = 'https://www.crafture.me';
@@ -74,6 +75,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
+        <SmoothPageScroll />
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

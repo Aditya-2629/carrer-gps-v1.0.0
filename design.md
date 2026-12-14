@@ -30,7 +30,8 @@ Shared navigation uses the Crafture logo, Products dropdown with real product ma
 
 ### Hero rules
 
-- Green hero headline phrases are upright and bold, at `0.93em` of the surrounding H1 on Homepage and About, and `0.90em` on Career GPS and Crafture Network. Keep the rest of the heading at its existing scale.
+- Use Inter across the public site. Hero headings share one responsive size scale, 800 weight, 1.07 line height, and −0.025em tracking. Section headings use −0.025em tracking and a more open line height. Keep the hierarchy visible without changing the type inside product demos.
+- Green hero accents stay upright and slightly smaller: 0.90em on About and both product pages. Homepage is the intentional exception: “Your Career.” uses the base size, “Your Direction.” is 1.045em, and “Your GPS.” is 0.85em, with the green pin centered above its period.
 - Career GPS and Crafture Network: use `padding-block-start: clamp(12px, 2.8vw, 40px)` below the Back to home row. Align copy and visual at the top of their desktop grid and preserve their bottom spacing, copy, CTAs, and demos. This top-spacing change does not affect Homepage or About.
 - Keep one primary action per hero. Use an accessible, labeled sample or the actual product UI instead of generic stock images. Preserve useful existing motion; avoid visual noise and support reduced motion.
 - Stack content at phone and narrow tablet widths; protect the gap between heading copy and the adjacent illustration. Keep headings and buttons comfortably inside the viewport. Use a two-column hero where there is room and collapse it naturally on tablets/phones.
@@ -66,7 +67,7 @@ Do not add generic Sample, Example, Illustrative example, Flagship product or Su
 - Headline: **Find where your job search gets stuck.** Keep the interactive sample report and accessible report tabs.
 - Inputs: resume, LinkedIn profile, and recent job-search activity. Explain why this is more than a resume review; do not promise unverified metrics or duration.
 - Inside the report: Assessment Overview, Resume Insights, LinkedIn Insights, Job-Search Analysis, Priority Areas, and Action Plan where available. Make examples visibly illustrative.
-- Show the verified flow: complete the assessment → free Crafture call → full report + tailored ATS-friendly resume → review what to do next. State the call condition where the free full report is mentioned.
+- Show the verified flow: request early access to the Career GPS assessment on WhatsApp → complete the assessment → free Crafture call → full report + tailored ATS-friendly resume → review what to do next. Marketing CTAs on the product page prefill a product-specific WhatsApp request; do not link directly to the assessment there. State the call condition where the free full report is mentioned.
 - FAQs cover preparation, timing as shown in the flow, what comes after the call, and no guaranteed interviews or offers. Use a real Privacy Policy URL when supplied.
 
 ### Crafture Network — `/product/networker`
@@ -76,6 +77,11 @@ Do not add generic Sample, Example, Illustrative example, Flagship product or Su
 - Keep the settings demos and explain actual controls: working days, hours, time zone, daily limits, pause and queued actions. Distinguish LinkedIn and Gmail; do not imply a partnership.
 - Explain browser storage by default and separate optional integrations. No absolute privacy, deletion or platform compliance claims. Keep FAQ coverage for access, import, pause, queue, channel choice and disconnecting integrations.
 - Use real product screens or labeled examples; redact personal data.
+
+## Page scrolling and reveals
+
+- Ease desktop wheel and trackpad scroll on the four marketing pages. Keep touch, keyboard, and nested scrollers native; in-page links retain their smooth navigation.
+- On the homepage, reveal section intros only: move at most 14 px on desktop or 6 px on mobile. Tie the brief reveal to scroll position so it reverses without moving the hero, cards, FAQ rows, or Remotion demos. Respect reduced motion for both scrolling and reveals.
 
 ## Verification and release
 
@@ -89,3 +95,12 @@ Do not add generic Sample, Example, Illustrative example, Flagship product or Su
 - [Homepage](src/app/homepage-preview/PunchHome.jsx) and [About](src/app/about/page.jsx)
 - [Career GPS hero CSS](src/app/product/career-gps/career-gps.module.css) and [Network hero CSS](src/app/product/networker/network.module.css)
 - Older design material under `docs/` is historical where it conflicts with this public-site reference.
+
+### Desktop heading hierarchy
+
+- Home, About, Career GPS, and Crafture Network share one desktop type scale. The H1 is the largest. Main section headings are the next tier; shared editorial subsections use the smaller tier. At 1440 px, these are approximately 73, 55, and 48 px respectively. Leave mobile and interactive demo typography on their own scales.
+
+### Hero motion and editorial readability
+
+- The compact Career GPS report on Home and the Career GPS page loops when visible: the funnel leads to the stalled stage and the first recommendation, then a visible cursor opens Resume Lab and LinkedIn Studio and returns to Overview. Hover, keyboard focus and manual tab selection suspend the tour; it resumes after interaction. The homepage GPS pin repeats a small bounce with rest between cycles. Use dark ink on light and green marketing CTA fills. The full interactive report remains available; reduced motion shows Overview immediately.
+- Prefer readable Inter body copy with comfortable line height and a moderate measure; use clearer small labels and stronger supporting text contrast without changing the approved H1 sizes, GPS pin or scroll behavior.

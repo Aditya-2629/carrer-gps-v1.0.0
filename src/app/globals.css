@@ -4252,3 +4252,7 @@ img, svg {
     padding: 24px 18px;
   }
 }
+/* Preserve native wheel/touch scrolling; skip animated anchor travel on reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
