@@ -83,6 +83,7 @@ export default function ReviewCarousel({ reviews }) {
     const from = offset.current;
     const to = from + direction * length.current / reviews.length;
     setPaused(!resume);
+    if (resume) setHovered(false);
     if (reduced) {
       animation.current = null;
       setMoving(false);

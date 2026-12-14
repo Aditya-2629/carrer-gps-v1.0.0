@@ -477,7 +477,7 @@
 .site:global(.brief-site) .heroGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4.5vw,65px)}
 .site:global(.brief-site) .heroCopy h1{font-family:Inter,Arial,sans-serif;font-size:var(--brief-hero-font);letter-spacing:-.025em;line-height:1.07;font-weight:800;max-width:none}
 .site:global(.brief-site) .heroCopy h1 :is(.heroCareer,.heroDirection,.heroGps){display:block;width:fit-content;overflow-wrap:normal}
-.site:global(.brief-site) .heroCopy h1 .heroDirection{font-size:inherit;margin-top:.07em}
+.site:global(.brief-site) .heroCopy h1 .heroDirection{font-size:1.045em;margin-top:.07em}
 .site:global(.brief-site) .heroCopy h1 .heroGps{font-size:.85em;margin:.12em 0 0}
 .heroPin{display:inline-block;width:.55em;height:.55em;margin-inline-start:.13em;vertical-align:.02em;overflow:visible}
 .site :is(a,summary):focus-visible [data-scroll-line]{opacity:1!important;transform:none!important}
