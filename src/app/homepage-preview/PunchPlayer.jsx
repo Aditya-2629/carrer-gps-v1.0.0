@@ -18,17 +18,20 @@ function Film({kind,frames}){
  const clicked=local>=clickFrame;
  let content;
  if(kind==='compare'){
-  content=<CompareAtAGlance motion={points.map((start,i)=>i===index?ratio(frame,start+clickFrame,start+clickFrame+9):0)}/>;
+  content=<CompareAtAGlance animated motion={points.map((start,i)=>i<index?1:i===index?ratio(frame,start+4,start+32):0)} active={index}/>;
  }else if(kind==='gps'){
   const part=Math.max(0,index-(clicked?0:1));
-  content=<GpsReportScene part={part} enter={1}/>;
+  const reveal=clicked&&part>0?ratio(local,clickFrame,clickFrame+15):1;
+  content=<GpsReportScene part={part} enter={reveal}/>;
  }else if(kind==='journey'){
   content=<JourneyStage movement={points.map(start=>ratio(frame,start+clickFrame,start+clickFrame+27))}/>;
  }else{
   const active=index>0&&!clicked?index-1:clicked?index:-1;
-  content=<MotionSurface kind={kind} active={active} progress={ratio(frame,clickFrame,points[2]+clickFrame+12)}/>;
+  const lift=ratio(local,clickFrame,clickFrame+7)*(1-ratio(local,clickFrame+7,clickFrame+17));
+  const visualStyle=kind==='network'?i=>i===active?{transform:'translateY('+(-5*lift)+'px)'}:undefined:undefined;
+  content=<MotionSurface kind={kind} active={active} visualStyle={visualStyle} progress={ratio(frame,clickFrame,points[2]+clickFrame+12)}/>;
  }
- return <AbsoluteFill><DemoDirection index={index} local={local} length={length}>{content}</DemoDirection></AbsoluteFill>;
+ return <AbsoluteFill data-scene-motion={kind}><DemoDirection camera={false} enabled={kind==='gps'||kind==='hero'} index={index} local={local} length={length}>{content}</DemoDirection></AbsoluteFill>;
 }
 export default function PunchPlayer({kind,frames,width,height}){
  return <Player component={Film} inputProps={{kind,frames}} durationInFrames={frames} compositionWidth={width} compositionHeight={height} fps={30} playbackRate={1.2} autoPlay loop controls={false} clickToPlay={false} spaceKeyToPlayOrPause={false} showPosterWhenUnplayed={false} style={{width:'100%',height:'100%'}}/>;

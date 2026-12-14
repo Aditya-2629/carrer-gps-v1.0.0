@@ -6,7 +6,7 @@ const between=(frame,a,b)=>{const t=Math.max(0,Math.min(1,(frame-a)/(b-a)));retu
 const initial={x:67,y:60,w:20,h:12};
 const CLICK=16;
 
-export function DemoDirection({children,index=0,local=0,length=60,enabled=true}){
+export function DemoDirection({children,index=0,local=0,length=60,enabled=true,camera=true}){
  const root=useRef(null), contents=useRef(null);
  const [anchor,setAnchor]=useState(initial);
  useLayoutEffect(()=>{
@@ -29,7 +29,7 @@ export function DemoDirection({children,index=0,local=0,length=60,enabled=true})
  const pulseIn=local>=CLICK&&local<CLICK+13;
  const cursorVisible=enabled&&local>=1&&local<CLICK+19;
  return <div ref={root} className={s.director} data-directed={enabled?'true':'false'} data-director-index={index} data-demo-click={enabled&&local>=CLICK&&local<CLICK+8}>
-  <div ref={contents} className={s.content} style={enabled?{transformOrigin:anchor.x+'% '+anchor.y+'%',transform:'scale('+(1+zoom*.105)+')'}:undefined}>{children}</div>
+  <div ref={contents} className={s.content} style={enabled&&camera?{transformOrigin:anchor.x+'% '+anchor.y+'%',transform:'scale('+(1+zoom*.105)+')'}:undefined}>{children}</div>
   {enabled&&<div className={s.pointerAnchor} style={{left:anchor.x+'%',top:anchor.y+'%'}} aria-hidden="true">
    {pulseIn&&<i className={s.pulse} style={{opacity:pulse,transform:'scale('+(1+(1-pulse)*2.5)+')'}}/>}
    {cursorVisible&&<svg data-director-cursor width="28" height="32" viewBox="0 0 29 33" style={{opacity:local<CLICK?Math.min(1,local/4):1-exit,transform:'translate('+((1-approach)*76+exit*34)+'px, '+(-(1-approach)*60+exit*25)+'px) scale('+((local===CLICK||local===CLICK+1) ? .8 : 1)+')'}}><path d="M2 1l24 17-11 2-5 11z" fill="#ccf968" stroke="#193824" strokeWidth="2.2" strokeLinejoin="round"/></svg>}
@@ -57,5 +57,5 @@ export function DirectedReport({children}){
   };
   id=requestAnimationFrame(tick);return()=>cancelAnimationFrame(id);
  },[on]);
- return <div ref={host} data-directed-report><DemoDirection enabled={on} index={Math.floor(frame/56)} local={frame%56} length={56}>{children}</DemoDirection></div>;
+ return <div ref={host} data-directed-report><DemoDirection enabled={on} camera={false} index={Math.floor(frame/56)} local={frame%56} length={56}>{children}</DemoDirection></div>;
 }

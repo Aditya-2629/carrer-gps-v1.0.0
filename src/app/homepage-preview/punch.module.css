@@ -475,16 +475,16 @@
 /* Homepage visual brief: calmer product-led surfaces and a larger flagship slot. */
 .site:global(.brief-site) .hero{background:#f8fafc}
 .site:global(.brief-site) .heroGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4.5vw,65px)}
-.site:global(.brief-site) .heroCopy h1{font-family:Inter,Arial,sans-serif;font-size:clamp(3.1rem,6vw,6rem);letter-spacing:-.06em;line-height:.99;font-weight:800;max-width:13ch}
+.site:global(.brief-site) .heroCopy h1{font-family:Inter,Arial,sans-serif;font-size:clamp(2.8rem,5.4vw,5.4rem);letter-spacing:-.025em;line-height:1.07;font-weight:800;max-width:15ch}
 .site:global(.brief-site) .heroCopy h1 em{display:block;margin:7px 0 0;overflow-wrap:normal}
 .site:global(.brief-site) :is(.pain,.workflow,.products,.why,.faq,.close){background:#f8fafc}
 .site:global(.brief-site) :is(.painCard,.product,.whyGrid article,.questions details){background:#fff;border:1px solid #e2e8f0;border-radius:10px;box-shadow:0 3px 12px #14243a08}
 .site:global(.brief-site) .productGrid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
 .site:global(.brief-site) .product[data-product="gps"]{border-top:3px solid #28a879}
-.site:global(.brief-site) .sectionHead h2,.site:global(.brief-site) .close h2{color:#14243a}
+.site:global(.brief-site) .sectionHead h2,.site:global(.brief-site) .close h2{color:#14243a;letter-spacing:-.025em;line-height:1.11}
 .site:global(.brief-site) .close{border-top:1px solid #e2e8f0;background:#e8f6ef}
 @media(max-width:870px){.site:global(.brief-site) .heroGrid{grid-template-columns:1fr}}
-@media(max-width:630px){.site:global(.brief-site) .productGrid{grid-template-columns:1fr}.site:global(.brief-site) .heroCopy h1{font-size:clamp(2.55rem,10.8vw,4rem)}}
+@media(max-width:630px){.site:global(.brief-site) .productGrid{grid-template-columns:1fr}.site:global(.brief-site) .heroCopy h1{font-size:clamp(2.3rem,9.6vw,3.65rem)}}
 /* Use a shadow below the actual report; no duplicate label row above it. */
 .site:global(.brief-site) .heroVisual:global(.brief-hero-preview)>section{margin:0;box-shadow:0 12px 24px #14243a12}
 .site:global(.brief-site) :is(.heroCopy,.heroVisual,.product){min-width:0}

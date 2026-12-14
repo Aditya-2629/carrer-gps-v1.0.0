@@ -6,9 +6,9 @@
 .hero,.section,.tinted{padding:clamp(3rem,7vw,6.3rem) 0}
 .hero,.tinted{background:#f4faf0}
 .label{color:#1a694a;letter-spacing:.11em;font-size:1rem;font-weight:800;margin:0 0 .82rem}
-.hero h1,.section h2,.tinted h2{line-height:1;letter-spacing:-.06em;text-wrap:balance;margin:0 0 1.2rem;max-width:17ch}
+.hero h1,.section h2,.tinted h2{line-height:1.08;letter-spacing:-.025em;text-wrap:balance;margin:0 0 1.2rem;max-width:17ch}
 .hero h1{font-size:clamp(2.7rem,6.8vw,5.8rem);max-width:16ch;font-weight:850;word-spacing:.07em}
-.section h2,.tinted h2{font-size:clamp(2.15rem,5.25vw,4rem);font-weight:850}
+.section h2,.tinted h2{font-size:clamp(2.05rem,4.9vw,3.7rem);font-weight:850}
 .site section p:not(.label){color:#3f5649;max-width:44rem;font-size:clamp(1.125rem,1.03rem + .45vw,1.25rem);line-height:1.65;margin:.85rem 0}
 .site .hero p:not(.label){font-size:clamp(1.2rem,1.08rem + .58vw,1.4rem)}
 .principles{display:grid;gap:.85rem;padding-left:1.3rem;margin:1.5rem 0 0;max-width:46rem}
@@ -31,7 +31,7 @@
 .site:global(.brief-site) .cards>article{background:white;border:1px solid #e2e8f0;border-radius:10px}
 .heroLayout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(26px,5vw,68px);align-items:center}
 .heroLayout>*{min-width:0}
-.heroText h1{font-size:clamp(2.6rem,5.7vw,5.35rem);overflow-wrap:anywhere}
+.heroText h1{font-size:clamp(2.45rem,5.15vw,4.95rem);overflow-wrap:anywhere}
 .heroStory{margin:0;position:relative;isolation:isolate;min-width:0;background:#f8fafc;border:1px solid #cce4d9;border-radius:18px;box-shadow:0 14px 36px #14243a0a;padding:clamp(16px,2.3vw,25px)}
 .heroStory figcaption{display:flex;align-items:center;gap:9px;color:#14243a;font-size:clamp(.92rem,1.3vw,1.08rem);line-height:1.32;font-weight:820;margin-bottom:16px}
 .heroStory figcaption>span{flex:0 0 8px;height:8px;border-radius:50%;background:#28a879;box-shadow:0 0 0 4px #def3e9}
@@ -43,7 +43,7 @@
 .storyNext{color:#52647d;font-size:clamp(.88rem,1.12vw,1rem);line-height:1.45}
 .storyNext>span{flex:0 0 20px;text-align:center;color:#136749;font-weight:800}
 .storyConclusion{margin-top:13px;background:#e8f6ef;border-radius:8px;color:#136749;padding:10px 12px;line-height:1.37;font-size:.91rem}
-@media(max-width:830px){.heroLayout{grid-template-columns:minmax(0,1fr)}.heroText h1{font-size:clamp(2.58rem,8vw,4.8rem)}.heroStory{max-width:38rem}}
+@media(max-width:830px){.heroLayout{grid-template-columns:minmax(0,1fr)}.heroText h1{font-size:clamp(2.38rem,7.4vw,4.4rem)}.heroStory{max-width:38rem}}
 .storyWrapper{min-width:0;position:relative}
 .storyPlayer{min-width:0;overflow:hidden;border:1px solid #cce4d9;border-radius:18px;background:#edf6f2;box-shadow:0 14px 36px #14243a0a;aspect-ratio:640/475}
 .storySrOnly{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

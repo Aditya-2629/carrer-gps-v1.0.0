@@ -25,7 +25,7 @@ export default function PunchHome(){
     <main id="homepage-main" tabIndex={-1}>
       <section className={s.hero} id="hero" aria-labelledby="hero-title"><div className={s.wrap}>
         <div className={s.heroGrid+" "+story.heroGrid}><div className={s.heroCopy}>
-          <p className={s.eyebrow}><span aria-hidden="true"/> SaaS career platform for the USA</p>
+          <p className={s.eyebrow}><span aria-hidden="true"/> Career platform for the USA</p>
           <h1 id="hero-title">Your Career. Your Direction. <em>Your GPS.</em></h1>
           <p className={s.lead}>Understand what’s holding your job search back and identify the right next step.</p>
           <p className="brief-prose">Not every job-search problem needs another resume, course, or tool. Sometimes, you need to understand what’s actually holding you back.</p>
