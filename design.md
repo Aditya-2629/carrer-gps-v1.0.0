@@ -98,5 +98,5 @@ Do not add generic Sample, Example, Illustrative example, Flagship product or Su
 
 ### Hero motion and editorial readability
 
-- The compact Career GPS report on Home and the Career GPS page plays once when visible: the funnel leads to the stalled stage and the first recommendation. A visible cursor then opens Resume Lab and LinkedIn Studio before returning to Overview and stopping. Manual tab selection or keyboard focus stops the automated tour. The full interactive report remains available; reduced motion shows Overview immediately.
+- The compact Career GPS report on Home and the Career GPS page loops when visible: the funnel leads to the stalled stage and the first recommendation, then a visible cursor opens Resume Lab and LinkedIn Studio and returns to Overview. Hover, keyboard focus and manual tab selection suspend the tour; it resumes after interaction. The homepage GPS pin repeats a small bounce with rest between cycles. Use dark ink on light and green marketing CTA fills. The full interactive report remains available; reduced motion shows Overview immediately.
 - Prefer readable Inter body copy with comfortable line height and a moderate measure; use clearer small labels and stronger supporting text contrast without changing the approved H1 sizes, GPS pin or scroll behavior.

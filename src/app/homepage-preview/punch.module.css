@@ -95,8 +95,8 @@
 .productTitle h3{font-size:clamp(1.6rem,2.7vw,2.65rem);letter-spacing:-.06em;font-weight:820;line-height:1.1}
 .product>p{margin-bottom:3px;color:#e3ebdf;font-size:.99rem;line-height:1.5}
 .product[data-product=network]>p{color:#deeee4}
-.productCta{align-self:flex-start;background:#c4fa66;color:#172518!important;margin-top:auto}
-.product[data-product=network] .productCta{background:#b1e8c7;color:#112f24!important}
+.productCta{align-self:flex-start;background:#c4fa66;color:var(--brief-button-ink)!important;margin-top:auto}
+.product[data-product=network] .productCta{background:#b1e8c7;color:var(--brief-button-ink)!important}
 .why{background:#f5f6ea}
 .whyGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .whyGrid article,.reviews figure{border:1px solid #d4ddce;border-radius:12px;background:#fffdf7;padding:clamp(15px,2.5vw,27px)}
@@ -121,7 +121,7 @@
 .close{background:#c4fa66}
 .close h2{max-width:19ch}
 .close p{color:#2a412d;margin-bottom:1.3rem}
-.close .primary{background:#17271c;color:#fff!important;border-color:#253b2c;box-shadow:none}
+.close .primary{background:var(--brief-green);color:var(--brief-button-ink)!important;border-color:#228a66;box-shadow:none}
 .footer{background:#14251d;color:#f0f5eb;padding:1.4rem 0}
 .footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .motion{min-width:0}
@@ -482,13 +482,13 @@
 .heroPinStack{position:relative;display:inline-block;width:.47em;margin-inline-start:.055em;line-height:1;text-align:center;vertical-align:baseline}
 .heroPin{position:absolute;left:50%;bottom:.36em;transform:translateX(-50%);width:.40em;height:.40em;overflow:visible}
 @media(prefers-reduced-motion:no-preference){
-  .heroPin{animation:heroPinBounce 1s .24s both}
+  .heroPin{animation:heroPinBounce 2.9s .24s infinite both}
   :global([data-crafture-home-content][inert]) .heroPin{animation:none}
 }
 @keyframes heroPinBounce{
-  0%,62%,100%{transform:translate(-50%,0)}
-  32%{transform:translate(-50%,-.07em);animation-timing-function:ease-in}
-  80%{transform:translate(-50%,-.028em);animation-timing-function:ease-in}
+  0%,23%,42%,100%{transform:translate(-50%,0)}
+  11%{transform:translate(-50%,-.07em);animation-timing-function:ease-in}
+  33%{transform:translate(-50%,-.028em);animation-timing-function:ease-in}
 }
 .site :is(a,summary):focus-visible [data-scroll-line]{opacity:1!important;transform:none!important}
 .site article[data-scroll-reveal]:focus-within h3{opacity:1!important;transform:none!important}
@@ -535,3 +535,4 @@
 .eyebrow,.walk .eyebrow{font-size:.8rem;letter-spacing:.085em}
 .painCard p,.whyGrid p,.product>p,.questions p{font-size:1rem;line-height:1.58}
 @media(max-width:620px){.painCard p{font-size:.96rem}}
+.site:global(.brief-site) .secondary{color:var(--brief-button-ink)}

@@ -17,14 +17,17 @@ export default function Report({detailed=false}) {
   const [paused,setPaused] = useState(false);
   const [visible,setVisible] = useState(false), [reduced,setReduced] = useState(true);
   const [focusInside,setFocusInside] = useState(false);
+  const [hovering,setHovering] = useState(false);
+  const [manualHold,setManualHold] = useState(false);
+  const resumeTimer = useRef(null);
   const [heroScene,setHeroScene] = useState(null);
   const [introReady,setIntroReady] = useState(false);
   const [pageVisible,setPageVisible] = useState(true);
   const [loopScene,setLoopScene] = useState({active:0,cursor:-1,click:false});
   const allowMotion = visible && pageVisible && !reduced && !paused && !focusInside;
-  const heroPlaying = !detailed && introReady && allowMotion;
-  const showHeroTimeline = !detailed && !reduced && !paused && !heroScene?.finished && (heroPlaying || heroScene !== null);
-  const phase = detailed || reduced || paused ? 4 : (heroScene?.phase ?? 4);
+  const heroPlaying = !detailed && introReady && allowMotion && !hovering && !manualHold;
+  const showHeroTimeline = !detailed && !reduced && !paused && (heroPlaying || heroScene !== null);
+  const phase = detailed || reduced || paused || manualHold || focusInside || hovering ? 4 : (heroScene?.phase ?? 4);
   const onHeroScene = useCallback(scene => {setHeroScene(scene);setActive(scene.active);}, []);
   const onLoopScene = useCallback(scene=>{setLoopScene(scene);setActive(scene.active);},[]);
   useEffect(() => {
@@ -44,16 +47,40 @@ export default function Report({detailed=false}) {
     if(frame.current) observe.observe(frame.current);
     return () => {observe.disconnect();introObserver.disconnect();mq.removeEventListener('change',onMotion);document.removeEventListener('visibilitychange',onVisibility);};
   },[detailed]);
-  function select(index) {setPaused(true);setActive(index);}
-  const cue = allowMotion ? (detailed ? loopScene.cursor : (heroScene?.cursor ?? -1)) : -1;
-  const click = allowMotion && (detailed ? loopScene.click : Boolean(heroScene?.click));
+  useEffect(() => {
+    if (detailed) return;
+    const releaseOutside = e => {
+      if (frame.current?.contains(e.target)) return;
+      window.clearTimeout(resumeTimer.current);
+      setManualHold(false);
+    };
+    document.addEventListener('pointerdown', releaseOutside, true);
+    return () => {
+      window.clearTimeout(resumeTimer.current);
+      document.removeEventListener('pointerdown', releaseOutside, true);
+    };
+  }, [detailed]);
+  function holdTour(ms = 5000) {
+    window.clearTimeout(resumeTimer.current);
+    setManualHold(true);
+    resumeTimer.current = window.setTimeout(() => setManualHold(false), ms);
+  }
+  function select(index) {
+    if (detailed) setPaused(true);
+    else holdTour();
+    setActive(index);
+  }
+  const cue = detailed ? (allowMotion ? loopScene.cursor : -1) : (heroPlaying ? (heroScene?.cursor ?? -1) : -1);
+  const click = detailed ? allowMotion && loopScene.click : heroPlaying && Boolean(heroScene?.click);
   function move(e) {
     const keys = {ArrowRight:(active+1)%3,ArrowLeft:(active+2)%3,Home:0,End:2};
     const next = keys[e.key];
     if (typeof next !== 'number') return;
     e.preventDefault();select(next);tabs.current[next]?.focus();
   }
-  return <section className={detailed?s.report+" "+s.fullReport:s.report} id={detailed?"full-example":"report"} ref={frame} aria-label="Interactive sample Career GPS report" data-hero-phase={detailed ? undefined : phase} onFocus={e=>{if(detailed&&e.target===e.currentTarget)return;if(!detailed)setPaused(true);setFocusInside(true);}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocusInside(false);}}>
+  return <section className={detailed?s.report+" "+s.fullReport:s.report} id={detailed?"full-example":"report"} ref={frame} aria-label="Interactive sample Career GPS report" data-hero-phase={detailed ? undefined : phase} onPointerEnter={e=>{if(!detailed&&e.pointerType==='mouse')setHovering(true);}}
+    onPointerLeave={e=>{if(!detailed&&e.pointerType==='mouse'){setHovering(false);if(manualHold)holdTour(1200);}}}
+    onFocus={e=>{if(detailed&&e.target===e.currentTarget)return;if(detailed||e.target.matches(':focus-visible'))setFocusInside(true);}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocusInside(false);}}>
     {showHeroTimeline && <ReportHeroTimeline playing={heroPlaying} onScene={onHeroScene} />}
     {detailed && visible && !reduced && !paused && <ReportTimeline playing={allowMotion} onScene={onLoopScene} />}
     <div className={s.reportBar}><span><Image src={careerLogo} alt="" width={25} height={25} style={{objectFit:"contain",borderRadius:6,verticalAlign:"middle",marginRight:4}} /> Career GPS <small>Report</small></span></div>

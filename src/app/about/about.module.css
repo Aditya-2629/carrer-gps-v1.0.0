@@ -20,7 +20,7 @@
 .cards article{min-width:0;padding:clamp(1rem,3vw,1.6rem);border:1px solid #dfeadf;border-radius:1rem;background:#fff}
 .cards h3{font-size:1.4rem;font-weight:800;margin:0 0 .35rem}
 .site section p.note{font-size:1rem}
-.cta{display:inline-flex;align-items:center;min-height:46px;padding:.55rem 1rem;background:#104b35;border-radius:.48rem;color:white;font-weight:750;margin-top:1rem}
+.cta{display:inline-flex;align-items:center;min-height:46px;padding:.55rem 1rem;background:var(--brief-green);border-radius:.48rem;color:var(--brief-button-ink);font-weight:750;margin-top:1rem}
 @media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}.wrap{width:calc(100% - 2rem)}}
 
 .productTitle{display:flex;align-items:center;gap:.75rem}

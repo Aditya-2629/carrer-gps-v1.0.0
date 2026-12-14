@@ -13,10 +13,9 @@ function HeroReportBeats({ onScene }) {
     if (frame >= at - 23 && frame < at + 12) cursor = target;
     if (frame >= at && frame < at + 12) click = true;
   }
-  const finished = frame >= 373;
   useEffect(() => {
-    onScene({ phase, active, cursor, click, finished });
-  }, [phase, active, cursor, click, finished, onScene]);
+    onScene({ phase, active, cursor, click });
+  }, [phase, active, cursor, click, onScene]);
   return null;
 }
 
@@ -30,7 +29,7 @@ export default function ReportHeroTimeline({ playing, onScene }) {
     <div aria-hidden="true" inert style={{ position:'absolute', width:1, height:1, overflow:'hidden', pointerEvents:'none' }}>
       <Player ref={player} component={HeroReportBeats} inputProps={{ onScene }} fps={30}
         durationInFrames={378} compositionWidth={16} compositionHeight={16}
-        autoPlay={playing} initiallyMuted numberOfSharedAudioTags={0} controls={false}
+        autoPlay={playing} loop initiallyMuted numberOfSharedAudioTags={0} controls={false}
         clickToPlay={false} spaceKeyToPlayOrPause={false}
         style={{ width:1, height:1 }} />
     </div>

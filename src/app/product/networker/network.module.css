@@ -50,3 +50,4 @@
 
 .strip p,.rows p,.settingsGrid p,.end details p{font-size:1rem;line-height:1.58}
 .end .lead{font-size:1.03rem}
+.site:global(.brief-site) :is(.primary,.secondary):not(:disabled){color:var(--brief-button-ink)}
