@@ -29,7 +29,15 @@ export function BrandFooter(){
     <div className="brief-footer-brand"><Link href="/" aria-label="Crafture home"><Image src="/assets/images/crafture-logo.png" alt="Crafture" width={132} height={42}/></Link><strong>Your Career. Your Direction. Your GPS.</strong><p>Technology and practical tools to help you understand your career challenges and navigate your next move.</p><address className="brief-contact">
       <span><FooterContactIcon type="location"/>Location: Houston, Texas</span>
       <a href="mailto:hello@crafture.me"><FooterContactIcon type="email"/>hello@crafture.me</a>
-    </address></div>
+    </address>
+    <div className="brief-socials" role="group" aria-label="Crafture social profiles">
+      <a href="https://www.instagram.com/crafture.me/" aria-label="Crafture on Instagram" title="Instagram">
+        <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.6" r=".85" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/company/crafture-me/" aria-label="Crafture on LinkedIn" title="LinkedIn">
+        <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5m4 0v-5m0 2.2a2 2 0 0 1 4 0V16"/><circle cx="8" cy="8" r=".85" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </div></div>
     {columns.map(([title,items])=><nav key={title} aria-label={title}><h2>{title}</h2>{items.map(([label,href])=><Link key={href} href={href}>{label}</Link>)}</nav>)}
   </div></footer>;
 }
