@@ -78,6 +78,11 @@ Do not add generic Sample, Example, Illustrative example, Flagship product or Su
 - Explain browser storage by default and separate optional integrations. No absolute privacy, deletion or platform compliance claims. Keep FAQ coverage for access, import, pause, queue, channel choice and disconnecting integrations.
 - Use real product screens or labeled examples; redact personal data.
 
+## Page scrolling and reveals
+
+- Ease desktop wheel and trackpad scroll on the four marketing pages. Keep touch, keyboard, and nested scrollers native; in-page links retain their smooth navigation.
+- On the homepage, reveal section intros only: move at most 14 px on desktop or 6 px on mobile. Tie the brief reveal to scroll position so it reverses without moving the hero, cards, FAQ rows, or Remotion demos. Respect reduced motion for both scrolling and reveals.
+
 ## Verification and release
 
 - Run a production build. Check all four routes on a small phone, a larger phone, tablet and desktop. Check focus, menu/dropdown, FAQ, Back to home, assessment link, demo tabs and WhatsApp link destination. Do not submit forms or send messages in QA.
