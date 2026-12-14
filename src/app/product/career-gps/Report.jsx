@@ -17,15 +17,15 @@ export default function Report({detailed=false}) {
   const [paused,setPaused] = useState(false);
   const [visible,setVisible] = useState(false), [reduced,setReduced] = useState(true);
   const [focusInside,setFocusInside] = useState(false);
-  const [heroPhase,setHeroPhase] = useState(null);
+  const [heroScene,setHeroScene] = useState(null);
   const [introReady,setIntroReady] = useState(false);
   const [pageVisible,setPageVisible] = useState(true);
   const [loopScene,setLoopScene] = useState({active:0,cursor:-1,click:false});
   const allowMotion = visible && pageVisible && !reduced && !paused && !focusInside;
   const heroPlaying = !detailed && introReady && allowMotion;
-  const showHeroTimeline = !detailed && !reduced && !paused && heroPhase !== 4 && (heroPlaying || heroPhase !== null);
-  const phase = detailed || reduced || paused ? 4 : (heroPhase ?? 4);
-  const onHeroScene = useCallback(next => setHeroPhase(next), []);
+  const showHeroTimeline = !detailed && !reduced && !paused && !heroScene?.finished && (heroPlaying || heroScene !== null);
+  const phase = detailed || reduced || paused ? 4 : (heroScene?.phase ?? 4);
+  const onHeroScene = useCallback(scene => {setHeroScene(scene);setActive(scene.active);}, []);
   const onLoopScene = useCallback(scene=>{setLoopScene(scene);setActive(scene.active);},[]);
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -45,8 +45,8 @@ export default function Report({detailed=false}) {
     return () => {observe.disconnect();introObserver.disconnect();mq.removeEventListener('change',onMotion);document.removeEventListener('visibilitychange',onVisibility);};
   },[detailed]);
   function select(index) {setPaused(true);setActive(index);}
-  const cue = detailed && allowMotion ? loopScene.cursor : -1;
-  const click = detailed && allowMotion && loopScene.click;
+  const cue = allowMotion ? (detailed ? loopScene.cursor : (heroScene?.cursor ?? -1)) : -1;
+  const click = allowMotion && (detailed ? loopScene.click : Boolean(heroScene?.click));
   function move(e) {
     const keys = {ArrowRight:(active+1)%3,ArrowLeft:(active+2)%3,Home:0,End:2};
     const next = keys[e.key];
@@ -60,7 +60,7 @@ export default function Report({detailed=false}) {
     <div className={s.tabs} role="tablist" aria-label="Report views" onKeyDown={move}>
       {labels.map((t,i)=><button ref={el => {tabs.current[i]=el;}} key={t} id={id+'-t'+i} type="button" role="tab" tabIndex={active===i?0:-1} aria-selected={active===i} aria-controls={id+'-panel'} data-cue={cue===i} data-click={click&&cue===i} onClick={()=>select(i)}>{t}{cue===i&&<i className={s.clickCue} aria-hidden="true"><svg viewBox="0 0 24 25" width="20" height="20"><path d="m3 2 16 11-8 1-3 8Z" fill="#daf982" stroke="#18392a" strokeWidth="1.6" strokeLinejoin="round"/></svg></i>}</button>)}
     </div>
-    <div className={s.panel} data-report-push={click} id={id+'-panel'} role="tabpanel" aria-labelledby={id+'-t'+active} tabIndex={0}>
+    <div className={s.panel} data-report-push={detailed&&click} id={id+'-panel'} role="tabpanel" aria-labelledby={id+'-t'+active} tabIndex={0}>
       <div key={active} className={s.content} data-story-beat={active}>
         <div className={s.reportMeta}><span>Example candidate</span><span>{detailed?'Software Engineer · USA':'Data Analyst · USA'}</span></div>
         {active===0 ? <>
