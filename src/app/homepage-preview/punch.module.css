@@ -543,3 +543,25 @@
   .site:global(.brief-site) .close h2{font-size:clamp(2.65rem,3.8vw,3.75rem);line-height:1.09}
   .site:global(.brief-site) :global(.brief-block-heading) h2{font-size:clamp(2.4rem,3.3vw,3.25rem);line-height:1.12}
 }
+
+/* Interactive elements respond without adding another page-level effect. */
+.product:has(.productCta:focus-visible){border-color:#86bda4}
+.questions details[open] > summary{background:#e8f6ef;border-radius:inherit}
+.questions summary::after{display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;line-height:1}
+.questions details[open] > summary::after{background:#d4ebde}
+@media (prefers-reduced-motion:no-preference){
+  .product{transition:border-color 160ms ease,box-shadow 160ms ease}
+  .questions summary,.questions summary::after{transition:background-color 150ms ease,color 150ms ease}
+  .productCta svg,.hero .secondary svg{transition:translate 150ms ease}
+  .productCta:focus-visible svg{translate:2px -2px}
+  .hero .secondary:focus-visible svg{translate:0 2px}
+  .productCta:active{scale:.98}
+}
+@media (hover:hover) and (pointer:fine){
+  .product:has(.productCta:hover){border-color:#86bda4;box-shadow:0 5px 16px rgba(20,50,39,.09)}
+  .questions details:not([open]) > summary:hover{background:#f0f8f4;border-radius:inherit}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .productCta:hover svg{translate:2px -2px}
+  .hero .secondary:hover svg{translate:0 2px}
+}
